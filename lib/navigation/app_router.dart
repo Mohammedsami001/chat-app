@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/calls/models/call_record.dart';
 import '../features/calls/screens/call_details_screen.dart';
 import '../features/calls/screens/calls_screen.dart';
 import '../features/chats/models/chat_conversation.dart';
@@ -177,7 +178,10 @@ GoRouter createAppRouter({
         path: AppRoutes.callDetails,
         name: AppRouteNames.callDetails,
         builder: (BuildContext context, GoRouterState state) {
-          return const CallDetailsScreen();
+          final record = state.extra is CallRecord
+              ? state.extra as CallRecord
+              : null;
+          return CallDetailsScreen(record: record);
         },
       ),
       GoRoute(

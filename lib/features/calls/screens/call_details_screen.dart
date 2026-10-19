@@ -3,14 +3,39 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../models/call_record.dart';
 
-/// Call details screen placeholder.
+/// Call details screen.
 /// Pushed above the main navigation shell.
 class CallDetailsScreen extends StatelessWidget {
-  const CallDetailsScreen({super.key});
+  const CallDetailsScreen({super.key, this.record});
+
+  /// Optional call record passed via route extra.
+  final CallRecord? record;
 
   @override
   Widget build(BuildContext context) {
+    final name = record?.name ?? 'Kira Lindegaard';
+    final avatarUrl = record?.avatarUrl;
+    final phoneNumber = record?.phoneNumber ?? '+45 81 92 34 56';
+    final isMissed = record?.isMissed ?? false;
+    final isOutgoing = record?.direction == CallDirection.outgoing;
+    final isVideo = record?.type == CallType.video;
+
+    final directionIcon = isOutgoing
+        ? Icons.call_made_rounded
+        : Icons.call_received_rounded;
+
+    final iconColor = isMissed ? AppColors.missedCall : AppColors.textSand;
+
+    final callTitle = isMissed
+        ? 'Missed ${isVideo ? 'Video' : 'Voice'} Call'
+        : '${isOutgoing ? 'Outgoing' : 'Incoming'} ${isVideo ? 'Video' : 'Voice'} Call';
+
+    final detailsSubtitle = record != null
+        ? '${record!.dateGroup}, ${record!.timestamp}${record!.durationText != null ? ' · ${record!.durationText}' : ''}'
+        : 'Today, 8:42 PM · 14 mins 28 secs';
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -34,17 +59,18 @@ class CallDetailsScreen extends StatelessWidget {
         padding: const EdgeInsets.all(AppDimensions.spaceLg),
         child: Column(
           children: [
-            const Center(
+            Center(
               child: Column(
                 children: [
                   AppAvatar(
-                    name: 'Kira Lindegaard',
+                    name: name,
+                    imageUrl: avatarUrl,
                     size: AppDimensions.avatarXl,
                   ),
-                  SizedBox(height: AppDimensions.spaceMd),
-                  Text('Kira Lindegaard', style: AppTypography.headerMedium),
-                  SizedBox(height: AppDimensions.spaceXs),
-                  Text('+45 81 92 34 56', style: AppTypography.bodySmall),
+                  const SizedBox(height: AppDimensions.spaceMd),
+                  Text(name, style: AppTypography.headerMedium),
+                  const SizedBox(height: AppDimensions.spaceXs),
+                  Text(phoneNumber, style: AppTypography.bodySmall),
                 ],
               ),
             ),
@@ -52,9 +78,9 @@ class CallDetailsScreen extends StatelessWidget {
             AppSurface(
               child: Row(
                 children: [
-                  const Icon(
-                    Icons.call_received_rounded,
-                    color: AppColors.textSand,
+                  Icon(
+                    directionIcon,
+                    color: iconColor,
                     size: AppDimensions.iconBase,
                   ),
                   const SizedBox(width: AppDimensions.spaceMd),
@@ -62,14 +88,8 @@ class CallDetailsScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Incoming Voice Call',
-                          style: AppTypography.titleMedium,
-                        ),
-                        Text(
-                          'Today, 8:42 PM · 14 mins 28 secs',
-                          style: AppTypography.bodySmall,
-                        ),
+                        Text(callTitle, style: AppTypography.titleMedium),
+                        Text(detailsSubtitle, style: AppTypography.bodySmall),
                       ],
                     ),
                   ),
