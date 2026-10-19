@@ -141,12 +141,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       color: AppColors.textSecondary,
                     ),
                   ),
-                  Text(
-                    'Preferences & Settings',
-                    style: AppTypography.caption.copyWith(
-                      fontSize: 11.0,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.textSecondary,
+                  const SizedBox(width: 8.0),
+                  Flexible(
+                    child: Text(
+                      'Preferences & Settings',
+                      style: AppTypography.caption.copyWith(
+                        fontSize: 11.0,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.textSecondary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],

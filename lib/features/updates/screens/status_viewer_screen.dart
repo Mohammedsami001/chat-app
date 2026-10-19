@@ -37,12 +37,25 @@ class StatusViewerScreen extends StatelessWidget {
               size: AppDimensions.avatarSm,
             ),
             const SizedBox(width: AppDimensions.spaceSm),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name, style: AppTypography.titleMedium),
-                Text(timestamp, style: AppTypography.caption),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    name,
+                    style: AppTypography.titleMedium,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    timestamp,
+                    style: AppTypography.caption,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -50,7 +63,14 @@ class StatusViewerScreen extends StatelessWidget {
           AppIconButton(
             icon: const Icon(Icons.more_vert_rounded),
             tooltip: 'Options',
-            onPressed: () {},
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Status options (Mute, Report, Share)'),
+                  duration: Duration(milliseconds: 1500),
+                ),
+              );
+            },
           ),
           const SizedBox(width: AppDimensions.spaceBase),
         ],

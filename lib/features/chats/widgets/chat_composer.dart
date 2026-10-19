@@ -213,16 +213,20 @@ class _ChatComposerState extends State<ChatComposer> {
             child: Material(
               color: Colors.transparent,
               shape: const CircleBorder(),
-              child: InkWell(
-                onTap: _hasText ? _submit : widget.onAttachmentTap,
-                customBorder: const CircleBorder(),
-                child: Center(
-                  child: Icon(
-                    _hasText ? Icons.send_rounded : Icons.add_rounded,
-                    size: 22.0,
-                    color: _hasText
-                        ? const Color(0xFF140F0C)
-                        : const Color(0xFFE6DDD5),
+              child: Tooltip(
+                message: _hasText ? 'Send message' : 'Action',
+                child: InkWell(
+                  key: const ValueKey('chat_composer_action_button'),
+                  onTap: _hasText ? _submit : widget.onAttachmentTap,
+                  customBorder: const CircleBorder(),
+                  child: Center(
+                    child: Icon(
+                      _hasText ? Icons.send_rounded : Icons.add_rounded,
+                      size: 22.0,
+                      color: _hasText
+                          ? const Color(0xFF140F0C)
+                          : const Color(0xFFE6DDD5),
+                    ),
                   ),
                 ),
               ),

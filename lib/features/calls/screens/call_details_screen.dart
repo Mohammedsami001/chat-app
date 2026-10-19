@@ -50,7 +50,14 @@ class CallDetailsScreen extends StatelessWidget {
           AppIconButton(
             icon: const Icon(Icons.more_vert_rounded),
             tooltip: 'Options',
-            onPressed: () {},
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Call options (Delete log, Block contact)'),
+                  duration: Duration(milliseconds: 1500),
+                ),
+              );
+            },
           ),
           const SizedBox(width: AppDimensions.spaceBase),
         ],

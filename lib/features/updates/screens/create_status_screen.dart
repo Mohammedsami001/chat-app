@@ -51,13 +51,33 @@ class CreateStatusScreen extends StatelessWidget {
                     label: 'Camera',
                     icon: const Icon(Icons.camera_alt_rounded),
                     variant: AppButtonVariant.secondary,
-                    onPressed: () {},
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Camera capture simulation: Photo attached to status.',
+                          ),
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                    },
                   ),
                   const SizedBox(width: AppDimensions.spaceMd),
                   AppButton(
                     label: 'Text Status',
                     icon: const Icon(Icons.text_fields_rounded),
-                    onPressed: () {},
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Text status simulation: Status updated locally.',
+                          ),
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),

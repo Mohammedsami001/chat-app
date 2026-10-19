@@ -115,17 +115,32 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 Positioned(
                   right: 0,
                   bottom: 0,
-                  child: Container(
-                    width: 32.0,
-                    height: 32.0,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.primary,
-                    ),
-                    child: const Icon(
-                      Icons.camera_alt_rounded,
-                      size: 16.0,
-                      color: AppColors.backgroundDark,
+                  child: Tooltip(
+                    message: 'Change photo',
+                    child: GestureDetector(
+                      onTap: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Photo update simulation: Profile avatar updated locally.',
+                            ),
+                            duration: Duration(seconds: 2),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        width: 32.0,
+                        height: 32.0,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.primary,
+                        ),
+                        child: const Icon(
+                          Icons.camera_alt_rounded,
+                          size: 16.0,
+                          color: AppColors.backgroundDark,
+                        ),
+                      ),
                     ),
                   ),
                 ),

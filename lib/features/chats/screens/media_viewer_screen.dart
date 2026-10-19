@@ -26,13 +26,29 @@ class MediaViewerScreen extends StatelessWidget {
           AppIconButton(
             icon: const Icon(Icons.share_outlined),
             tooltip: 'Share',
-            onPressed: () {},
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Share media simulation'),
+                  duration: Duration(milliseconds: 1500),
+                ),
+              );
+            },
           ),
           const SizedBox(width: AppDimensions.spaceXs),
           AppIconButton(
             icon: const Icon(Icons.more_vert_rounded),
             tooltip: 'More',
-            onPressed: () {},
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Media options (Save to gallery, Set as wallpaper)',
+                  ),
+                  duration: Duration(milliseconds: 1500),
+                ),
+              );
+            },
           ),
           const SizedBox(width: AppDimensions.spaceBase),
         ],
@@ -63,7 +79,7 @@ class MediaViewerScreen extends StatelessWidget {
                     Text('Media Viewer', style: AppTypography.headerMedium),
                     SizedBox(height: AppDimensions.spaceXs),
                     Text(
-                      'Media preview and gallery will be implemented in Phase 4',
+                      'Shared photos, videos, and media archive',
                       style: AppTypography.bodySmall,
                       textAlign: TextAlign.center,
                     ),

@@ -374,13 +374,18 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
 
           // Screen Title
-          const Text(
-            'Search',
-            style: TextStyle(
-              fontSize: 18.0,
-              fontWeight: FontWeight.w600,
-              letterSpacing: -0.3,
-              color: Color(0xFFF4EDE6),
+          const Expanded(
+            child: Text(
+              'Search',
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 18.0,
+                fontWeight: FontWeight.w600,
+                letterSpacing: -0.3,
+                color: Color(0xFFF4EDE6),
+              ),
             ),
           ),
 
@@ -601,14 +606,19 @@ class _SearchScreenState extends State<SearchScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              conv.name,
-                              style: const TextStyle(
-                                fontSize: 14.0,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFFF4EDE6),
+                            Expanded(
+                              child: Text(
+                                conv.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 14.0,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFFF4EDE6),
+                                ),
                               ),
                             ),
+                            const SizedBox(width: 8.0),
                             Text(
                               conv.timestamp,
                               style: const TextStyle(
@@ -705,33 +715,38 @@ class _SearchScreenState extends State<SearchScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text.rich(
-              TextSpan(
-                style: const TextStyle(
-                  fontSize: 12.0,
-                  color: Color(0xFF9C897D),
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  style: const TextStyle(
+                    fontSize: 12.0,
+                    color: Color(0xFF9C897D),
+                  ),
+                  children: [
+                    const TextSpan(text: 'Found '),
+                    TextSpan(
+                      text:
+                          '$totalResults ${totalResults == 1 ? 'result' : 'results'} ',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFFF4EDE6),
+                      ),
+                    ),
+                    const TextSpan(text: 'for '),
+                    TextSpan(
+                      text: '"$_searchQuery"',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFFE0A364),
+                      ),
+                    ),
+                  ],
                 ),
-                children: [
-                  const TextSpan(text: 'Found '),
-                  TextSpan(
-                    text:
-                        '$totalResults ${totalResults == 1 ? 'result' : 'results'} ',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFFF4EDE6),
-                    ),
-                  ),
-                  const TextSpan(text: 'for '),
-                  TextSpan(
-                    text: '"$_searchQuery"',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFFE0A364),
-                    ),
-                  ),
-                ],
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
+            const SizedBox(width: 8.0),
             const Text(
               'Sorted by relevance',
               style: TextStyle(fontSize: 11.0, color: Color(0xFF7D6B60)),
@@ -826,24 +841,31 @@ class _SearchScreenState extends State<SearchScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            AppAvatar(
-                              imageUrl: msg.avatarUrl,
-                              name: msg.conversationTitle,
-                              size: 24.0,
-                            ),
-                            const SizedBox(width: 8.0),
-                            Text(
-                              msg.conversationTitle,
-                              style: const TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFFF4EDE6),
+                        Expanded(
+                          child: Row(
+                            children: [
+                              AppAvatar(
+                                imageUrl: msg.avatarUrl,
+                                name: msg.conversationTitle,
+                                size: 24.0,
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 8.0),
+                              Expanded(
+                                child: Text(
+                                  msg.conversationTitle,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFFF4EDE6),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
+                        const SizedBox(width: 8.0),
                         Text(
                           msg.timestamp,
                           style: const TextStyle(
@@ -1163,14 +1185,19 @@ class _SearchScreenState extends State<SearchScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                group.name,
-                                style: const TextStyle(
-                                  fontSize: 14.0,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xFFF4EDE6),
+                              Expanded(
+                                child: Text(
+                                  group.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 14.0,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFFF4EDE6),
+                                  ),
                                 ),
                               ),
+                              const SizedBox(width: 8.0),
                               Text(
                                 group.timestamp,
                                 style: const TextStyle(

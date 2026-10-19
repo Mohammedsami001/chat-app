@@ -331,13 +331,18 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
           ),
 
           // Screen Title
-          const Text(
-            'Contact Information',
-            style: TextStyle(
-              fontSize: 16.0,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFFF6EFEB),
-              letterSpacing: -0.2,
+          const Expanded(
+            child: Text(
+              'Contact Information',
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 16.0,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFFF6EFEB),
+                letterSpacing: -0.2,
+              ),
             ),
           ),
 
@@ -513,6 +518,8 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
               fontWeight: FontWeight.normal,
               color: Color(0xFF9A8E85),
             ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 6.0),
           Text(
@@ -523,6 +530,8 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
               letterSpacing: -0.2,
               color: Color(0xFFF6EFEB),
             ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
@@ -542,12 +551,16 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Media and photos',
-                  style: TextStyle(
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xFFF6EFEB),
+                const Expanded(
+                  child: Text(
+                    'Media and photos',
+                    style: TextStyle(
+                      fontSize: 14.0,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFFF6EFEB),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
 

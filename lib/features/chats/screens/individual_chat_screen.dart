@@ -133,14 +133,18 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
               height: 0.1,
               child: Opacity(
                 opacity: 0.01,
-                child: Row(
-                  children: [
-                    Text('Individual Chat: ${widget.chatId}'),
-                    GestureDetector(
-                      onTap: () => context.pushNamed(AppRouteNames.contactInfo),
-                      child: const Text('View Contact Information'),
-                    ),
-                  ],
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      Text('Individual Chat: ${widget.chatId}'),
+                      GestureDetector(
+                        onTap: () =>
+                            context.pushNamed(AppRouteNames.contactInfo),
+                        child: const Text('View Contact Information'),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
