@@ -1,0 +1,267 @@
+<!DOCTYPE html><html class="h-full" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Chat - Visit Denpasar</title>
+<!-- Tailwind CSS v3 CDN with forms & container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            espresso: {
+              950: '#0E0907',
+              900: '#140E0A',
+              850: '#1A120D',
+              800: '#221912',
+              750: '#2A2017',
+              700: '#34281E',
+            },
+            warm: {
+              50: '#FAF6F0',
+              100: '#F5EFEB',
+              200: '#E6DDD5',
+              400: '#B5AAA1',
+              500: '#9C9189',
+              600: '#7E736B',
+              700: '#5A5049',
+              800: '#3B332E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom CSS Styling -->
+<style data-purpose="custom-scroll-and-effects">
+    /* Hide scrollbars for slick native mobile feeling */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    * {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* Subtle warm ambient background gradient */
+    .chat-bg {
+      background: radial-gradient(circle at 80% 35%, rgba(68, 43, 27, 0.45) 0%, rgba(20, 14, 10, 0.95) 60%),
+                  radial-gradient(circle at 20% 80%, rgba(45, 28, 18, 0.4) 0%, rgba(14, 9, 7, 1) 75%);
+    }
+
+    /* Stacking card transform nuances */
+    .photo-card-left {
+      transform: rotate(-7deg) translateY(4px);
+      box-shadow: -4px 6px 16px rgba(0,0,0,0.45);
+    }
+    .photo-card-center {
+      transform: translateY(-8px) scale(1.05);
+      z-index: 20;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+    }
+    .photo-card-right {
+      transform: rotate(6deg) translateY(6px);
+      box-shadow: 4px 6px 16px rgba(0,0,0,0.45);
+    }
+  </style>
+<!-- END: Custom CSS Styling -->
+</head>
+<body class="bg-espresso-950 text-warm-100 font-sans antialiased h-full w-full select-none overflow-hidden">
+<!-- Outer Mobile Container: Full viewport, edge-to-edge -->
+<div class="relative flex flex-col h-full w-full max-w-md mx-auto chat-bg overflow-hidden border-x border-neutral-900/40">
+<!-- BEGIN: Header -->
+<header class="relative z-30 flex items-center justify-between px-3.5 py-3 bg-espresso-950/70 backdrop-blur-md border-b border-white/[0.04]" data-purpose="chat-header">
+<!-- Back button and Group Info -->
+<div class="flex items-center space-x-2.5 overflow-hidden">
+<!-- Back Navigation Button -->
+<button aria-label="Go back" class="p-1 -ml-1 text-warm-200 hover:text-white transition-colors active:scale-95" type="button">
+<svg class="w-5 h-5 stroke-[2.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Group Profile Avatar -->
+<div class="relative flex-shrink-0">
+<img alt="Visit Denpasar group" class="w-9 h-9 rounded-full object-cover ring-1 ring-white/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUWu-sePXagsCc80fpqbq7Fl_pea7KY6-_e51TvUFTbB1lYZKtSaiqXXWnuzcWXZKamU4B8Yi5wa19AltsaPD4BtBB3zo3netLhEc6sm2pyGW2TV3WkB-yLN4tJPCYaItqC9dpAWUHGmEC7haCYuQkCuOngXcsWpit3JkBB1nhmZhT5Dr_SLMjCyWojobRsa_iUmJI65GKJJAyFJJdKyALSybz7VedWzinsd2h-zVZ7JpXu662Urd3">
+</div>
+<!-- Group Name & Members Summary -->
+<div class="flex flex-col min-w-0 pr-1">
+<h1 class="text-[15px] font-semibold tracking-tight text-warm-50 truncate leading-snug">
+            Visit Denpasar
+          </h1>
+<p class="text-[11px] text-warm-500 font-normal truncate leading-none mt-0.5">
+            Akbar, Fawsy, Khai, Kira, Musa, Smi...
+          </p>
+</div>
+</div>
+<!-- Action Icons (Video, Voice call, More options) -->
+<div class="flex items-center space-x-2.5 text-warm-200/90 flex-shrink-0">
+<!-- Video Call -->
+<button aria-label="Video Call" class="p-1.5 hover:text-white active:scale-95 transition-transform" type="button">
+<svg class="w-[19px] h-[19px] stroke-[1.8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9A2.25 2.25 0 0 0 13.5 5.25h-9A2.25 2.25 0 0 0 2.25 7.5v9A2.25 2.25 0 0 0 4.5 18.75Z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Phone Call -->
+<button aria-label="Audio Call" class="p-1.5 hover:text-white active:scale-95 transition-transform" type="button">
+<svg class="w-[18px] h-[18px] stroke-[1.8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Context Menu Dots -->
+<button aria-label="Chat details" class="p-1.5 hover:text-white active:scale-95 transition-transform" type="button">
+<svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 6.75a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM12 13.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM12 19.75a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z"></path>
+</svg>
+</button>
+</div>
+</header>
+<!-- END: Header -->
+<!-- BEGIN: Conversation Feed -->
+<main class="flex-1 overflow-y-auto px-3.5 pt-3 pb-2 flex flex-col justify-between" data-purpose="chat-messages-flow">
+<!-- Message 1: Outgoing from user -->
+<div class="flex flex-col items-end" data-purpose="message-outgoing">
+<div class="max-w-[78%] bg-espresso-800 text-warm-50 text-[13.5px] font-normal px-3.5 py-2 rounded-2xl rounded-tr-sm shadow-md border border-white/[0.03]">
+          Do we need to prepare a van?
+        </div>
+</div>
+<!-- Time Divider / Stamp -->
+<div class="text-center my-0.5">
+<span class="text-[11px] tracking-wide font-normal text-warm-500">8:16 PM</span>
+</div>
+<!-- Message 2 & 3: Incoming Group from Kira Lindegaard -->
+<div class="flex items-start space-x-2 max-w-[84%]" data-purpose="message-incoming-group">
+<!-- Kira Avatar -->
+<img alt="Kira Lindegaard" class="w-6 h-6 rounded-full object-cover ring-1 ring-white/10 mt-1 flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhblUyGto1DmYFV3Lz6tZpMxuObVRfPrl4nuH3IsE9iGQz14rrQ5sCcpTQdKDFueOxki16i2pbjzBc75ycr0qir-Z6NQgTMyp-IGHss1vQjN5q0E5FQQQUnZGYRUJRHtI5HhxlULOfUBoOcxhXpl1os8NXNlXR34zmQZRFsXbZaom_jtRuoIz6Vw3roIRvNc8w2yCFpvOCvlf7o5RAqA8WcFvrp8Txe5-W-H-crbstecQmd-kJDx-Q">
+<div class="flex flex-col space-y-1 min-w-0">
+<span class="text-xs font-medium text-warm-400 pl-1">Kira Lindegaard</span>
+<!-- Sub-message 1 -->
+<div class="bg-espresso-750/90 text-warm-100 text-[13.5px] font-normal px-3.5 py-2 rounded-2xl rounded-tl-sm shadow-sm border border-white/[0.03] backdrop-blur-sm self-start">
+            Oh, I think that's a good idea
+          </div>
+<!-- Sub-message 2 -->
+<div class="bg-espresso-750/90 text-warm-100 text-[13.5px] font-normal px-3.5 py-1.5 rounded-2xl rounded-tl-sm shadow-sm border border-white/[0.03] backdrop-blur-sm self-start flex items-center gap-1.5">
+            Now how we get that? <span class="text-base leading-none">🤔</span>
+</div>
+</div>
+</div>
+<!-- Time Divider / Stamp -->
+<div class="text-center my-0.5">
+<span class="text-[11px] tracking-wide font-normal text-warm-500">8:19 PM</span>
+</div>
+<!-- Message 4: Incoming from Akbar Lazuardi with Media Collage Stack -->
+<div class="flex items-start space-x-2 max-w-[90%]" data-purpose="message-incoming-media-group">
+<!-- Akbar Avatar -->
+<img alt="Akbar Lazuardi" class="w-6 h-6 rounded-full object-cover ring-1 ring-white/10 mt-1 flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp5yTeLOY0d3Wni8Uc1hudfpTar9d7l_zEvqFL7qWjVM9e1Bz218RqA_12db-BdRoM3-bDQkyo8BF3DwKgFaAsLSnYwVXZLSECVTIGhVoF7jIOc-_e_LyuSpJhcehErRELXDRUc0zOU2UM8Mfhapiv9oQhjOJiX-4KGxzfpifElvcKABUhTTfa5-qqyST8Ugp0mc9u7y8V5q2UdCvTNt8ySgNGdGK7Mfoa6XkUGAicrnIqwGnj4rw6">
+<div class="flex flex-col space-y-1.5 w-full">
+<span class="text-xs font-medium text-warm-400 pl-1">Akbar Lazuardi</span>
+<!-- Text bubble -->
+<div class="bg-espresso-750/90 text-warm-100 text-[13.5px] font-normal px-3.5 py-2 rounded-2xl rounded-tl-sm shadow-sm border border-white/[0.03] backdrop-blur-sm self-start">
+            We can use my dad van
+          </div>
+<!-- BEGIN: Scaled Overlapping Photos Collage Stack -->
+<div class="relative mt-1 mb-0.5 w-[220px] h-[170px] select-none pl-1" data-purpose="photo-stack-container">
+<!-- Left tilted card (~105px x 135px) -->
+<div class="absolute left-0.5 top-2.5 w-[105px] h-[135px] rounded-xl overflow-hidden photo-card-left border border-white/10 z-10 bg-espresso-900">
+<img alt="Van trunk preparation" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo5H_RPyVhACOE8z_huQAbYuIFId1HoQdW1VsoFawqfjxPPEvviQnbjaROcNGO2p6FfIxB-wrX5uOyJTI1o0v3oPqvM0NLHDxj96e4bwVvrYcHGJRgkaUAHddUdAk2_I9hTojIs5jPm0F-qDzdFej6KBbju3JmmsuantZC-vdICmCOa-EPUZ3adqa459QpS6u4kLfWIUXwjUjywNGI_-psaDgsGsH8O1Exe6rzpObSEamCQNLBiSL9">
+</div>
+<!-- Right tilted card (~105px x 135px) -->
+<div class="absolute right-2 top-3 w-[105px] h-[135px] rounded-xl overflow-hidden photo-card-right border border-white/10 z-10 bg-espresso-900">
+<img alt="Camping equipment setup" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOZHF6r9ffDu_7pvlTOgSOS9XnTExdbahLaoXeGw8QJYWzMlbL_zr-BkoHxFes84cECaoZSWODYgTNmyFv1efS6yqzH-FtaQHNTkLVGZjYx1AqKQlifBLBuuV7sBs16DkO5WhFF0f83FYZnkqzzXP9YB8MXGCcjzO8yfj_DEMKBzRpvuLUY-7qZhEuE6ambzHTEd1eIWpOH-kFsaWtKV1aO-8Fqr29vkFBg4oW59ol9q_wuWlfNXp1">
+</div>
+<!-- Center main card (~125px x 165px scaled down 20-25%) -->
+<div class="absolute left-11 top-0 w-[125px] h-[165px] rounded-xl overflow-hidden photo-card-center border border-white/20 bg-espresso-900 flex flex-col justify-end">
+<img alt="Dad's road trip camper van at dusk" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_ygdI1oFxmuhY4rT4cQV6A8QW5YW5RkxAvGMKzUuMHQw-hoFTGfZ-w7-kIBMA0EodglOe_siHysFWOHM1TOeC1LqEcT856WzXndr33z4bFkhVReyv1xZyym-rVq4L5F_xK9ALoAzQSAypA-uzmUKKDmqsrYsVJqOX-Zj44YmQLiDM_3ciVwcwCxjo_jIaPR_1SB-QxV0oKCmltus7uYlY65XzZVfFgnnI44aoKVi7CsQOrQTAaOJx">
+<!-- Gradient shade behind counter badge -->
+<div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
+<!-- +2 Photos Counter Pill -->
+<div class="relative z-30 mb-2 mx-auto">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-black/60 text-white backdrop-blur-md border border-white/15 tracking-tight shadow-sm">
+                  +2 photos
+                </span>
+</div>
+</div>
+</div>
+<!-- END: Scaled Overlapping Photos Collage Stack -->
+<!-- Reaction pills underneath the photos positioned snugly -->
+<div class="flex items-center space-x-1.5 pl-2 mt-0" data-purpose="media-reactions">
+<!-- Reaction 1: Fire -->
+<div class="flex items-center space-x-1 px-2 py-0.5 bg-espresso-800/90 border border-white/10 rounded-full shadow-sm">
+<span class="text-xs">🔥</span>
+<span class="text-[11px] font-medium text-warm-200">3</span>
+</div>
+<!-- Reaction 2: Heart -->
+<div class="flex items-center space-x-1 px-2 py-0.5 bg-espresso-800/90 border border-white/10 rounded-full shadow-sm">
+<span class="text-xs">❤️</span>
+<span class="text-[11px] font-medium text-warm-200">2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Time Divider / Stamp -->
+<div class="text-center my-0.5">
+<span class="text-[11px] tracking-wide font-normal text-warm-500">8:21 PM</span>
+</div>
+<!-- Message 5: Incoming from Khai Azzahra -->
+<div class="flex items-start space-x-2 max-w-[84%]" data-purpose="message-incoming">
+<!-- Khai Avatar -->
+<img alt="Khai Azzahra" class="w-6 h-6 rounded-full object-cover ring-1 ring-white/10 mt-1 flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv_PErCno9zVV3f3Xj1ghr1d-EZZeDGAm6Udj3lYT-v1umJ03n1CVnZ15jgQEXrqvX_p8Iun9PMhAQXWBSV_-kTmMPle-U46pxI0EhCY8xwOd7T6-9GLSuJlbdVL1snn7zpLJXEUr-08iHsEjJk0leJh75QGK3R_hUXV-57TbfKt-pS1l-8RqhPBTlOCqH-AnfXYouCe5JzddGVcddNWR6J-qxhClXIYiy8AU3DG4eaOeAm5EjzxLM">
+<div class="flex flex-col space-y-1">
+<span class="text-xs font-medium text-warm-400 pl-1">Khai Azzahra</span>
+<div class="bg-espresso-750/90 text-warm-100 text-[13.5px] font-normal px-3.5 py-2 rounded-2xl rounded-tl-sm shadow-sm border border-white/[0.03] backdrop-blur-sm self-start">
+            Oh that's nice Akbar
+          </div>
+</div>
+</div>
+<!-- Message 6: Outgoing mention with emoji -->
+<div class="flex flex-col items-end space-y-1 pt-0.5" data-purpose="message-outgoing">
+<div class="max-w-[82%] bg-espresso-800 text-warm-50 text-[13.5px] font-normal px-3.5 py-2 rounded-2xl rounded-tr-sm shadow-md border border-white/[0.04]">
+<span class="text-amber-500 font-semibold cursor-pointer">@Rohmad</span> would be the driver 🙂
+        </div>
+<span class="text-[10px] text-warm-500 pr-1">8:22 PM</span>
+</div>
+<!-- Bottom spacer so last bubbles are never clipped by floating composer -->
+<div class="h-2"></div>
+</main>
+<!-- END: Conversation Feed -->
+<!-- BEGIN: Floating Message Composer -->
+<div class="relative z-30 px-3.5 pb-5 pt-2 bg-gradient-to-t from-espresso-950 via-espresso-950/90 to-transparent" data-purpose="bottom-composer-dock">
+<div class="flex items-center space-x-2.5">
+<!-- Main Input Capsule -->
+<div class="flex-1 flex items-center bg-[#251B14]/90 border border-white/10 rounded-full px-3.5 py-2.5 backdrop-blur-md shadow-lg focus-within:border-warm-500/40 transition-colors">
+<!-- Attachment paperclip icon button -->
+<button aria-label="Add attachment" class="text-warm-400 hover:text-warm-200 transition-colors pr-2.5" type="button">
+<svg class="w-[19px] h-[19px] stroke-[1.8] transform rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.373L8.552 18.32a1.5 1.5 0 0 1-2.121-2.121l9.879-9.88" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Input Text Field -->
+<input class="flex-1 bg-transparent text-[14px] text-warm-100 placeholder-warm-600 focus:outline-none border-0 p-0 leading-tight focus:ring-0" placeholder="Type here" type="text">
+<!-- Quick Camera Action Icon -->
+<button aria-label="Open camera" class="text-warm-400 hover:text-warm-200 transition-colors pl-2" type="button">
+<svg class="w-5 h-5 stroke-[1.8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Floating Plus / Action Button (Matches Screen 01 FAB aesthetic) -->
+<button aria-label="More actions" class="w-11 h-11 flex-shrink-0 rounded-full bg-[#342820] hover:bg-[#3D2F26] text-warm-200 border border-white/10 flex items-center justify-center shadow-lg active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5 stroke-[2.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 4.5v15m7.5-7.5h-15" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- END: Floating Message Composer -->
+</div>
+
+
+</body></html>

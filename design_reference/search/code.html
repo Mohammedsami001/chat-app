@@ -1,0 +1,486 @@
+<!DOCTYPE html><html class="h-full bg-[#130E0B]" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Screen 05 — Search</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#130E0B',
+              900: '#18110D',
+              850: '#1C1410',
+              800: '#201510',
+              750: '#251812',
+              700: '#291A13',
+              600: '#38241B',
+              500: '#4D3327',
+              border: '#3D271D',
+            },
+            accent: {
+              amber: '#E0A364',
+              gold: '#D48B47',
+            },
+            sand: {
+              100: '#F4EDE6',
+              300: '#D6C7BC',
+              400: '#9C897D',
+              500: '#7D6B60',
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'SF Pro Display', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Atmospheric Styles -->
+<style data-purpose="background-glow">
+    .app-ambient-glow {
+      background: radial-gradient(circle at 50% 0%, #301d14 0%, #18110d 55%, #130E0B 100%);
+    }
+    .surface-frosted {
+      background: rgba(32, 21, 16, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<!-- END: Custom Atmospheric Styles -->
+</head>
+<body class="h-full text-[#F4EDE6] antialiased select-none font-sans bg-[#130E0B] flex justify-center items-start">
+<!-- BEGIN: Mobile App Container (Edge-to-Edge) -->
+<main class="w-full max-w-md min-h-screen app-ambient-glow flex flex-col relative px-4 pt-4 pb-3">
+<!-- BEGIN: TopHeader -->
+<header class="flex items-center justify-between py-2 mb-3" data-purpose="top-header">
+<button aria-label="Back" class="w-10 h-10 rounded-full surface-frosted border border-[#3D271D]/60 flex items-center justify-center text-[#F4EDE6] active:scale-95 transition-transform" id="btn-back">
+<svg class="w-5 h-5 stroke-current" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<line x1="19" x2="5" y1="12" y2="12"></line>
+<polyline points="12 19 5 12 12 5"></polyline>
+</svg>
+</button>
+<h1 class="text-lg font-semibold tracking-tight text-[#F4EDE6]">Search</h1>
+<button aria-label="Filter Options" class="w-10 h-10 rounded-full surface-frosted border border-[#3D271D]/60 flex items-center justify-center text-[#9C897D] hover:text-[#F4EDE6] active:scale-95 transition" id="btn-tune">
+<svg class="w-5 h-5 stroke-current" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="4" x2="4" y1="21" y2="14"></line>
+<line x1="4" x2="4" y1="10" y2="3"></line>
+<line x1="12" x2="12" y1="21" y2="12"></line>
+<line x1="12" x2="12" y1="8" y2="3"></line>
+<line x1="20" x2="20" y1="21" y2="16"></line>
+<line x1="20" x2="20" y1="12" y2="3"></line>
+<line x1="1" x2="7" y1="14" y2="14"></line>
+<line x1="9" x2="15" y1="8" y2="8"></line>
+<line x1="17" x2="23" y1="16" y2="16"></line>
+</svg>
+</button>
+</header>
+<!-- END: TopHeader -->
+<!-- BEGIN: SearchInputBar -->
+<section class="relative mb-3" data-purpose="search-bar-section">
+<div class="relative flex items-center w-full h-12 rounded-2xl bg-[#201510] border border-[#3D271D] px-3.5 focus-within:border-[#E0A364]/70 transition-colors shadow-inner">
+<!-- Magnifying Glass Icon -->
+<svg class="w-5 h-5 text-[#9C897D] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<!-- Search Input Field -->
+<input autocomplete="off" class="w-full bg-transparent border-0 text-[#F4EDE6] placeholder-[#9C897D] text-sm focus:ring-0 px-3 outline-none" id="search-input" placeholder="Search messages or people" type="text">
+<!-- Clear Button -->
+<button aria-label="Clear Search Input" class="hidden w-6 h-6 rounded-full bg-[#38241B] text-[#9C897D] hover:text-[#F4EDE6] flex items-center justify-center shrink-0 text-xs transition" id="btn-clear">
+          ✕
+        </button>
+</div>
+</section>
+<!-- END: SearchInputBar -->
+<!-- BEGIN: FilterChips -->
+<nav class="flex items-center gap-2 overflow-x-auto scrollbar-none pb-3 mb-2 px-1" data-purpose="filter-navigation">
+<button class="chip active-chip px-4 py-1.5 rounded-full text-xs font-medium bg-[#38241B] text-[#F4EDE6] border border-[#E0A364]/40 transition shrink-0" data-filter="all">All</button>
+<button class="chip px-4 py-1.5 rounded-full text-xs font-medium bg-[#201510] text-[#9C897D] border border-[#3D271D] hover:text-[#F4EDE6] transition shrink-0" data-filter="messages">Messages</button>
+<button class="chip px-4 py-1.5 rounded-full text-xs font-medium bg-[#201510] text-[#9C897D] border border-[#3D271D] hover:text-[#F4EDE6] transition shrink-0" data-filter="people">People</button>
+<button class="chip px-4 py-1.5 rounded-full text-xs font-medium bg-[#201510] text-[#9C897D] border border-[#3D271D] hover:text-[#F4EDE6] transition shrink-0" data-filter="groups">Groups</button>
+<button class="chip px-4 py-1.5 rounded-full text-xs font-medium bg-[#201510] text-[#9C897D] border border-[#3D271D] hover:text-[#F4EDE6] transition shrink-0" data-filter="media">Media</button>
+</nav>
+<!-- END: FilterChips -->
+<!-- ============================================== -->
+<!-- STATE A: EMPTY / RECENT SEARCHES & CHATS -->
+<!-- ============================================== -->
+<div class="space-y-6" data-purpose="recent-empty-state" id="state-empty">
+<!-- BEGIN: RecentSearchesSection -->
+<section data-purpose="recent-queries-group">
+<div class="flex items-center justify-between mb-2.5">
+<h2 class="text-xs font-medium uppercase tracking-wider text-[#9C897D]">Recent searches</h2>
+<button class="text-xs text-[#7D6B60] hover:text-[#E0A364] transition" id="btn-clear-all-recent">Clear all</button>
+</div>
+<div class="space-y-0.5" id="recent-search-list"><!-- Recent Item: Kira Lindegaard -->
+<div class="recent-item flex items-center justify-between py-2.5 px-1 rounded-lg hover:bg-[#201510]/60 cursor-pointer transition group" data-query="Kira Lindegaard">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#201510] flex items-center justify-center text-[#9C897D] group-hover:text-[#E0A364] border border-[#3D271D]/40">
+<svg class="w-4 h-4 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<span class="text-sm font-medium text-[#F4EDE6]">Kira Lindegaard</span>
+</div>
+<button class="btn-remove-recent p-1 text-[#7D6B60] hover:text-[#F4EDE6] rounded-md transition" title="Remove">✕</button>
+</div>
+<!-- Recent Item: "van" -->
+<div class="recent-item flex items-center justify-between py-2.5 px-1 rounded-lg hover:bg-[#201510]/60 cursor-pointer transition group" data-query="van">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#201510] flex items-center justify-center text-[#9C897D] group-hover:text-[#E0A364] border border-[#3D271D]/40">
+<svg class="w-4 h-4 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<span class="text-sm font-medium text-[#F4EDE6]">van</span>
+</div>
+<button class="btn-remove-recent p-1 text-[#7D6B60] hover:text-[#F4EDE6] rounded-md transition" title="Remove">✕</button>
+</div>
+<!-- Recent Item: Khadija Dubois -->
+<div class="recent-item flex items-center justify-between py-2.5 px-1 rounded-lg hover:bg-[#201510]/60 cursor-pointer transition group" data-query="Khadija Dubois">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#201510] flex items-center justify-center text-[#9C897D] group-hover:text-[#E0A364] border border-[#3D271D]/40">
+<svg class="w-4 h-4 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+</div>
+<span class="text-sm font-medium text-[#F4EDE6]">Khadija Dubois</span>
+</div>
+<button class="btn-remove-recent p-1 text-[#7D6B60] hover:text-[#F4EDE6] rounded-md transition" title="Remove">✕</button>
+</div></div>
+</section>
+<!-- END: RecentSearchesSection -->
+<!-- BEGIN: RecentConversationsSection -->
+<section data-purpose="recent-conversations-group">
+<h2 class="text-xs font-medium uppercase tracking-wider text-[#9C897D] mb-2.5">Recent conversations</h2>
+<div class="space-y-2"><!-- Conversation 1: Visit Denpasar Group -->
+<article class="flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-[#201510]/50 cursor-pointer transition border-b border-[#3D271D]/30" data-action="open-chat">
+<div class="relative w-12 h-12 rounded-full overflow-hidden bg-[#291A13] shrink-0 border border-[#3D271D]/60">
+<img alt="Visit Denpasar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr36_qprb2ib0hMVv0bJ732vM1wkINarpDPvfBk4Je0FD0EmYD2xd9TY4JbKsV-_xSLbIHLnhpEKGVJblzc1SBiqAdbPSWOJHDPu1XboiZz1lIng6cHt4D03zw-9t0Oa-UcKF5osf9Nr3ebbZ6493rZn8NZcGquioochAnhhJwvjmGsTaoALqVM-dgYcvheLGkqXzZI0NUDMgs9V3DD99YIsaQrDWNm7KMokNVSi00ub4sisL-Lwms">
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="text-sm font-semibold text-[#F4EDE6] truncate">Visit Denpasar</h3>
+<span class="text-[11px] text-[#7D6B60]">8:19 PM</span>
+</div>
+<p class="text-xs truncate text-[#D6C7BC]">
+<span class="text-[#D6C7BC]">Akbar:</span> We can use my dad van
+</p>
+</div>
+</article>
+<!-- Conversation 2: Kira Lindegaard -->
+<article class="flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-[#201510]/50 cursor-pointer transition border-b border-[#3D271D]/30" data-action="open-chat">
+<div class="relative w-12 h-12 rounded-full overflow-hidden bg-[#291A13] shrink-0 border border-[#3D271D]/60">
+<img alt="Kira Lindegaard" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI9KbxzYQvEhB_s_FHtknB-Y-s6ukn5M5OXzterFaI2FPjXAkkYfSqnwLI7ACtA7Ik3_TAcQt5j8P78vR7DNIfLhGlTMk8Q-j5bbzHwdXDSJzVXaZAjz5Lcx7qNfYK2IS4wzlfE-sEs9GmgbjE4cE2bu12Kx_pHaCZUrUevLV3_zlAMycI2DREQMEQlC0lfCd7zMzc37Qz7wuCP_XmnpGtmvl9DlD9sYWpH_mjamHmbpX4PZaHT5jB">
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-[#E0A364] border-2 border-[#130E0B] rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="text-sm font-semibold text-[#F4EDE6] truncate">Kira Lindegaard</h3>
+<span class="text-[11px] text-[#7D6B60]">2 mins</span>
+</div>
+<p class="text-xs truncate flex items-center gap-1 text-[#D6C7BC]">
+<svg class="w-3.5 h-3.5 text-[#E0A364] inline" fill="currentColor" viewBox="0 0 16 16">
+<path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.21 8.32a.733.733 0 0 1 1.04-1.033l3.08 3.1 5.406-6.417z"></path>
+</svg>
+Got it, thanks Kira!
+</p>
+</div>
+</article>
+<!-- Conversation 3: Khadija Dubois -->
+<article class="flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-[#201510]/50 cursor-pointer transition" data-action="open-chat">
+<div class="relative w-12 h-12 rounded-full overflow-hidden bg-[#291A13] shrink-0 border border-[#3D271D]/60">
+<img alt="Khadija Dubois" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBysAUXNuwc0T2OyKvlmOeKCYVppj9cdcYw5dZktBf1GwTxwZ0ywbNdOCAsExVNoah2eepi6GrDU__6TMTKVtrSJ2Tlnerq-1A2vJloCkmgi_9aGSA93ct2s5HnVHhrW4EgCEGohNOQB4khVh9pwwgfCJY-TsIvU0BjFlc-6ein1wyT1ov3Nf4cOhhoGGNt4tlNCEH8Lg0p8KAolNZG7vLIwhugcOj0Sg3zJqvaCvqEQ-166RjVjTe5">
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-[#E0A364] border-2 border-[#130E0B] rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline mb-0.5">
+<h3 class="text-sm font-semibold text-[#F4EDE6] truncate">Khadija Dubois</h3>
+<span class="text-[11px] text-[#7D6B60]">12 mins</span>
+</div>
+<p class="text-xs truncate text-[#D6C7BC]">No, I think we can start at 8pm, wdyt?</p>
+</div>
+<!-- Notification Badge indicator -->
+<span class="w-5 h-5 rounded-full bg-[#E0A364] text-[#130E0B] text-[10px] font-bold flex items-center justify-center shrink-0">2</span>
+</article></div>
+</section>
+<!-- END: RecentConversationsSection -->
+</div>
+<!-- END: State A -->
+<!-- ============================================== -->
+<!-- STATE B: SEARCH RESULTS (Populated for "van") -->
+<!-- ============================================== -->
+<div class="space-y-6 hidden" data-purpose="search-results-state" id="state-results">
+<!-- Results Header Counter -->
+<div class="flex items-center justify-between pb-1">
+<p class="text-xs text-[#9C897D]">Found <span class="text-[#F4EDE6] font-semibold" id="results-count">6 results</span> for <span class="text-[#E0A364]" id="results-query-label">"van"</span></p>
+<span class="text-[11px] text-[#7D6B60]">Sorted by relevance</span>
+</div>
+<!-- BEGIN: MessagesResultsSection -->
+<section data-purpose="results-messages" id="category-messages">
+<h2 class="text-xs font-medium uppercase tracking-wider text-[#9C897D] mb-2.5 flex items-center gap-1.5">
+<span class="">Messages</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded-full bg-[#38241B] text-[#E0A364]">3</span>
+</h2>
+<div class="space-y-2">
+<!-- Message Result 1 -->
+<article class="p-3.5 rounded-2xl bg-[#201510] border border-[#3D271D] hover:border-[#E0A364]/40 cursor-pointer transition">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full overflow-hidden bg-[#291A13]">
+<img alt="Visit Denpasar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxoMHGLButfTH-VFGfaTmmRKHSSFpIhVlPBJ5ln_tMd7VVc8ADFZZqet1CM3MRvGczW6DVWiKvRyvwhcfU-CDvtLW9QnTBZgkc4sVR3u9PcXzAIdfZ3gZG7MActe2HQatkIzzTjgiF8XRFCoGZwdDhOXNHxPmZXoD-qQle5sKBiWs4ZvWZ9hiSbw5MB8aYbGvPTeaVGRcfgtOAVm6sOf6jdUUbM4zggzcVuH5SJA_W24N31WSkmTNp">
+</div>
+<span class="text-xs font-medium text-[#F4EDE6]">Visit Denpasar</span>
+</div>
+<span class="text-[11px] text-[#7D6B60]">8:16 PM</span>
+</div>
+<p class="text-xs text-[#D6C7BC] pl-8">
+              Do we need to prepare a <mark class="text-[#E0A364] bg-[#E0A364]/15 px-1 py-0.5 rounded font-medium">van</mark>?
+            </p>
+</article>
+<!-- Message Result 2 -->
+<article class="p-3.5 rounded-2xl bg-[#201510] border border-[#3D271D] hover:border-[#E0A364]/40 cursor-pointer transition">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full overflow-hidden bg-[#291A13]">
+<img alt="Akbar Lazwardi" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAadCbFrAnXUbW7fMYa1VqqBkFZ-uFhfO_Y666If9_s5tPqPiBVaHbFr75HZkYYYEJa_X9fypsnl_Jpg8qIkQ6vl8VAXCoU9W7ODs-f7DBLeuvte5_1qs4VD20q4j--_u5-7uPAFmYNIDv5KqnKcZhyluaI1_fORHsvIxU35p3JXUMq_ViEvyjbli4M63Kzzw03lZfPurpvdmx3ppFUBYWT2twjB4AcFmTo1fqizJRqpcqXQ7-Y0cHI">
+</div>
+<span class="text-xs font-medium text-[#F4EDE6]">Akbar Lazwardi</span>
+</div>
+<span class="text-[11px] text-[#7D6B60]">8:19 PM</span>
+</div>
+<p class="text-xs text-[#D6C7BC] pl-8">
+              We can use my dad <mark class="text-[#E0A364] bg-[#E0A364]/15 px-1 py-0.5 rounded font-medium">van</mark>
+</p>
+</article>
+<!-- Message Result 3 -->
+<article class="p-3.5 rounded-2xl bg-[#201510] border border-[#3D271D] hover:border-[#E0A364]/40 cursor-pointer transition">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full overflow-hidden bg-[#291A13]">
+<img alt="Visit Denpasar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWyXYfK5nNbZCpTn76nAjGWcOMsbOq7l3hKZQiMS5EBf4HrtfmXNYzWVmSaBf_FJaQ-IbbSn7eMK3X_6fII81KxrH7G0MfQ3eSjhpC5RxMzRHpP987crck4IIqUeIRGN-Ztwxn4_wpWVS6Ww28DoDPg3zEy7oEQtB9AgZH0LVs_VkanqG0TrWQBtd6Dg2U6ZcGo2iqdsE8ragoeDiCog5P2x5rkY79ed17gAVn2qO85Ja0H3FreNvw">
+</div>
+<span class="text-xs font-medium text-[#F4EDE6]">Visit Denpasar</span>
+</div>
+<span class="text-[11px] text-[#7D6B60]">8:22 PM</span>
+</div>
+<p class="text-xs text-[#D6C7BC] pl-8">
+<span class="text-[#E0A364]">@Rohmad</span> would be the driver for the <mark class="text-[#E0A364] bg-[#E0A364]/15 px-1 py-0.5 rounded font-medium">van</mark> 😉
+            </p>
+</article>
+</div>
+</section>
+<!-- END: MessagesResultsSection -->
+<!-- BEGIN: MediaResultsSection -->
+<section data-purpose="results-media" id="category-media">
+<div class="flex items-center justify-between mb-2.5">
+<h2 class="text-xs font-medium uppercase tracking-wider text-[#9C897D] flex items-center gap-1.5">
+<span class="">Media</span>
+<span class="text-[10px] px-1.5 py-0.2 rounded-full bg-[#38241B] text-[#E0A364]">3 photos</span>
+</h2>
+<span class="text-[11px] text-[#7D6B60]">Visit Denpasar</span>
+</div>
+<!-- Media Grid based on camper van roadtrip imagery -->
+<div class="grid grid-cols-3 gap-2 p-2.5 rounded-2xl bg-[#201510] border border-[#3D271D]">
+<div class="relative aspect-square rounded-xl overflow-hidden group cursor-pointer">
+<img alt="Camper Van Interior setup" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRKRe0qyblASM3l3NClXu9QbdHUk9PP6G6mvzaBv250DqmM_Fky4ZMIycnYk9pSnXMEbEKyZuQnPVafq6Uvk7i4WI4Im_BoE1ogYKx4m1l7h10g3V8DzR5ataZbbk91OmZPUWw8uLKz0XYo8xAt35dfH0w7jcBhQ9kKsA8XBV65vlrSMmWMG8RKt_dMvcVrIB1oArbi-cs2COy_SlkGiM2i12-Czr56cfV8wGTiHI--jbYI-pxlzTf">
+<span class="absolute bottom-1 right-1 text-[9px] bg-black/60 px-1 py-0.5 rounded text-white backdrop-blur-sm">8:20 PM</span>
+</div>
+<div class="relative aspect-square rounded-xl overflow-hidden group cursor-pointer ring-1 ring-[#E0A364]/50">
+<img alt="Van road trip sunset" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJkxdpVeZ5TfNM9OfDzy7ct33pOy1N_f3NGnt6rqULge6PHZl5sXcmnEbHCQCW85pLRqrKXs-RUz2KJKPEjGjP05WUmZPLkFclNknYwccB_DJ3xG2nHbAED3nS_utkgdAX7WBVFTYm9RCYAIpCdTYx7K8KKI36XJgWDR9IxU2xtdqC5IcUH4N_hGPXL4O3VwzMpISTR1UTNm_xbGGC-OypafzVB0WBCWiQFe9ZJEYUK0GY73kJNeJh">
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-1.5">
+<span class="text-[9px] font-semibold text-[#E0A364] flex items-center gap-1">
+                🔥 3 <span class="text-white font-normal">❤️ 2</span>
+</span>
+</div>
+</div>
+<div class="relative aspect-square rounded-xl overflow-hidden group cursor-pointer">
+<img alt="Camper Van trunk storage bed" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0is29UrhYBoaG9OHFCNlViC9Cobr73Bn6pWTEzPANSF0ceKTCBHH7NqrVlnYAMVrEkVVBcOF62iXnqt-BGOu7LTTVUGH3aa6PTFS82J9ColIHMK0ULHEYl8vqldisyu74qqK8UBtcAN56ggIsBg4ajKq-mKL4-dyKDRIGm1r8kT8yeUVLAXGpSnnftyy-LhG1a_y_NZoyjh643so7_ZUtlHaO8dAQlQcxTYoGoQjr9tzlKcObxHi1">
+<span class="absolute bottom-1 right-1 text-[9px] bg-black/60 px-1 py-0.5 rounded text-white backdrop-blur-sm">8:20 PM</span>
+</div>
+</div>
+</section>
+<!-- END: MediaResultsSection -->
+<!-- BEGIN: PeopleResultsSection -->
+<section data-purpose="results-people" id="category-people">
+<h2 class="text-xs font-medium uppercase tracking-wider text-[#9C897D] mb-2.5">Related People</h2>
+<div class="space-y-2">
+<!-- Akbar Lazwardi (Van Owner) -->
+<article class="flex items-center justify-between p-3 rounded-2xl bg-[#201510] border border-[#3D271D] hover:border-[#E0A364]/30 cursor-pointer transition">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-[#291A13] shrink-0">
+<img alt="Akbar Lazwardi" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYrYKgusF_PYsnn5I62mBo4pkb3oPDUa5g6hkfRVn2N683L70tVw8gZ9do6lR_-cIZtpNq_sHKL6l_ZT5GxHeZgRFt2_ITHfpQcvyw5AEsUvbM9r04tfui3Ns1kCXs11m_O4DWeGEoA7Z9nf2EfokYQJZ_od5951hfeor9FnHeD1XkrwoKcgFBjsQ_C1oVPum_sPH4dvwwPqAvh9y7Ar7APT5NfDmr8ml1VsKQDHdURgXniokJAXmI">
+</div>
+<div>
+<h3 class="text-sm font-semibold text-[#F4EDE6]">Akbar Lazwardi</h3>
+<p class="text-xs text-[#9C897D]">Offered dad's <mark class="text-[#E0A364] bg-[#E0A364]/15 px-1 rounded font-medium">van</mark></p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-[#291A13] hover:bg-[#38241B] text-xs text-[#E0A364] border border-[#E0A364]/30 transition">
+              Message
+            </button>
+</article>
+</div>
+</section>
+<!-- END: PeopleResultsSection -->
+</div>
+<!-- END: State B -->
+<!-- BEGIN: FloatingReviewerToggleBar -->
+<!-- Allows instant evaluation between Empty/Recent State and Populated 'van' Search State -->
+
+<!-- END: FloatingReviewerToggleBar -->
+</main>
+<!-- END: Mobile App Container -->
+<!-- BEGIN: SearchInteractionScript -->
+<script data-purpose="search-interaction-logic">
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('search-input');
+      const btnClear = document.getElementById('btn-clear');
+      const stateEmpty = document.getElementById('state-empty');
+      const stateResults = document.getElementById('state-results');
+      const resultsQueryLabel = document.getElementById('results-query-label');
+      const recentSearchList = document.getElementById('recent-search-list');
+      const btnClearAllRecent = document.getElementById('btn-clear-all-recent');
+      
+      const toggleEmptyView = document.getElementById('toggle-empty-view');
+      const toggleResultsView = document.getElementById('toggle-results-view');
+      const chips = document.querySelectorAll('.chip');
+
+      // Helper function to switch to results view
+      function showResults(query) {
+        stateEmpty.classList.add('hidden');
+        stateResults.classList.remove('hidden');
+        btnClear.classList.remove('hidden');
+        resultsQueryLabel.textContent = `"${query || 'van'}"`;
+
+        // Update floating switcher pills
+        toggleResultsView.classList.add('bg-[#38241B]', 'text-[#F4EDE6]', 'border', 'border-[#E0A364]/40');
+        toggleResultsView.classList.remove('text-[#9C897D]', 'bg-transparent');
+        toggleEmptyView.classList.remove('bg-[#38241B]', 'text-[#F4EDE6]', 'border', 'border-[#E0A364]/40');
+        toggleEmptyView.classList.add('text-[#9C897D]', 'bg-transparent');
+      }
+
+      // Helper function to switch to empty view
+      function showEmpty() {
+        stateEmpty.classList.remove('hidden');
+        stateResults.classList.add('hidden');
+        btnClear.classList.add('hidden');
+
+        // Update floating switcher pills
+        toggleEmptyView.classList.add('bg-[#38241B]', 'text-[#F4EDE6]', 'border', 'border-[#E0A364]/40');
+        toggleEmptyView.classList.remove('text-[#9C897D]', 'bg-transparent');
+        toggleResultsView.classList.remove('bg-[#38241B]', 'text-[#F4EDE6]', 'border', 'border-[#E0A364]/40');
+        toggleResultsView.classList.add('text-[#9C897D]', 'bg-transparent');
+      }
+
+      // Live typing handling
+      searchInput.addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val.length > 0) {
+          btnClear.classList.remove('hidden');
+          showResults(val);
+        } else {
+          showEmpty();
+        }
+      });
+
+      // Clear button
+      btnClear.addEventListener('click', () => {
+        searchInput.value = '';
+        showEmpty();
+        searchInput.focus();
+      });
+
+      // Clicking on recent search tags
+      document.querySelectorAll('.recent-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          if (e.target.closest('.btn-remove-recent')) {
+            e.stopPropagation();
+            item.remove();
+            return;
+          }
+          const query = item.getAttribute('data-query');
+          searchInput.value = query;
+          showResults(query);
+        });
+      });
+
+      // Clear all recents
+      if (btnClearAllRecent) {
+        btnClearAllRecent.addEventListener('click', () => {
+          recentSearchList.innerHTML = `
+            <div class="px-3 py-4 text-center text-xs text-[#7D6B60]">
+              No recent searches
+            </div>
+          `;
+        });
+      }
+
+      // Category chips filter toggle
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => {
+            c.classList.remove('bg-[#38241B]', 'text-[#F4EDE6]', 'border-[#E0A364]/40');
+            c.classList.add('bg-[#201510]', 'text-[#9C897D]', 'border-[#3D271D]');
+          });
+          chip.classList.add('bg-[#38241B]', 'text-[#F4EDE6]', 'border-[#E0A364]/40');
+          chip.classList.remove('bg-[#201510]', 'text-[#9C897D]', 'border-[#3D271D]');
+
+          const filter = chip.getAttribute('data-filter');
+          const catMessages = document.getElementById('category-messages');
+          const catMedia = document.getElementById('category-media');
+          const catPeople = document.getElementById('category-people');
+
+          if (filter === 'all') {
+            catMessages.classList.remove('hidden');
+            catMedia.classList.remove('hidden');
+            catPeople.classList.remove('hidden');
+          } else if (filter === 'messages') {
+            catMessages.classList.remove('hidden');
+            catMedia.classList.add('hidden');
+            catPeople.classList.add('hidden');
+          } else if (filter === 'media') {
+            catMessages.classList.add('hidden');
+            catMedia.classList.remove('hidden');
+            catPeople.classList.add('hidden');
+          } else if (filter === 'people') {
+            catMessages.classList.add('hidden');
+            catMedia.classList.add('hidden');
+            catPeople.classList.remove('hidden');
+          } else {
+            // For other groups/empty states
+            catMessages.classList.add('hidden');
+            catMedia.classList.add('hidden');
+            catPeople.classList.add('hidden');
+          }
+        });
+      });
+
+      // Bottom view switcher controls
+      toggleEmptyView.addEventListener('click', () => {
+        searchInput.value = '';
+        showEmpty();
+      });
+
+      toggleResultsView.addEventListener('click', () => {
+        searchInput.value = 'van';
+        showResults('van');
+      });
+    });
+  </script>
+<!-- END: SearchInteractionScript -->
+
+
+</body></html>
