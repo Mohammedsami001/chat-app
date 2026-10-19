@@ -15,6 +15,7 @@ import '../features/chats/screens/search_screen.dart';
 import '../features/profile/screens/edit_profile_screen.dart';
 import '../features/profile/screens/profile_screen.dart';
 import '../features/profile/screens/settings_screen.dart';
+import '../features/updates/models/status_update.dart';
 import '../features/updates/screens/create_status_screen.dart';
 import '../features/updates/screens/status_viewer_screen.dart';
 import '../features/updates/screens/updates_screen.dart';
@@ -189,7 +190,10 @@ GoRouter createAppRouter({
         path: AppRoutes.statusViewer,
         name: AppRouteNames.statusViewer,
         builder: (BuildContext context, GoRouterState state) {
-          return const StatusViewerScreen();
+          final status = state.extra is StatusUpdate
+              ? state.extra as StatusUpdate
+              : null;
+          return StatusViewerScreen(status: status);
         },
       ),
       GoRoute(

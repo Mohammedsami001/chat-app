@@ -3,14 +3,22 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../models/status_update.dart';
 
 /// Status viewer screen placeholder for inspecting contact updates/stories.
 /// Pushed above the main navigation shell.
 class StatusViewerScreen extends StatelessWidget {
-  const StatusViewerScreen({super.key});
+  const StatusViewerScreen({super.key, this.status});
+
+  /// Optional status update to display.
+  final StatusUpdate? status;
 
   @override
   Widget build(BuildContext context) {
+    final name = status?.name ?? 'Kira Lindegaard';
+    final avatarUrl = status?.avatarUrl;
+    final timestamp = status?.timestamp ?? '12 minutes ago';
+
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
@@ -21,15 +29,19 @@ class StatusViewerScreen extends StatelessWidget {
           onPressed: () => context.pop(),
         ),
         leadingWidth: 56.0,
-        title: const Row(
+        title: Row(
           children: [
-            AppAvatar(name: 'Kira Lindegaard', size: AppDimensions.avatarSm),
-            SizedBox(width: AppDimensions.spaceSm),
+            AppAvatar(
+              name: name,
+              imageUrl: avatarUrl,
+              size: AppDimensions.avatarSm,
+            ),
+            const SizedBox(width: AppDimensions.spaceSm),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Kira Lindegaard', style: AppTypography.titleMedium),
-                Text('12 minutes ago', style: AppTypography.caption),
+                Text(name, style: AppTypography.titleMedium),
+                Text(timestamp, style: AppTypography.caption),
               ],
             ),
           ],
@@ -57,24 +69,29 @@ class StatusViewerScreen extends StatelessWidget {
                   borderRadius: AppDimensions.borderRadiusBase,
                   border: Border.all(color: AppColors.borderGlass),
                 ),
-                child: const Column(
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.motion_photos_on_outlined,
                       size: 64.0,
                       color: AppColors.primary,
                     ),
-                    SizedBox(height: AppDimensions.spaceMd),
-                    Text(
+                    const SizedBox(height: AppDimensions.spaceMd),
+                    const Text(
                       'Status Story View',
                       style: AppTypography.headerMedium,
                     ),
-                    SizedBox(height: AppDimensions.spaceXs),
-                    Text(
-                      'Interactive story player will be implemented in Phase 4',
-                      style: AppTypography.bodySmall,
-                      textAlign: TextAlign.center,
+                    const SizedBox(height: AppDimensions.spaceXs),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                      child: Text(
+                        '$name · Posted $timestamp',
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ],
                 ),
