@@ -4,6 +4,7 @@ import '../../../core/widgets/app_chat_bubble.dart';
 import 'chat_category.dart';
 import 'chat_contact.dart';
 import 'chat_conversation.dart';
+import 'chat_media_item.dart';
 import 'chat_message.dart';
 import 'story_item.dart';
 
@@ -240,7 +241,7 @@ abstract final class ChatSampleData {
     // Message 6: Outgoing mention with emoji
     ChatMessage(
       id: 'msg-6',
-      text: '@Rohmad would be the driver 🙂',
+      text: '@Rohmad would be the driver for the van 😉',
       highlightedMention: '@Rohmad',
       timestamp: '8:22 PM',
       isOutgoing: true,
@@ -342,6 +343,35 @@ abstract final class ChatSampleData {
     return conversations.first;
   }
 
+  /// Sample media items for the Search screen matching Stitch reference.
+  static const List<ChatMediaItem> sampleMedia = [
+    ChatMediaItem(
+      id: 'media-1',
+      conversationId: 'visit-denpasar',
+      conversationName: 'Visit Denpasar',
+      imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCRKRe0qyblASM3l3NClXu9QbdHUk9PP6G6mvzaBv250DqmM_Fky4ZMIycnYk9pSnXMEbEKyZuQnPVafq6Uvk7i4WI4Im_BoE1ogYKx4m1l7h10g3V8DzR5ataZbbk91OmZPUWw8uLKz0XYo8xAt35dfH0w7jcBhQ9kKsA8XBV65vlrSMmWMG8RKt_dMvcVrIB1oArbi-cs2COy_SlkGiM2i12-Czr56cfV8wGTiHI--jbYI-pxlzTf',
+      title: 'Camper Van Interior setup',
+      timestamp: '8:20 PM',
+    ),
+    ChatMediaItem(
+      id: 'media-2',
+      conversationId: 'visit-denpasar',
+      conversationName: 'Visit Denpasar',
+      imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAJkxdpVeZ5TfNM9OfDzy7ct33pOy1N_f3NGnt6rqULge6PHZl5sXcmnEbHCQCW85pLRqrKXs-RUz2KJKPEjGjP05WUmZPLkFclNknYwccB_DJ3xG2nHbAED3nS_utkgdAX7WBVFTYm9RCYAIpCdTYx7K8KKI36XJgWDR9IxU2xtdqC5IcUH4N_hGPXL4O3VwzMpISTR1UTNm_xbGGC-OypafzVB0WBCWiQFe9ZJEYUK0GY73kJNeJh',
+      title: 'Van road trip sunset',
+      timestamp: '8:20 PM',
+      reactionsSummary: '🔥 3  ❤️ 2',
+    ),
+    ChatMediaItem(
+      id: 'media-3',
+      conversationId: 'visit-denpasar',
+      conversationName: 'Visit Denpasar',
+      imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA0is29UrhYBoaG9OHFCNlViC9Cobr73Bn6pWTEzPANSF0ceKTCBHH7NqrVlnYAMVrEkVVBcOF62iXnqt-BGOu7LTTVUGH3aa6PTFS82J9ColIHMK0ULHEYl8vqldisyu74qqK8UBtcAN56ggIsBg4ajKq-mKL4-dyKDRIGm1r8kT8yeUVLAXGpSnnftyy-LhG1a_y_NZoyjh643so7_ZUtlHaO8dAQlQcxTYoGoQjr9tzlKcObxHi1',
+      title: 'Camper Van trunk storage bed',
+      timestamp: '8:20 PM',
+    ),
+  ];
+
   /// Retrieves initial messages for a given chat ID.
   static List<ChatMessage> getMessagesForChat(String id) {
     if (id == 'visit-denpasar') {
@@ -361,4 +391,63 @@ abstract final class ChatSampleData {
       ),
     ];
   }
+
+  /// Returns all messages across conversations formatted for search results.
+  static List<SearchMessageResult> getAllSearchableMessages() {
+    final results = <SearchMessageResult>[];
+
+    // 1. Visit Denpasar messages
+    for (final msg in visitDenpasarMessages) {
+      results.add(
+        SearchMessageResult(
+          conversationId: 'visit-denpasar',
+          conversationTitle: msg.senderName ?? 'Visit Denpasar',
+          avatarUrl:
+              msg.senderAvatarUrl ??
+              conversations
+                  .firstWhere((c) => c.id == 'visit-denpasar')
+                  .avatarUrl,
+          messageText: msg.text,
+          timestamp: msg.timestamp,
+          senderName: msg.senderName,
+        ),
+      );
+    }
+
+    // 2. Individual conversations last message
+    for (final conv in conversations) {
+      if (conv.id == 'visit-denpasar') continue;
+      results.add(
+        SearchMessageResult(
+          conversationId: conv.id,
+          conversationTitle: conv.name,
+          avatarUrl: conv.avatarUrl,
+          messageText: conv.lastMessage,
+          timestamp: conv.timestamp,
+          senderName: conv.name,
+        ),
+      );
+    }
+
+    return results;
+  }
+}
+
+/// Search result model providing message text and associated conversation metadata.
+class SearchMessageResult {
+  const SearchMessageResult({
+    required this.conversationId,
+    required this.conversationTitle,
+    this.avatarUrl,
+    required this.messageText,
+    required this.timestamp,
+    this.senderName,
+  });
+
+  final String conversationId;
+  final String conversationTitle;
+  final String? avatarUrl;
+  final String messageText;
+  final String timestamp;
+  final String? senderName;
 }
