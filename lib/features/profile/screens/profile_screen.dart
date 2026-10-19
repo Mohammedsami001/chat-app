@@ -4,101 +4,177 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../navigation/app_routes.dart';
+import '../models/settings_item.dart';
+import '../models/user_profile.dart';
+import '../widgets/profile_header.dart';
+import '../widgets/profile_info_card.dart';
+import '../widgets/settings_list_card.dart';
 
-/// Main Profile destination screen.
-/// Full layout and account preferences will be implemented in subsequent phases.
-class ProfileScreen extends StatelessWidget {
+/// Main Profile destination screen matching Google Stitch design export.
+///
+/// Features:
+/// - Sticky header with title and more options action
+/// - Profile identity section with large avatar, name, masked phone number,
+///   and availability pill badge
+/// - Profile information card with editable Name, About, and read-only Phone
+/// - Settings section with the 6 standard Stitch rows (Account, Privacy, Chats,
+///   Notifications, Storage and data, Help)
+/// - App version label at bottom
+/// - Fully responsive, scrollable layout integrated with the shared bottom navigation
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  UserProfile _profile = UserProfile.defaultProfile;
+
+  Future<void> _openEditProfile() async {
+    final result = await context.pushNamed(
+      AppRouteNames.editProfile,
+      extra: _profile,
+    );
+
+    if (result is UserProfile && mounted) {
+      setState(() {
+        _profile = result;
+      });
+    }
+  }
+
+  void _showPhoneNotice() {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.surfaceContainerHigh,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
+          side: const BorderSide(color: AppColors.borderWarm),
+        ),
+        margin: const EdgeInsets.fromLTRB(
+          16.0,
+          0.0,
+          16.0,
+          AppDimensions.navBarHeight + 24.0,
+        ),
+        duration: const Duration(seconds: 2),
+        content: const Text(
+          'Phone number is linked to your SIM / device and cannot be changed here.',
+          style: TextStyle(color: AppColors.textPrimary),
+        ),
+      ),
+    );
+  }
+
+  void _handleSettingsItemTap(SettingsItem item) {
+    context.pushNamed(AppRouteNames.settings);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text('Profile'),
-        actions: [
-          AppIconButton(
-            icon: const Icon(Icons.settings_outlined),
-            tooltip: 'Settings',
-            onPressed: () => context.pushNamed(AppRouteNames.settings),
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(
+            20.0,
+            16.0,
+            20.0,
+            AppDimensions.navBarHeight + 40.0,
           ),
-          const SizedBox(width: AppDimensions.spaceBase),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          16.0,
-          12.0,
-          16.0,
-          AppDimensions.navBarHeight + 40.0,
-        ),
-        children: [
-          AppSurface(
-            onTap: () => context.pushNamed(AppRouteNames.editProfile),
-            child: Row(
+          children: [
+            // Top App Header
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const AppAvatar(
-                  name: 'Mohammed Sami',
-                  size: AppDimensions.avatarBase,
-                  showEditBadge: true,
-                ),
-                const SizedBox(width: AppDimensions.spaceMd),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Mohammed Sami',
-                        style: AppTypography.titleMedium,
+                const Text('Profile', style: AppTypography.headerLarge),
+                AppIconButton(
+                  icon: const Icon(Icons.more_vert_rounded),
+                  tooltip: 'More options',
+                  size: 40.0,
+                  iconSize: 20.0,
+                  backgroundColor: Colors.white.withValues(alpha: 0.05),
+                  borderColor: Colors.white.withValues(alpha: 0.04),
+                  iconColor: AppColors.textSand,
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Profile options'),
+                        duration: Duration(milliseconds: 1200),
                       ),
-                      const SizedBox(height: AppDimensions.spaceXs),
-                      Text(
-                        '+91 XXXXX XXXXX · Available to chat',
-                        style: AppTypography.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  color: AppColors.textTertiary,
+                    );
+                  },
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: AppDimensions.spaceMd),
-          AppSurface(
-            onTap: () => context.pushNamed(AppRouteNames.settings),
-            child: Row(
-              children: [
-                Container(
-                  width: 36.0,
-                  height: 36.0,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.surfaceContainerHigh,
+            const SizedBox(height: 16.0),
+
+            // Profile Identity (Avatar, Name, Phone, Availability)
+            ProfileHeader(profile: _profile, onEditAvatar: _openEditProfile),
+            const SizedBox(height: 24.0),
+
+            // Profile Information Card (Name, About, Phone)
+            ProfileInfoCard(
+              profile: _profile,
+              onEditName: _openEditProfile,
+              onEditAbout: _openEditProfile,
+              onPhoneTap: _showPhoneNotice,
+            ),
+            const SizedBox(height: 24.0),
+
+            // Settings Header & Subtitle
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'SETTINGS',
+                    style: AppTypography.caption.copyWith(
+                      fontSize: 11.0,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.8,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
-                  child: const Icon(
-                    Icons.tune_rounded,
-                    size: AppDimensions.iconSm,
-                    color: AppColors.textSand,
-                  ),
-                ),
-                const SizedBox(width: AppDimensions.spaceMd),
-                const Expanded(
-                  child: Text(
+                  Text(
                     'Preferences & Settings',
-                    style: AppTypography.titleSmall,
+                    style: AppTypography.caption.copyWith(
+                      fontSize: 11.0,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
-                ),
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  color: AppColors.textTertiary,
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 8.0),
+
+            // Settings List Card (6 standard Stitch items)
+            SettingsListCard(
+              items: SettingsItem.defaultItems,
+              onItemTap: _handleSettingsItemTap,
+            ),
+            const SizedBox(height: 24.0),
+
+            // App Version Footer
+            Center(
+              child: Text(
+                'Chat App · Version 1.0.0',
+                style: AppTypography.caption.copyWith(
+                  fontSize: 12.0,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.textTertiary,
+                  letterSpacing: 0.3,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

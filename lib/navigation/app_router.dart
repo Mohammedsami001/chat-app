@@ -12,6 +12,7 @@ import '../features/chats/screens/media_viewer_screen.dart';
 import '../features/chats/screens/new_chat_screen.dart';
 import '../features/chats/screens/new_contact_screen.dart';
 import '../features/chats/screens/search_screen.dart';
+import '../features/profile/models/user_profile.dart';
 import '../features/profile/screens/edit_profile_screen.dart';
 import '../features/profile/screens/profile_screen.dart';
 import '../features/profile/screens/settings_screen.dart';
@@ -209,7 +210,10 @@ GoRouter createAppRouter({
         path: AppRoutes.editProfile,
         name: AppRouteNames.editProfile,
         builder: (BuildContext context, GoRouterState state) {
-          return const EditProfileScreen();
+          final profile = state.extra is UserProfile
+              ? state.extra as UserProfile
+              : null;
+          return EditProfileScreen(profile: profile);
         },
       ),
       GoRoute(

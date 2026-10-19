@@ -3,11 +3,71 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../models/user_profile.dart';
 
-/// Edit profile screen placeholder.
+/// Interactive screen to edit user profile information locally.
 /// Pushed above the main navigation shell.
-class EditProfileScreen extends StatelessWidget {
-  const EditProfileScreen({super.key});
+class EditProfileScreen extends StatefulWidget {
+  const EditProfileScreen({super.key, this.profile});
+
+  /// Optional initial user profile data.
+  final UserProfile? profile;
+
+  @override
+  State<EditProfileScreen> createState() => _EditProfileScreenState();
+}
+
+class _EditProfileScreenState extends State<EditProfileScreen> {
+  late final TextEditingController _nameController;
+  late final TextEditingController _aboutController;
+  late final String _phone;
+
+  @override
+  void initState() {
+    super.initState();
+    final profile = widget.profile ?? UserProfile.defaultProfile;
+    _nameController = TextEditingController(text: profile.name);
+    _aboutController = TextEditingController(text: profile.about);
+    _phone = profile.phoneNumber;
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _aboutController.dispose();
+    super.dispose();
+  }
+
+  void _saveProfile() {
+    final updated = (widget.profile ?? UserProfile.defaultProfile).copyWith(
+      name: _nameController.text.trim().isNotEmpty
+          ? _nameController.text.trim()
+          : 'Mohammed Sami',
+      about: _aboutController.text.trim().isNotEmpty
+          ? _aboutController.text.trim()
+          : 'Available to chat',
+    );
+
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.surfaceContainerHigh,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
+          side: const BorderSide(color: AppColors.borderWarm),
+        ),
+        margin: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 24.0),
+        duration: const Duration(seconds: 2),
+        content: const Text(
+          'Profile details updated locally',
+          style: TextStyle(color: AppColors.textPrimary),
+        ),
+      ),
+    );
+
+    context.pop(updated);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +83,7 @@ class EditProfileScreen extends StatelessWidget {
         title: const Text('Edit Profile', style: AppTypography.screenTitle),
         actions: [
           TextButton(
-            onPressed: () => context.pop(),
+            onPressed: _saveProfile,
             child: Text(
               'Save',
               style: AppTypography.titleSmall.copyWith(
@@ -38,20 +98,34 @@ class EditProfileScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.spaceLg),
         children: [
-          const Center(
+          // Centered Avatar with Photo Edit Badge
+          Center(
             child: Stack(
+              clipBehavior: Clip.none,
               children: [
-                AppAvatar(name: 'Mohammed Sami', size: AppDimensions.avatarXl),
+                AppAvatar(
+                  name: _nameController.text.isNotEmpty
+                      ? _nameController.text
+                      : 'Mohammed Sami',
+                  imageUrl:
+                      widget.profile?.avatarUrl ??
+                      UserProfile.defaultProfile.avatarUrl,
+                  size: AppDimensions.avatarXl,
+                ),
                 Positioned(
                   right: 0,
                   bottom: 0,
-                  child: CircleAvatar(
-                    radius: 16.0,
-                    backgroundColor: AppColors.primary,
-                    child: Icon(
+                  child: Container(
+                    width: 32.0,
+                    height: 32.0,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.primary,
+                    ),
+                    child: const Icon(
                       Icons.camera_alt_rounded,
                       size: 16.0,
-                      color: Colors.white,
+                      color: AppColors.backgroundDark,
                     ),
                   ),
                 ),
@@ -59,19 +133,88 @@ class EditProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppDimensions.spaceXl),
+
+          // Editable Fields Surface
           AppSurface(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Name', style: AppTypography.caption),
+                Text(
+                  'NAME',
+                  style: AppTypography.caption.copyWith(
+                    fontSize: 11.0,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.8,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
                 const SizedBox(height: AppDimensions.spaceXs),
-                const Text('Mohammed Sami', style: AppTypography.titleMedium),
+                TextField(
+                  controller: _nameController,
+                  style: AppTypography.titleMedium.copyWith(
+                    color: AppColors.textPrimary,
+                  ),
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: EdgeInsets.symmetric(vertical: 4.0),
+                  ),
+                ),
                 const SizedBox(height: AppDimensions.spaceMd),
                 const AppDivider(),
                 const SizedBox(height: AppDimensions.spaceMd),
-                const Text('About', style: AppTypography.caption),
+                Text(
+                  'ABOUT',
+                  style: AppTypography.caption.copyWith(
+                    fontSize: 11.0,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.8,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
                 const SizedBox(height: AppDimensions.spaceXs),
-                Text('Available to chat', style: AppTypography.bodySmall),
+                TextField(
+                  controller: _aboutController,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.textPrimary,
+                    fontSize: 14.0,
+                  ),
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: EdgeInsets.symmetric(vertical: 4.0),
+                  ),
+                ),
+                const SizedBox(height: AppDimensions.spaceMd),
+                const AppDivider(),
+                const SizedBox(height: AppDimensions.spaceMd),
+                Text(
+                  'PHONE NUMBER (READ-ONLY)',
+                  style: AppTypography.caption.copyWith(
+                    fontSize: 11.0,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.8,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: AppDimensions.spaceXs),
+                Row(
+                  children: [
+                    Text(
+                      _phone,
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.textTertiary,
+                        fontSize: 14.0,
+                      ),
+                    ),
+                    const Spacer(),
+                    const Icon(
+                      Icons.lock_outline_rounded,
+                      size: 16.0,
+                      color: AppColors.textTertiary,
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
