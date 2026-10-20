@@ -42,8 +42,17 @@ abstract final class AppColors {
   /// Highest surface elevation / chip fill (#35231C)
   static const Color surfaceContainerHighest = Color(0xFF35231C);
 
-  /// Glassmorphic translucent surface used in floating navbar (90% #29201B)
-  static const Color surfaceGlass = Color(0xE629201B);
+  /// Glassmorphic translucent surface used in floating navbar (~72% #201510)
+  static const Color surfaceGlass = Color(0xB8201510);
+
+  /// Translucent glass dock surface (~72% dark espresso-brown #201510)
+  static const Color surfaceGlassDock = Color(0xB8201510);
+
+  /// Two-tone subtle vertical gradient for floating glass dock depth
+  static const List<Color> dockGlassGradient = <Color>[
+    Color(0xCC261A13), // 80% warm espresso highlight at the top edge
+    Color(0xAD1C120D), // 68% deeper espresso at bottom
+  ];
 
   /// Input field capsule background (90% #251B14)
   static const Color surfaceInput = Color(0xE6251B14);
@@ -116,6 +125,9 @@ abstract final class AppColors {
 
   /// Translucent subtle glass border (8% white)
   static const Color borderGlass = Color(0x14FFFFFF);
+
+  /// Translucent glass dock border highlight (15% warm sand)
+  static const Color borderGlassDock = Color(0x26F5EEE8);
 
   /// Very subtle border (4% white)
   static const Color borderSubtle = Color(0x0AFFFFFF);

@@ -1,7 +1,8 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme/theme.dart';
-import '../../core/widgets/widgets.dart';
 
 /// Specification for a navigation tab item in the floating bottom nav bar.
 class NavDestinationItem {
@@ -19,7 +20,8 @@ class NavDestinationItem {
 }
 
 /// A floating capsule navigation bar with a separate circular Floating Action Button (FAB)
-/// matching the Google Stitch design specifications across all four main tabs.
+/// featuring a premium translucent frosted-glass effect with subtle border, soft shadows,
+/// and clear active tab accent styling across all four main tabs.
 class FloatingBottomNavBar extends StatelessWidget {
   const FloatingBottomNavBar({
     super.key,
@@ -74,7 +76,7 @@ class FloatingBottomNavBar extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 480.0),
         child: Row(
           children: [
-            // Floating Translucent Navigation Capsule
+            // Floating Translucent Frosted Glass Navigation Capsule
             Expanded(
               child: Container(
                 height: AppDimensions.navBarHeight,
@@ -82,27 +84,48 @@ class FloatingBottomNavBar extends StatelessWidget {
                   borderRadius: AppDimensions.borderRadiusPill,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.65),
-                      blurRadius: 32.0,
-                      offset: const Offset(0, 12),
+                      color: Colors.black.withValues(alpha: 0.32),
+                      blurRadius: 24.0,
+                      spreadRadius: -2.0,
+                      offset: const Offset(0, 8),
+                    ),
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.12),
+                      blurRadius: 8.0,
+                      offset: const Offset(0, 2),
                     ),
                   ],
                 ),
-                child: AppSurface(
-                  blurSigma: 16.0,
-                  backgroundColor: AppColors.surfaceGlass,
-                  borderColor: AppColors.borderGlass,
+                child: ClipRRect(
                   borderRadius: AppDimensions.borderRadiusPill,
-                  padding: const EdgeInsets.symmetric(horizontal: 6.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: List.generate(
-                      destinations.length,
-                      (index) => _buildTabItem(
-                        context,
-                        item: destinations[index],
-                        index: index,
-                        isSelected: currentIndex == index,
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 18.0, sigmaY: 18.0),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6.0),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceGlassDock,
+                        gradient: const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: AppColors.dockGlassGradient,
+                        ),
+                        borderRadius: AppDimensions.borderRadiusPill,
+                        border: Border.all(
+                          color: AppColors.borderGlassDock,
+                          width: 1.0,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: List.generate(
+                          destinations.length,
+                          (index) => _buildTabItem(
+                            context,
+                            item: destinations[index],
+                            index: index,
+                            isSelected: currentIndex == index,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -111,39 +134,57 @@ class FloatingBottomNavBar extends StatelessWidget {
             ),
             const SizedBox(width: AppDimensions.spaceMd),
 
-            // Separate Circular Floating Action Button
+            // Separate Circular Frosted Glass Floating Action Button
             Container(
               width: AppDimensions.fabSize,
               height: AppDimensions.fabSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.fabBackground,
-                border: Border.all(color: AppColors.borderGlass),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.65),
-                    blurRadius: 32.0,
-                    offset: const Offset(0, 12),
+                    color: Colors.black.withValues(alpha: 0.32),
+                    blurRadius: 24.0,
+                    spreadRadius: -2.0,
+                    offset: const Offset(0, 8),
+                  ),
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.12),
+                    blurRadius: 8.0,
+                    offset: const Offset(0, 2),
                   ),
                 ],
               ),
-              child: Material(
-                color: Colors.transparent,
-                shape: const CircleBorder(),
-                child: InkWell(
-                  onTap: onFabPressed,
-                  customBorder: const CircleBorder(),
-                  hoverColor: AppColors.surfaceContainerHighest.withValues(
-                    alpha: 0.5,
-                  ),
-                  splashColor: AppColors.primary.withValues(alpha: 0.25),
-                  child: Tooltip(
-                    message: fabTooltip,
-                    child: const Center(
-                      child: Icon(
-                        Icons.add_rounded,
-                        color: Colors.white,
-                        size: 26.0,
+              child: ClipOval(
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 18.0, sigmaY: 18.0),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.fabBackground.withValues(alpha: 0.85),
+                      border: Border.all(
+                        color: AppColors.borderGlassDock,
+                        width: 1.0,
+                      ),
+                    ),
+                    child: Material(
+                      color: Colors.transparent,
+                      shape: const CircleBorder(),
+                      child: InkWell(
+                        onTap: onFabPressed,
+                        customBorder: const CircleBorder(),
+                        hoverColor: AppColors.surfaceContainerHighest
+                            .withValues(alpha: 0.5),
+                        splashColor: AppColors.primary.withValues(alpha: 0.25),
+                        child: Tooltip(
+                          message: fabTooltip,
+                          child: const Center(
+                            child: Icon(
+                              Icons.add_rounded,
+                              color: Colors.white,
+                              size: 26.0,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -162,10 +203,16 @@ class FloatingBottomNavBar extends StatelessWidget {
     required int index,
     required bool isSelected,
   }) {
-    final color = isSelected ? Colors.white : AppColors.textSecondary;
+    final color = isSelected ? AppColors.primary : AppColors.textSecondary;
     final textStyle = isSelected
-        ? AppTypography.tabLabelActive
-        : AppTypography.tabLabel;
+        ? AppTypography.tabLabelActive.copyWith(
+            color: AppColors.primary,
+            fontWeight: FontWeight.w600,
+          )
+        : AppTypography.tabLabel.copyWith(
+            color: AppColors.textSecondary,
+            fontWeight: FontWeight.w500,
+          );
     final iconData = isSelected ? item.activeIcon : item.icon;
 
     return Expanded(
@@ -175,10 +222,18 @@ class FloatingBottomNavBar extends StatelessWidget {
         child: InkWell(
           onTap: () => onTap(index),
           borderRadius: AppDimensions.borderRadiusPill,
-          hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.4),
+          hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.35),
           splashColor: AppColors.primary.withValues(alpha: 0.15),
-          child: Padding(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
             padding: const EdgeInsets.symmetric(vertical: 4.0),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20.0),
+              color: isSelected
+                  ? AppColors.primary.withValues(alpha: 0.12)
+                  : Colors.transparent,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -209,7 +264,7 @@ class FloatingBottomNavBar extends StatelessWidget {
                 const SizedBox(height: 3.0),
                 Text(
                   item.label,
-                  style: textStyle.copyWith(color: color),
+                  style: textStyle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

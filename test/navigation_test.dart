@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:chat_app/app.dart';
 import 'package:chat_app/navigation/app_router.dart';
@@ -243,5 +244,63 @@ void main() {
 
       expect(find.byType(FloatingBottomNavBar), findsOneWidget);
     });
+  });
+
+  group('Translucent Frosted Glass Bottom Navigation', () {
+    testWidgets(
+      'FloatingBottomNavBar applies ClipRRect, BackdropFilter, and frosted glass dock styling',
+      (WidgetTester tester) async {
+        final router = createAppRouter();
+        await tester.pumpWidget(ChatApp(router: router));
+        await tester.pumpAndSettle();
+
+        // 1. Verify FloatingBottomNavBar is present
+        expect(find.byType(FloatingBottomNavBar), findsOneWidget);
+
+        // 2. Verify BackdropFilter is used for frosted glass effect inside navbar (capsule & FAB)
+        expect(
+          find.descendant(
+            of: find.byType(FloatingBottomNavBar),
+            matching: find.byType(BackdropFilter),
+          ),
+          findsNWidgets(2),
+        );
+
+        // 3. Verify ClipRRect is used around the capsule to constrain blur to pill shape
+        expect(
+          find.descendant(
+            of: find.byType(FloatingBottomNavBar),
+            matching: find.byType(ClipRRect),
+          ),
+          findsOneWidget,
+        );
+
+        // 4. Verify ClipOval is used around the circular FAB
+        expect(
+          find.descendant(
+            of: find.byType(FloatingBottomNavBar),
+            matching: find.byType(ClipOval),
+          ),
+          findsOneWidget,
+        );
+
+        // 5. Switching tabs preserves translucent glass dock and updates active tab styling
+        await tester.tap(find.text('Calls'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(FloatingBottomNavBar), findsOneWidget);
+        expect(find.byType(BackdropFilter), findsAtLeastNWidgets(2));
+
+        await tester.tap(find.text('Updates'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(FloatingBottomNavBar), findsOneWidget);
+
+        await tester.tap(find.text('Profile'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(FloatingBottomNavBar), findsOneWidget);
+      },
+    );
   });
 }
