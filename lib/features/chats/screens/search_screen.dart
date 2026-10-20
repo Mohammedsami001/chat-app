@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../navigation/app_routes.dart';
 import '../models/chat_contact.dart';
@@ -288,20 +289,21 @@ class _SearchScreenState extends State<SearchScreen> {
       matchingPeople,
       matchingGroups,
     );
+    final themeColors = AppThemeColors.of(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF130E0B),
+      backgroundColor: themeColors.background,
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        // Ambient glow matching Stitch reference
-        decoration: const BoxDecoration(
-          color: Color(0xFF130E0B),
+        // Ambient glow matching active theme
+        decoration: BoxDecoration(
+          color: themeColors.background,
           gradient: RadialGradient(
-            center: Alignment(0.0, -0.8),
+            center: const Alignment(0.0, -0.8),
             radius: 0.9,
-            colors: [Color(0xFF301D14), Color(0xFF18110D), Color(0xFF130E0B)],
-            stops: [0.0, 0.55, 1.0],
+            colors: themeColors.ambientGlowGradient,
+            stops: const [0.0, 0.55, 1.0],
           ),
         ),
         child: SafeArea(
@@ -356,6 +358,8 @@ class _SearchScreenState extends State<SearchScreen> {
 
   /// Top header with Back button, screen title, and Filter Options button.
   Widget _buildTopHeader() {
+    final themeColors = AppThemeColors.of(context);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Row(
@@ -367,14 +371,14 @@ class _SearchScreenState extends State<SearchScreen> {
             tooltip: 'Back',
             size: 40.0,
             iconSize: 20.0,
-            backgroundColor: const Color(0xCC201510),
-            borderColor: const Color(0x663D271D),
-            iconColor: const Color(0xFFF4EDE6),
+            backgroundColor: themeColors.surfaceButton,
+            borderColor: themeColors.borderSubtle,
+            iconColor: themeColors.textPrimary,
             onPressed: () => context.pop(),
           ),
 
           // Screen Title
-          const Expanded(
+          Expanded(
             child: Text(
               'Search',
               textAlign: TextAlign.center,
@@ -384,7 +388,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 fontSize: 18.0,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.3,
-                color: Color(0xFFF4EDE6),
+                color: themeColors.textPrimary,
               ),
             ),
           ),
@@ -395,9 +399,9 @@ class _SearchScreenState extends State<SearchScreen> {
             tooltip: 'Filter options',
             size: 40.0,
             iconSize: 20.0,
-            backgroundColor: const Color(0xCC201510),
-            borderColor: const Color(0x663D271D),
-            iconColor: const Color(0xFF9C897D),
+            backgroundColor: themeColors.surfaceButton,
+            borderColor: themeColors.borderSubtle,
+            iconColor: themeColors.textSand,
             onPressed: _showFilterOptionsSheet,
           ),
         ],

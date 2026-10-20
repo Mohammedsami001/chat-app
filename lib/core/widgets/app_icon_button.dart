@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_theme_colors.dart';
 
 /// A circular header or action icon button matching the frosted circular
 /// button style used throughout Stitch designs.
@@ -12,9 +12,9 @@ class AppIconButton extends StatelessWidget {
     this.onPressed,
     this.size = AppDimensions.headerButtonSize,
     this.iconSize = AppDimensions.iconBase,
-    this.iconColor = AppColors.textSand,
-    this.backgroundColor = AppColors.surfaceButton,
-    this.borderColor = AppColors.borderSubtle,
+    this.iconColor,
+    this.backgroundColor,
+    this.borderColor,
     this.tooltip,
   });
 
@@ -30,31 +30,36 @@ class AppIconButton extends StatelessWidget {
   /// Icon size.
   final double iconSize;
 
-  /// Icon color.
-  final Color iconColor;
+  /// Icon color (defaults to [AppThemeColors.textSand]).
+  final Color? iconColor;
 
-  /// Button background color.
-  final Color backgroundColor;
+  /// Button background color (defaults to [AppThemeColors.surfaceButton]).
+  final Color? backgroundColor;
 
-  /// Button border outline color.
-  final Color borderColor;
+  /// Button border outline color (defaults to [AppThemeColors.borderSubtle]).
+  final Color? borderColor;
 
   /// Optional accessibility tooltip.
   final String? tooltip;
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+    final effectiveIconColor = iconColor ?? themeColors.textSand;
+    final effectiveBg = backgroundColor ?? themeColors.surfaceButton;
+    final effectiveBorder = borderColor ?? themeColors.borderSubtle;
+
     Widget button = Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: backgroundColor,
-        border: Border.all(color: borderColor),
+        color: effectiveBg,
+        border: Border.all(color: effectiveBorder),
       ),
       child: Center(
         child: IconTheme(
-          data: IconThemeData(color: iconColor, size: iconSize),
+          data: IconThemeData(color: effectiveIconColor, size: iconSize),
           child: icon,
         ),
       ),
@@ -67,8 +72,8 @@ class AppIconButton extends StatelessWidget {
         child: InkWell(
           onTap: onPressed,
           customBorder: const CircleBorder(),
-          hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.6),
-          splashColor: AppColors.primary.withValues(alpha: 0.2),
+          hoverColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.6),
+          splashColor: themeColors.primary.withValues(alpha: 0.2),
           child: button,
         ),
       );

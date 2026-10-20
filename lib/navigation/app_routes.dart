@@ -8,6 +8,7 @@ abstract final class AppRoutes {
   static const String chats = '/chats';
   static const String calls = '/calls';
   static const String updates = '/updates';
+  static const String style = '/style';
   static const String profile = '/profile';
 
   // ---------------------------------------------------------------------------
@@ -33,6 +34,7 @@ abstract final class AppRouteNames {
   static const String chats = 'chats';
   static const String calls = 'calls';
   static const String updates = 'updates';
+  static const String style = 'style';
   static const String profile = 'profile';
 
   static const String individualChat = 'individualChat';

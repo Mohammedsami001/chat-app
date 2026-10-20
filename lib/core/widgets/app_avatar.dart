@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
-import '../theme/app_dimensions.dart';
-import '../theme/app_typography.dart';
+import '../theme/theme.dart';
 
 /// A theme-aware avatar supporting network/asset images with initials fallback,
 /// online status indicator dot, story rings, and notification badges.
@@ -74,6 +72,8 @@ class AppAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     // Inner image widget with fallback
     Widget avatarContent;
 
@@ -83,7 +83,7 @@ class AppAvatar extends StatelessWidget {
         fit: BoxFit.cover,
         width: size,
         height: size,
-        errorBuilder: (_, _, _) => _buildFallback(),
+        errorBuilder: (_, _, _) => _buildFallback(themeColors),
       );
     } else if (assetPath != null && assetPath!.isNotEmpty) {
       avatarContent = Image.asset(
@@ -91,10 +91,10 @@ class AppAvatar extends StatelessWidget {
         fit: BoxFit.cover,
         width: size,
         height: size,
-        errorBuilder: (_, _, _) => _buildFallback(),
+        errorBuilder: (_, _, _) => _buildFallback(themeColors),
       );
     } else {
-      avatarContent = _buildFallback();
+      avatarContent = _buildFallback(themeColors);
     }
 
     // Clip to circle
@@ -104,15 +104,21 @@ class AppAvatar extends StatelessWidget {
     if (hasActiveStory) {
       circleAvatar = Container(
         padding: const EdgeInsets.all(2.5),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: SweepGradient(colors: AppColors.storyRingActiveGradient),
+          gradient: SweepGradient(
+            colors: [
+              themeColors.accent,
+              themeColors.accent.withValues(alpha: 0.5),
+              themeColors.accent,
+            ],
+          ),
         ),
         child: Container(
           padding: const EdgeInsets.all(2.0),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: AppColors.background,
+            color: themeColors.background,
           ),
           child: circleAvatar,
         ),
@@ -120,15 +126,15 @@ class AppAvatar extends StatelessWidget {
     } else if (hasViewedStory) {
       circleAvatar = Container(
         padding: const EdgeInsets.all(2.0),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColors.storyRingViewed,
+          color: themeColors.borderSubtle,
         ),
         child: Container(
           padding: const EdgeInsets.all(2.0),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: AppColors.background,
+            color: themeColors.background,
           ),
           child: circleAvatar,
         ),
@@ -138,7 +144,7 @@ class AppAvatar extends StatelessWidget {
       circleAvatar = Container(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: AppColors.borderSubtle),
+          border: Border.all(color: themeColors.borderSubtle),
         ),
         child: circleAvatar,
       );
@@ -161,9 +167,9 @@ class AppAvatar extends StatelessWidget {
               height: size > 40 ? 12.0 : 9.0,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: onlineColor ?? AppColors.statusOnlineAmber,
+                color: onlineColor ?? themeColors.statusOnline,
                 border: Border.all(
-                  color: AppColors.background,
+                  color: themeColors.background,
                   width: size > 40 ? 2.0 : 1.5,
                 ),
               ),
@@ -185,9 +191,9 @@ class AppAvatar extends StatelessWidget {
                 minHeight: 18.0,
               ),
               decoration: BoxDecoration(
-                color: AppColors.badgeRed,
+                color: themeColors.badgeRed,
                 borderRadius: AppDimensions.borderRadiusPill,
-                border: Border.all(color: AppColors.background, width: 1.5),
+                border: Border.all(color: themeColors.background, width: 1.5),
               ),
               child: Center(
                 child: Text(
@@ -210,8 +216,11 @@ class AppAvatar extends StatelessWidget {
                 height: 30.0,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.surfaceContainerHigh,
-                  border: Border.all(color: AppColors.borderWarm, width: 1.5),
+                  color: themeColors.surfaceContainerHigh,
+                  border: Border.all(
+                    color: themeColors.borderSubtle,
+                    width: 1.5,
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.5),
@@ -220,10 +229,10 @@ class AppAvatar extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.edit_outlined,
                   size: 15.0,
-                  color: AppColors.textPrimary,
+                  color: themeColors.textPrimary,
                 ),
               ),
             ),
@@ -238,28 +247,28 @@ class AppAvatar extends StatelessWidget {
     return finalWidget;
   }
 
-  Widget _buildFallback() {
+  Widget _buildFallback(AppThemeColors themeColors) {
     final initials = _getInitials(name);
     final fontSize = (size * 0.38).clamp(10.0, 32.0);
 
     return Container(
       width: size,
       height: size,
-      color: AppColors.surfaceContainerHigh,
+      color: themeColors.surfaceContainerHigh,
       child: Center(
         child: initials != '?'
             ? Text(
                 initials,
                 style: AppTypography.titleMedium.copyWith(
                   fontSize: fontSize,
-                  color: AppColors.textSand,
+                  color: themeColors.textPrimary,
                   fontWeight: FontWeight.w700,
                 ),
               )
             : Icon(
                 Icons.person_rounded,
                 size: size * 0.55,
-                color: AppColors.textSecondary,
+                color: themeColors.textSecondary,
               ),
       ),
     );

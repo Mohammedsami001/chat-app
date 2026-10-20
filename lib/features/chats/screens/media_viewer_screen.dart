@@ -11,6 +11,8 @@ class MediaViewerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
@@ -63,22 +65,25 @@ class MediaViewerScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 320.0,
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceContainer,
+                  color: themeColors.surfaceCard,
                   borderRadius: AppDimensions.borderRadiusBase,
-                  border: Border.all(color: AppColors.borderGlass),
+                  border: Border.all(color: themeColors.borderSubtle),
                 ),
-                child: const Column(
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
                       Icons.photo_library_outlined,
                       size: 64.0,
-                      color: AppColors.textSand,
+                      color: themeColors.textSecondary,
                     ),
-                    SizedBox(height: AppDimensions.spaceMd),
-                    Text('Media Viewer', style: AppTypography.headerMedium),
-                    SizedBox(height: AppDimensions.spaceXs),
-                    Text(
+                    const SizedBox(height: AppDimensions.spaceMd),
+                    const Text(
+                      'Media Viewer',
+                      style: AppTypography.headerMedium,
+                    ),
+                    const SizedBox(height: AppDimensions.spaceXs),
+                    const Text(
                       'Shared photos, videos, and media archive',
                       style: AppTypography.bodySmall,
                       textAlign: TextAlign.center,

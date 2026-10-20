@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/app_avatar.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../navigation/app_routes.dart';
@@ -10,7 +11,7 @@ import '../models/chat_conversation.dart';
 /// Conversation header bar matching the Google Stitch Individual Chat reference.
 ///
 /// Features back navigation, contact/group avatar, title, member/online status,
-/// and action buttons for video call, voice call, and chat details.
+/// and action buttons for video call, voice call, and chat details with theme adaptation.
 class IndividualChatHeader extends StatelessWidget
     implements PreferredSizeWidget {
   const IndividualChatHeader({
@@ -34,18 +35,16 @@ class IndividualChatHeader extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
     final subtitleText = conversation.isGroup
         ? 'Akbar, Fawsy, Khai, Kira, Musa, Smi...'
         : (conversation.isOnline ? 'Online' : 'Last seen recently');
 
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xB30E0907), // 70% espresso-950
-        border: const Border(
-          bottom: BorderSide(
-            color: Color(0x0AFFFFFF), // 4% white border
-            width: 1.0,
-          ),
+        color: themeColors.surfaceGlassDock,
+        border: Border(
+          bottom: BorderSide(color: themeColors.divider, width: 1.0),
         ),
       ),
       child: SafeArea(
@@ -62,7 +61,7 @@ class IndividualChatHeader extends StatelessWidget
                 iconSize: 20.0,
                 backgroundColor: Colors.transparent,
                 borderColor: Colors.transparent,
-                iconColor: const Color(0xFFE6DDD5), // warm-200
+                iconColor: themeColors.textSand,
                 onPressed: onBackTap ?? () => context.pop(),
               ),
 
@@ -93,11 +92,11 @@ class IndividualChatHeader extends StatelessWidget
                             children: [
                               Text(
                                 conversation.name,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 15.0,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: -0.2,
-                                  color: Color(0xFFFAF6F0), // warm-50
+                                  color: themeColors.textPrimary,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -105,10 +104,10 @@ class IndividualChatHeader extends StatelessWidget
                               const SizedBox(height: 1.0),
                               Text(
                                 subtitleText,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11.0,
                                   fontWeight: FontWeight.w400,
-                                  color: Color(0xFF9C9189), // warm-500
+                                  color: themeColors.textSecondary,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -133,13 +132,13 @@ class IndividualChatHeader extends StatelessWidget
                     iconSize: 19.0,
                     backgroundColor: Colors.transparent,
                     borderColor: Colors.transparent,
-                    iconColor: const Color(0xFFE6DDD5),
+                    iconColor: themeColors.textSand,
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Video call placeholder'),
-                          duration: Duration(seconds: 1),
-                          backgroundColor: AppColors.surfaceContainerHigh,
+                        SnackBar(
+                          content: const Text('Video call placeholder'),
+                          duration: const Duration(seconds: 1),
+                          backgroundColor: themeColors.surfaceContainerHigh,
                         ),
                       );
                     },
@@ -152,13 +151,13 @@ class IndividualChatHeader extends StatelessWidget
                     iconSize: 18.0,
                     backgroundColor: Colors.transparent,
                     borderColor: Colors.transparent,
-                    iconColor: const Color(0xFFE6DDD5),
+                    iconColor: themeColors.textSand,
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Voice call placeholder'),
-                          duration: Duration(seconds: 1),
-                          backgroundColor: AppColors.surfaceContainerHigh,
+                        SnackBar(
+                          content: const Text('Voice call placeholder'),
+                          duration: const Duration(seconds: 1),
+                          backgroundColor: themeColors.surfaceContainerHigh,
                         ),
                       );
                     },
@@ -171,7 +170,7 @@ class IndividualChatHeader extends StatelessWidget
                     iconSize: 18.0,
                     backgroundColor: Colors.transparent,
                     borderColor: Colors.transparent,
-                    iconColor: const Color(0xFFE6DDD5),
+                    iconColor: themeColors.textSand,
                     onPressed: () => context.pushNamed(
                       AppRouteNames.contactInfo,
                       extra: conversation,

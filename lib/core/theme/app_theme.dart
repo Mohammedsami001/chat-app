@@ -1,89 +1,103 @@
 import 'package:flutter/material.dart';
 
-import 'app_colors.dart';
 import 'app_dimensions.dart';
+import 'app_theme_colors.dart';
+import 'app_theme_mode.dart';
 import 'app_typography.dart';
 
-/// Centralized application theme configuration integrating all Stitch design tokens.
+/// Centralized application theme configuration integrating all Stitch design tokens
+/// and supporting dynamic theme switching across Espresso, Midnight Blue, and Obsidian AMOLED.
 abstract final class AppTheme {
   AppTheme._();
 
-  static ThemeData get darkTheme {
-    const colorScheme = ColorScheme(
+  /// Backward-compatible dark theme getter matching the original Espresso palette.
+  static ThemeData get darkTheme => themeFor(AppThemeMode.espresso);
+
+  /// Builds a complete [ThemeData] instance for the requested [AppThemeMode].
+  static ThemeData themeFor(AppThemeMode mode) {
+    final colors = switch (mode) {
+      AppThemeMode.espresso => AppThemeColors.espresso,
+      AppThemeMode.midnightBlue => AppThemeColors.midnightBlue,
+      AppThemeMode.obsidianAmoled => AppThemeColors.obsidianAmoled,
+    };
+
+    final colorScheme = ColorScheme(
       brightness: Brightness.dark,
-      primary: AppColors.primary,
-      onPrimary: AppColors.background,
-      primaryContainer: AppColors.surfaceContainerHighest,
-      onPrimaryContainer: AppColors.textPrimary,
-      secondary: AppColors.textSand,
-      onSecondary: AppColors.background,
-      secondaryContainer: AppColors.surfaceContainerHigh,
-      onSecondaryContainer: AppColors.textPrimary,
-      error: AppColors.destructive,
+      primary: colors.primary,
+      onPrimary: colors.background,
+      primaryContainer: colors.surfaceContainerHighest,
+      onPrimaryContainer: colors.textPrimary,
+      secondary: colors.textSand,
+      onSecondary: colors.background,
+      secondaryContainer: colors.surfaceContainerHigh,
+      onSecondaryContainer: colors.textPrimary,
+      error: colors.badgeRed,
       onError: Colors.white,
-      surface: AppColors.surface,
-      onSurface: AppColors.textPrimary,
-      surfaceContainer: AppColors.surfaceContainer,
-      surfaceContainerHigh: AppColors.surfaceContainerHigh,
-      surfaceContainerHighest: AppColors.surfaceContainerHighest,
-      outline: AppColors.border,
-      outlineVariant: AppColors.borderSubtle,
+      surface: colors.surface,
+      onSurface: colors.textPrimary,
+      surfaceContainer: colors.surfaceContainer,
+      surfaceContainerHigh: colors.surfaceContainerHigh,
+      surfaceContainerHighest: colors.surfaceContainerHighest,
+      outline: colors.border,
+      outlineVariant: colors.borderSubtle,
     );
 
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: colors.background,
       fontFamily: AppTypography.fontFamily,
       fontFamilyFallback: AppTypography.fontFamilyFallback,
 
       // App Bar styling
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
-        foregroundColor: AppColors.textPrimary,
+        foregroundColor: colors.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: AppTypography.headerLarge,
+        titleTextStyle: AppTypography.headerLarge.copyWith(
+          color: colors.textPrimary,
+        ),
         iconTheme: IconThemeData(
-          color: AppColors.textPrimary,
+          color: colors.textPrimary,
           size: AppDimensions.iconBase,
         ),
       ),
 
       // Card styling
       cardTheme: CardThemeData(
-        color: AppColors.surface,
+        color: colors.surface,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: AppDimensions.borderRadiusBase,
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: colors.border),
         ),
         margin: EdgeInsets.zero,
       ),
 
       // Divider styling
-      dividerTheme: const DividerThemeData(
-        color: AppColors.divider,
+      dividerTheme: DividerThemeData(
+        color: colors.divider,
         thickness: 1,
         space: 1,
       ),
 
       // Floating Action Button styling
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: AppColors.fabBackground,
-        foregroundColor: Colors.white,
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: colors.fabBackground,
+        foregroundColor: colors.fabForeground,
         elevation: 8,
-        shape: CircleBorder(side: BorderSide(color: AppColors.borderGlass)),
+        shape: CircleBorder(side: BorderSide(color: colors.borderGlass)),
       ),
 
       // Input Decoration styling
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surfaceInput,
+        fillColor: colors.surfaceInput,
         hintStyle: AppTypography.bodyMedium.copyWith(
-          color: AppColors.textDisabled,
+          color: colors.textDisabled,
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16.0,
@@ -91,32 +105,49 @@ abstract final class AppTheme {
         ),
         border: OutlineInputBorder(
           borderRadius: AppDimensions.borderRadiusPill,
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: colors.border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: AppDimensions.borderRadiusPill,
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: colors.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: AppDimensions.borderRadiusPill,
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+          borderSide: BorderSide(color: colors.primary, width: 1.5),
         ),
       ),
 
       // Text Theme
-      textTheme: const TextTheme(
-        headlineLarge: AppTypography.headerLarge,
-        headlineMedium: AppTypography.headerMedium,
-        titleLarge: AppTypography.screenTitle,
-        titleMedium: AppTypography.titleMedium,
-        titleSmall: AppTypography.titleSmall,
-        bodyLarge: AppTypography.titleMedium,
-        bodyMedium: AppTypography.bodyMedium,
-        bodySmall: AppTypography.bodySmall,
+      textTheme: TextTheme(
+        headlineLarge: AppTypography.headerLarge.copyWith(
+          color: colors.textPrimary,
+        ),
+        headlineMedium: AppTypography.headerMedium.copyWith(
+          color: colors.textPrimary,
+        ),
+        titleLarge: AppTypography.screenTitle.copyWith(
+          color: colors.textPrimary,
+        ),
+        titleMedium: AppTypography.titleMedium.copyWith(
+          color: colors.textPrimary,
+        ),
+        titleSmall: AppTypography.titleSmall.copyWith(color: colors.textSand),
+        bodyLarge: AppTypography.titleMedium.copyWith(
+          color: colors.textPrimary,
+        ),
+        bodyMedium: AppTypography.bodyMedium.copyWith(
+          color: colors.textPrimary,
+        ),
+        bodySmall: AppTypography.bodySmall.copyWith(
+          color: colors.textSecondary,
+        ),
         labelLarge: AppTypography.chipLabelActive,
         labelMedium: AppTypography.chipLabel,
         labelSmall: AppTypography.badge,
       ),
+
+      // Semantic Color Extension
+      extensions: <ThemeExtension<dynamic>>[colors],
     );
   }
 }

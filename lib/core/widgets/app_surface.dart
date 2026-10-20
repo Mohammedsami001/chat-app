@@ -2,8 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_theme_colors.dart';
 
 /// A theme-aware container surface with customizable corner radius,
 /// subtle glass border, and optional glassmorphism blur effect.
@@ -14,8 +14,8 @@ class AppSurface extends StatelessWidget {
     this.padding = AppDimensions.paddingCard,
     this.margin,
     this.borderRadius = AppDimensions.borderRadiusBase,
-    this.backgroundColor = AppColors.surface,
-    this.borderColor = AppColors.border,
+    this.backgroundColor,
+    this.borderColor,
     this.borderWidth = 1.0,
     this.blurSigma = 0.0,
     this.onTap,
@@ -35,11 +35,11 @@ class AppSurface extends StatelessWidget {
   /// Container border radius.
   final BorderRadius borderRadius;
 
-  /// Surface fill color.
-  final Color backgroundColor;
+  /// Optional surface fill color (defaults to [AppThemeColors.surface]).
+  final Color? backgroundColor;
 
-  /// Outline border color.
-  final Color borderColor;
+  /// Optional outline border color (defaults to [AppThemeColors.border]).
+  final Color? borderColor;
 
   /// Outline border width.
   final double borderWidth;
@@ -58,15 +58,19 @@ class AppSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+    final effectiveBg = backgroundColor ?? themeColors.surface;
+    final effectiveBorder = borderColor ?? themeColors.border;
+
     Widget content = Container(
       width: width,
       height: height,
       padding: padding,
       decoration: BoxDecoration(
-        color: blurSigma > 0 ? backgroundColor : backgroundColor,
+        color: effectiveBg,
         borderRadius: borderRadius,
         border: borderWidth > 0
-            ? Border.all(color: borderColor, width: borderWidth)
+            ? Border.all(color: effectiveBorder, width: borderWidth)
             : null,
       ),
       child: child,
@@ -89,8 +93,8 @@ class AppSurface extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: borderRadius,
-          hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.5),
-          splashColor: AppColors.primary.withValues(alpha: 0.1),
+          hoverColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.5),
+          splashColor: themeColors.primary.withValues(alpha: 0.1),
           child: content,
         ),
       );

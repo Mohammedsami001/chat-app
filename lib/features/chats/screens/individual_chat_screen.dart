@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/theme.dart';
 import '../../../navigation/app_routes.dart';
 import '../models/chat_conversation.dart';
 import '../models/chat_message.dart';
@@ -90,21 +91,23 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xFF0E0907), // espresso-950
+      backgroundColor: themeColors.backgroundDark,
       body: Container(
-        // Stitch .chat-bg radial gradient
-        decoration: const BoxDecoration(
-          color: Color(0xFF0E0907),
+        // Theme-adaptive ambient background gradient
+        decoration: BoxDecoration(
+          color: themeColors.backgroundDark,
           gradient: RadialGradient(
-            center: Alignment(0.6, -0.3), // circle at 80% 35%
+            center: const Alignment(0.6, -0.3), // circle at 80% 35%
             radius: 0.95,
             colors: [
-              Color(0x73442B1B), // rgba(68, 43, 27, 0.45)
-              Color(0xF2140E0A), // rgba(20, 14, 10, 0.95)
-              Color(0xFF0E0907),
+              themeColors.ambientGlowGradient[0].withValues(alpha: 0.45),
+              themeColors.backgroundAlt.withValues(alpha: 0.95),
+              themeColors.backgroundDark,
             ],
-            stops: [0.0, 0.6, 1.0],
+            stops: const [0.0, 0.6, 1.0],
           ),
         ),
         child: Column(

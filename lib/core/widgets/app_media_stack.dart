@@ -2,9 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
-import '../theme/app_dimensions.dart';
-import '../theme/app_typography.dart';
+import '../theme/theme.dart';
 
 /// An overlapping 3-card media collage matching the Stitch chat feed specification:
 /// left card rotated -7°, right card rotated +6°, center elevated card with
@@ -35,6 +33,7 @@ class AppMediaStack extends StatelessWidget {
   final VoidCallback? onTap;
 
   Widget _buildCard({
+    required AppThemeColors themeColors,
     required String? imageUrl,
     required double width,
     required double height,
@@ -52,9 +51,9 @@ class AppMediaStack extends StatelessWidget {
           width: width,
           height: height,
           decoration: BoxDecoration(
-            color: AppColors.surfaceContainerHigh,
+            color: themeColors.surfaceContainerHigh,
             borderRadius: AppDimensions.borderRadiusMd,
-            border: border ?? Border.all(color: AppColors.borderGlass),
+            border: border ?? Border.all(color: themeColors.borderSubtle),
             boxShadow: [shadow],
           ),
           child: ClipRRect(
@@ -66,10 +65,10 @@ class AppMediaStack extends StatelessWidget {
                   Image.network(
                     imageUrl,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => _buildPlaceholder(),
+                    errorBuilder: (_, _, _) => _buildPlaceholder(themeColors),
                   )
                 else
-                  _buildPlaceholder(),
+                  _buildPlaceholder(themeColors),
                 ?overlay,
               ],
             ),
@@ -79,13 +78,13 @@ class AppMediaStack extends StatelessWidget {
     );
   }
 
-  Widget _buildPlaceholder() {
+  Widget _buildPlaceholder(AppThemeColors themeColors) {
     return Container(
-      color: AppColors.surfaceContainerHigh,
-      child: const Center(
+      color: themeColors.surfaceContainerHigh,
+      child: Center(
         child: Icon(
           Icons.image_outlined,
-          color: AppColors.textSecondary,
+          color: themeColors.textSecondary,
           size: 28.0,
         ),
       ),
@@ -94,6 +93,8 @@ class AppMediaStack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     Widget stack = SizedBox(
       width: AppDimensions.mediaStackWidth,
       height: AppDimensions.mediaStackHeight,
@@ -106,6 +107,7 @@ class AppMediaStack extends StatelessWidget {
             left: 2.0,
             top: 10.0,
             child: _buildCard(
+              themeColors: themeColors,
               imageUrl: leftImageUrl,
               width: AppDimensions.mediaCardSideWidth,
               height: AppDimensions.mediaCardSideHeight,
@@ -124,6 +126,7 @@ class AppMediaStack extends StatelessWidget {
             right: 8.0,
             top: 12.0,
             child: _buildCard(
+              themeColors: themeColors,
               imageUrl: rightImageUrl,
               width: AppDimensions.mediaCardSideWidth,
               height: AppDimensions.mediaCardSideHeight,
@@ -141,6 +144,7 @@ class AppMediaStack extends StatelessWidget {
           Positioned(
             top: 2.0,
             child: _buildCard(
+              themeColors: themeColors,
               imageUrl: centerImageUrl,
               width: AppDimensions.mediaCardCenterWidth,
               height: AppDimensions.mediaCardCenterHeight,

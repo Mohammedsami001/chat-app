@@ -11,8 +11,10 @@ class CreateStatusScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: themeColors.background,
       appBar: AppBar(
         leading: AppIconButton(
           icon: const Icon(Icons.close_rounded),
@@ -28,10 +30,10 @@ class CreateStatusScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
+              Icon(
                 Icons.edit_note_rounded,
                 size: 64.0,
-                color: AppColors.textSand,
+                color: themeColors.textSecondary,
               ),
               const SizedBox(height: AppDimensions.spaceMd),
               const Text(

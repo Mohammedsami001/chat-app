@@ -17,6 +17,8 @@ class ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Column(
       children: [
         // Large Avatar with Gradient Border and Edit Badge
@@ -29,18 +31,18 @@ class ProfileHeader extends StatelessWidget {
                 width: 112.0,
                 height: 112.0,
                 padding: const EdgeInsets.all(3.0),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Color(0xFF483228),
-                      Color(0xFF2A1C16),
-                      Color(0xFF1A120E),
+                      themeColors.accent.withValues(alpha: 0.4),
+                      themeColors.surfaceContainer,
+                      themeColors.backgroundDark,
                     ],
                   ),
-                  boxShadow: [
+                  boxShadow: const [
                     BoxShadow(
                       color: Colors.black45,
                       blurRadius: 16.0,
@@ -62,10 +64,10 @@ class ProfileHeader extends StatelessWidget {
                   width: 32.0,
                   height: 32.0,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF2A1C16),
+                    color: themeColors.surfaceContainerHigh,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: const Color(0xFF483228),
+                      color: themeColors.borderSubtle,
                       width: 1.5,
                     ),
                     boxShadow: const [
@@ -76,11 +78,11 @@ class ProfileHeader extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Icon(
                       Icons.camera_alt_outlined,
                       size: 16.0,
-                      color: AppColors.textPrimary,
+                      color: themeColors.textPrimary,
                     ),
                   ),
                 ),
@@ -97,7 +99,7 @@ class ProfileHeader extends StatelessWidget {
           style: AppTypography.headerMedium.copyWith(
             fontSize: 24.0,
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: themeColors.textPrimary,
             letterSpacing: -0.3,
           ),
           textAlign: TextAlign.center,
@@ -111,7 +113,7 @@ class ProfileHeader extends StatelessWidget {
           style: AppTypography.bodySmall.copyWith(
             fontSize: 14.0,
             fontWeight: FontWeight.w500,
-            color: AppColors.textSand,
+            color: themeColors.textSecondary,
             letterSpacing: 0.5,
           ),
           textAlign: TextAlign.center,
@@ -123,9 +125,9 @@ class ProfileHeader extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.5),
           decoration: BoxDecoration(
-            color: AppColors.surfaceContainer,
+            color: themeColors.surfaceContainer,
             borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: themeColors.borderSubtle),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -133,9 +135,9 @@ class ProfileHeader extends StatelessWidget {
               Container(
                 width: 8.0,
                 height: 8.0,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.statusOnline,
+                  color: themeColors.statusOnline,
                 ),
               ),
               const SizedBox(width: 6.0),
@@ -144,7 +146,7 @@ class ProfileHeader extends StatelessWidget {
                 style: AppTypography.caption.copyWith(
                   fontSize: 12.0,
                   fontWeight: FontWeight.w500,
-                  color: AppColors.textPrimary,
+                  color: themeColors.textPrimary,
                 ),
               ),
             ],

@@ -29,21 +29,23 @@ class StatusTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     final titleColor = status.isViewed
-        ? AppColors.textSand
-        : AppColors.textPrimary;
+        ? themeColors.textSecondary
+        : themeColors.textPrimary;
 
     final subtitleColor = status.isViewed
-        ? AppColors.textTertiary
-        : AppColors.textSecondary;
+        ? themeColors.textTertiary
+        : themeColors.textSecondary;
 
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppDimensions.radiusBase),
-        hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.5),
-        splashColor: AppColors.surfaceContainerHighest.withValues(alpha: 0.3),
+        hoverColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.5),
+        splashColor: themeColors.surfaceContainerHighest.withValues(alpha: 0.3),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 9.0),
           child: Row(
@@ -98,7 +100,7 @@ class StatusTile extends StatelessWidget {
                   tooltip: 'Status settings',
                   size: 34.0,
                   iconSize: 18.0,
-                  iconColor: AppColors.textTertiary,
+                  iconColor: themeColors.textTertiary,
                   backgroundColor: Colors.transparent,
                   borderColor: Colors.transparent,
                   onPressed: onOptionsTap,

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme_colors.dart';
 
 /// Floating message composer dock matching the Google Stitch reference design.
 ///
 /// Contains an attachment button, styled rounded input capsule, quick camera
-/// button, and circular send/action button.
+/// button, and circular send/action button dynamically responding to the active theme.
 class ChatComposer extends StatefulWidget {
   const ChatComposer({
     super.key,
@@ -62,14 +62,16 @@ class _ChatComposerState extends State<ChatComposer> {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
           colors: [
-            Color(0xFF0E0907), // espresso-950
-            Color(0xE60E0907),
+            themeColors.backgroundDark,
+            themeColors.backgroundDark.withValues(alpha: 0.9),
             Colors.transparent,
           ],
         ),
@@ -87,12 +89,9 @@ class _ChatComposerState extends State<ChatComposer> {
             child: Container(
               height: 46.0,
               decoration: BoxDecoration(
-                color: const Color(0xE6251B14), // #251B14 at 90%
+                color: themeColors.surfaceInput,
                 borderRadius: BorderRadius.circular(24.0),
-                border: Border.all(
-                  color: const Color(0x1AFFFFFF), // 10% white border
-                  width: 1.0,
-                ),
+                border: Border.all(color: themeColors.borderSubtle, width: 1.0),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.35),
@@ -108,10 +107,10 @@ class _ChatComposerState extends State<ChatComposer> {
                   IconButton(
                     icon: Transform.rotate(
                       angle: 0.785398, // 45 degrees
-                      child: const Icon(
+                      child: Icon(
                         Icons.attach_file_rounded,
                         size: 20.0,
-                        color: Color(0xFFB5AAA1), // warm-400
+                        color: themeColors.textSand,
                       ),
                     ),
                     tooltip: 'Add attachment',
@@ -124,10 +123,10 @@ class _ChatComposerState extends State<ChatComposer> {
                         widget.onAttachmentTap ??
                         () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Attachment menu'),
-                              duration: Duration(seconds: 1),
-                              backgroundColor: AppColors.surfaceContainerHigh,
+                            SnackBar(
+                              content: const Text('Attachment menu'),
+                              duration: const Duration(seconds: 1),
+                              backgroundColor: themeColors.surfaceContainerHigh,
                             ),
                           );
                         },
@@ -139,20 +138,20 @@ class _ChatComposerState extends State<ChatComposer> {
                       controller: _controller,
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _submit(),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14.0,
-                        color: Color(0xFFF5EFEB), // warm-100
+                        color: themeColors.textPrimary,
                       ),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         hintText: 'Type here',
                         hintStyle: TextStyle(
                           fontSize: 14.0,
-                          color: Color(0xFF7E736B), // warm-600
+                          color: themeColors.textDisabled,
                         ),
                         border: InputBorder.none,
                         enabledBorder: InputBorder.none,
                         focusedBorder: InputBorder.none,
-                        contentPadding: EdgeInsets.symmetric(
+                        contentPadding: const EdgeInsets.symmetric(
                           horizontal: 4.0,
                           vertical: 12.0,
                         ),
@@ -163,10 +162,10 @@ class _ChatComposerState extends State<ChatComposer> {
 
                   // Quick Camera Button
                   IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.camera_alt_outlined,
                       size: 20.0,
-                      color: Color(0xFFB5AAA1),
+                      color: themeColors.textSand,
                     ),
                     tooltip: 'Open camera',
                     padding: EdgeInsets.zero,
@@ -178,10 +177,10 @@ class _ChatComposerState extends State<ChatComposer> {
                         widget.onCameraTap ??
                         () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Camera capture placeholder'),
-                              duration: Duration(seconds: 1),
-                              backgroundColor: AppColors.surfaceContainerHigh,
+                            SnackBar(
+                              content: const Text('Camera capture placeholder'),
+                              duration: const Duration(seconds: 1),
+                              backgroundColor: themeColors.surfaceContainerHigh,
                             ),
                           );
                         },
@@ -198,10 +197,11 @@ class _ChatComposerState extends State<ChatComposer> {
             height: 44.0,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: _hasText
-                  ? AppColors.primary
-                  : const Color(0xFF342820), // Stitch FAB color
-              border: Border.all(color: const Color(0x1AFFFFFF), width: 1.0),
+              color: _hasText ? themeColors.primary : themeColors.fabBackground,
+              border: Border.all(
+                color: themeColors.borderGlassDock,
+                width: 1.0,
+              ),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.4),
@@ -224,8 +224,8 @@ class _ChatComposerState extends State<ChatComposer> {
                       _hasText ? Icons.send_rounded : Icons.add_rounded,
                       size: 22.0,
                       color: _hasText
-                          ? const Color(0xFF140F0C)
-                          : const Color(0xFFE6DDD5),
+                          ? themeColors.background
+                          : themeColors.fabForeground,
                     ),
                   ),
                 ),

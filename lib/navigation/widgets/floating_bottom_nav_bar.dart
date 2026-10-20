@@ -20,8 +20,8 @@ class NavDestinationItem {
 }
 
 /// A floating capsule navigation bar with a separate circular Floating Action Button (FAB)
-/// featuring a premium translucent frosted-glass effect with subtle border, soft shadows,
-/// and clear active tab accent styling across all four main tabs.
+/// featuring a theme-adaptive translucent frosted-glass effect with subtle border, soft shadows,
+/// and clear active tab accent styling across all main tabs.
 class FloatingBottomNavBar extends StatelessWidget {
   const FloatingBottomNavBar({
     super.key,
@@ -31,7 +31,7 @@ class FloatingBottomNavBar extends StatelessWidget {
     this.fabTooltip = 'New action',
   });
 
-  /// The index of the currently active navigation tab (0..3).
+  /// The index of the currently active navigation tab.
   final int currentIndex;
 
   /// Triggered when the user taps any navigation tab.
@@ -62,6 +62,11 @@ class FloatingBottomNavBar extends StatelessWidget {
       badgeColor: AppColors.primaryDeep,
     ),
     NavDestinationItem(
+      label: 'Style',
+      icon: Icons.palette_outlined,
+      activeIcon: Icons.palette_rounded,
+    ),
+    NavDestinationItem(
       label: 'Profile',
       icon: Icons.person_outline_rounded,
       activeIcon: Icons.person_rounded,
@@ -70,10 +75,12 @@ class FloatingBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Align(
       alignment: Alignment.bottomCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 480.0),
+        constraints: const BoxConstraints(maxWidth: 520.0),
         child: Row(
           children: [
             // Floating Translucent Frosted Glass Navigation Capsule
@@ -84,13 +91,13 @@ class FloatingBottomNavBar extends StatelessWidget {
                   borderRadius: AppDimensions.borderRadiusPill,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.32),
+                      color: Colors.black.withValues(alpha: 0.35),
                       blurRadius: 24.0,
                       spreadRadius: -2.0,
                       offset: const Offset(0, 8),
                     ),
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.12),
+                      color: Colors.black.withValues(alpha: 0.15),
                       blurRadius: 8.0,
                       offset: const Offset(0, 2),
                     ),
@@ -101,17 +108,17 @@ class FloatingBottomNavBar extends StatelessWidget {
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 18.0, sigmaY: 18.0),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 4.0),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceGlassDock,
-                        gradient: const LinearGradient(
+                        color: themeColors.surfaceGlassDock,
+                        gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: AppColors.dockGlassGradient,
+                          colors: themeColors.dockGlassGradient,
                         ),
                         borderRadius: AppDimensions.borderRadiusPill,
                         border: Border.all(
-                          color: AppColors.borderGlassDock,
+                          color: themeColors.borderGlassDock,
                           width: 1.0,
                         ),
                       ),
@@ -121,6 +128,7 @@ class FloatingBottomNavBar extends StatelessWidget {
                           destinations.length,
                           (index) => _buildTabItem(
                             context,
+                            themeColors: themeColors,
                             item: destinations[index],
                             index: index,
                             isSelected: currentIndex == index,
@@ -142,13 +150,13 @@ class FloatingBottomNavBar extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.32),
+                    color: Colors.black.withValues(alpha: 0.35),
                     blurRadius: 24.0,
                     spreadRadius: -2.0,
                     offset: const Offset(0, 8),
                   ),
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.12),
+                    color: Colors.black.withValues(alpha: 0.15),
                     blurRadius: 8.0,
                     offset: const Offset(0, 2),
                   ),
@@ -160,9 +168,9 @@ class FloatingBottomNavBar extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppColors.fabBackground.withValues(alpha: 0.85),
+                      color: themeColors.fabBackground.withValues(alpha: 0.85),
                       border: Border.all(
-                        color: AppColors.borderGlassDock,
+                        color: themeColors.borderGlassDock,
                         width: 1.0,
                       ),
                     ),
@@ -172,15 +180,17 @@ class FloatingBottomNavBar extends StatelessWidget {
                       child: InkWell(
                         onTap: onFabPressed,
                         customBorder: const CircleBorder(),
-                        hoverColor: AppColors.surfaceContainerHighest
+                        hoverColor: themeColors.surfaceContainerHighest
                             .withValues(alpha: 0.5),
-                        splashColor: AppColors.primary.withValues(alpha: 0.25),
+                        splashColor: themeColors.primary.withValues(
+                          alpha: 0.25,
+                        ),
                         child: Tooltip(
                           message: fabTooltip,
-                          child: const Center(
+                          child: Center(
                             child: Icon(
                               Icons.add_rounded,
-                              color: Colors.white,
+                              color: themeColors.fabForeground,
                               size: 26.0,
                             ),
                           ),
@@ -199,18 +209,21 @@ class FloatingBottomNavBar extends StatelessWidget {
 
   Widget _buildTabItem(
     BuildContext context, {
+    required AppThemeColors themeColors,
     required NavDestinationItem item,
     required int index,
     required bool isSelected,
   }) {
-    final color = isSelected ? AppColors.primary : AppColors.textSecondary;
+    final color = isSelected
+        ? themeColors.navSelected
+        : themeColors.navUnselected;
     final textStyle = isSelected
         ? AppTypography.tabLabelActive.copyWith(
-            color: AppColors.primary,
+            color: themeColors.navSelected,
             fontWeight: FontWeight.w600,
           )
         : AppTypography.tabLabel.copyWith(
-            color: AppColors.textSecondary,
+            color: themeColors.navUnselected,
             fontWeight: FontWeight.w500,
           );
     final iconData = isSelected ? item.activeIcon : item.icon;
@@ -222,8 +235,8 @@ class FloatingBottomNavBar extends StatelessWidget {
         child: InkWell(
           onTap: () => onTap(index),
           borderRadius: AppDimensions.borderRadiusPill,
-          hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.35),
-          splashColor: AppColors.primary.withValues(alpha: 0.15),
+          hoverColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.35),
+          splashColor: themeColors.primary.withValues(alpha: 0.15),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOut,
@@ -231,7 +244,7 @@ class FloatingBottomNavBar extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20.0),
               color: isSelected
-                  ? AppColors.primary.withValues(alpha: 0.12)
+                  ? themeColors.primary.withValues(alpha: 0.12)
                   : Colors.transparent,
             ),
             child: Column(
@@ -253,7 +266,7 @@ class FloatingBottomNavBar extends StatelessWidget {
                             shape: BoxShape.circle,
                             color: item.badgeColor,
                             border: Border.all(
-                              color: AppColors.surfaceContainer,
+                              color: themeColors.surfaceContainer,
                               width: 1.0,
                             ),
                           ),

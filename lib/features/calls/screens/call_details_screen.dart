@@ -15,6 +15,7 @@ class CallDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
     final name = record?.name ?? 'Kira Lindegaard';
     final avatarUrl = record?.avatarUrl;
     final phoneNumber = record?.phoneNumber ?? '+45 81 92 34 56';
@@ -26,7 +27,7 @@ class CallDetailsScreen extends StatelessWidget {
         ? Icons.call_made_rounded
         : Icons.call_received_rounded;
 
-    final iconColor = isMissed ? AppColors.missedCall : AppColors.textSand;
+    final iconColor = isMissed ? AppColors.missedCall : themeColors.textSand;
 
     final callTitle = isMissed
         ? 'Missed ${isVideo ? 'Video' : 'Voice'} Call'
@@ -37,7 +38,7 @@ class CallDetailsScreen extends StatelessWidget {
         : 'Today, 8:42 PM · 14 mins 28 secs';
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: themeColors.background,
       appBar: AppBar(
         leading: AppIconButton(
           icon: const Icon(Icons.arrow_back_rounded),
@@ -45,66 +46,111 @@ class CallDetailsScreen extends StatelessWidget {
           onPressed: () => context.pop(),
         ),
         leadingWidth: 56.0,
-        title: const Text('Call Details', style: AppTypography.screenTitle),
+        title: Text(
+          'Call Details',
+          style: AppTypography.screenTitle.copyWith(
+            color: themeColors.textPrimary,
+          ),
+        ),
         actions: [
           AppIconButton(
             icon: const Icon(Icons.more_vert_rounded),
             tooltip: 'Options',
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Call options (Delete log, Block contact)'),
-                  duration: Duration(milliseconds: 1500),
+                SnackBar(
+                  content: const Text(
+                    'Call options (Delete log, Block contact)',
+                  ),
+                  backgroundColor: themeColors.surfaceContainerHigh,
+                  duration: const Duration(milliseconds: 1500),
                 ),
               );
             },
           ),
-          const SizedBox(width: AppDimensions.spaceBase),
+          const SizedBox(width: AppDimensions.spaceMd),
         ],
       ),
-      body: Padding(
+      body: ListView(
         padding: const EdgeInsets.all(AppDimensions.spaceLg),
-        child: Column(
-          children: [
-            Center(
-              child: Column(
-                children: [
-                  AppAvatar(
-                    name: name,
-                    imageUrl: avatarUrl,
-                    size: AppDimensions.avatarXl,
+        children: [
+          // Contact Card with Avatar, Name, and Phone
+          AppSurface(
+            child: Column(
+              children: [
+                AppAvatar(name: name, imageUrl: avatarUrl, size: 72.0),
+                const SizedBox(height: AppDimensions.spaceMd),
+                Text(
+                  name,
+                  style: AppTypography.screenTitle.copyWith(
+                    color: themeColors.textPrimary,
                   ),
-                  const SizedBox(height: AppDimensions.spaceMd),
-                  Text(name, style: AppTypography.headerMedium),
-                  const SizedBox(height: AppDimensions.spaceXs),
-                  Text(phoneNumber, style: AppTypography.bodySmall),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppDimensions.spaceXl),
-            AppSurface(
-              child: Row(
-                children: [
-                  Icon(
-                    directionIcon,
-                    color: iconColor,
-                    size: AppDimensions.iconBase,
+                ),
+                const SizedBox(height: 4.0),
+                Text(
+                  phoneNumber,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: themeColors.textSecondary,
                   ),
-                  const SizedBox(width: AppDimensions.spaceMd),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(callTitle, style: AppTypography.titleMedium),
-                        Text(detailsSubtitle, style: AppTypography.bodySmall),
-                      ],
+                ),
+                const SizedBox(height: AppDimensions.spaceLg),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    AppIconButton(
+                      icon: const Icon(Icons.phone_rounded),
+                      tooltip: 'Voice call',
+                      onPressed: () {},
                     ),
-                  ),
-                ],
-              ),
+                    const SizedBox(width: AppDimensions.spaceLg),
+                    AppIconButton(
+                      icon: const Icon(Icons.videocam_rounded),
+                      tooltip: 'Video call',
+                      onPressed: () {},
+                    ),
+                    const SizedBox(width: AppDimensions.spaceLg),
+                    AppIconButton(
+                      icon: const Icon(Icons.chat_bubble_outline_rounded),
+                      tooltip: 'Message',
+                      onPressed: () => context.pop(),
+                    ),
+                  ],
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: AppDimensions.spaceLg),
+
+          // Call Record Details Surface
+          AppSurface(
+            child: Row(
+              children: [
+                Icon(directionIcon, color: iconColor, size: 20.0),
+                const SizedBox(width: AppDimensions.spaceMd),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        callTitle,
+                        style: AppTypography.titleMedium.copyWith(
+                          color: themeColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 2.0),
+                      Text(
+                        detailsSubtitle,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: themeColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

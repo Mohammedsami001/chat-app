@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Reusable setting row item matching the Stitch Contact Information style.
+import '../../../core/theme/app_theme_colors.dart';
+
+/// Reusable setting row item matching the Stitch Contact Information style
+/// and dynamically adapting to the active application theme.
 class ContactSettingsTile extends StatelessWidget {
   const ContactSettingsTile({
     super.key,
@@ -40,18 +43,20 @@ class ContactSettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     final titleColor = isDestructive
-        ? const Color(0xFFF87171) // red-400
-        : const Color(0xFFF6EFEB); // brand.textPrimary
+        ? themeColors.badgeRed
+        : themeColors.textPrimary;
 
     final iconColor = isDestructive
-        ? const Color(0xFFF87171)
-        : const Color(0xFF9A8E85); // brand.textSecondary
+        ? themeColors.badgeRed
+        : themeColors.textSecondary;
 
     return InkWell(
       onTap: onTap,
-      splashColor: const Color(0x0DFFFFFF),
-      highlightColor: const Color(0x08FFFFFF),
+      splashColor: themeColors.primary.withValues(alpha: 0.1),
+      highlightColor: Colors.white.withValues(alpha: 0.04),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
         child: Row(
@@ -79,10 +84,10 @@ class ContactSettingsTile extends StatelessWidget {
                     const SizedBox(height: 2.0),
                     Text(
                       subtitle!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.0,
                         fontWeight: FontWeight.normal,
-                        color: Color(0xFF9A8E85),
+                        color: themeColors.textSecondary,
                       ),
                     ),
                   ],
@@ -100,19 +105,19 @@ class ContactSettingsTile extends StatelessWidget {
                   if (trailingText != null) ...[
                     Text(
                       trailingText!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13.0,
                         fontWeight: FontWeight.normal,
-                        color: Color(0xFF9A8E85),
+                        color: themeColors.textSecondary,
                       ),
                     ),
                     const SizedBox(width: 4.0),
                   ],
                   if (showChevron)
-                    const Icon(
+                    Icon(
                       Icons.chevron_right_rounded,
                       size: 18.0,
-                      color: Color(0xFF716760),
+                      color: themeColors.textTertiary,
                     ),
                 ],
               ),

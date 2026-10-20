@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/app_media_stack.dart';
 import '../../../navigation/app_routes.dart';
 import '../models/chat_conversation.dart';
 import '../models/chat_message.dart';
 
 /// Individual message view rendering bubbles, media collages, reactions,
-/// sender avatars, and time dividers matching the Google Stitch reference.
+/// sender avatars, and time dividers matching the Google Stitch reference
+/// and reacting smoothly to the active AppTheme.
 class MessageBubbleView extends StatelessWidget {
   const MessageBubbleView({super.key, required this.message, this.onMediaTap});
 
@@ -20,42 +21,47 @@ class MessageBubbleView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // Optional time separator
         if (message.timeDividerText != null)
-          _buildTimeDivider(message.timeDividerText!),
+          _buildTimeDivider(message.timeDividerText!, themeColors),
 
         // Message bubble row
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 3.0),
           child: message.isOutgoing
-              ? _buildOutgoingMessage(context)
-              : _buildIncomingMessage(context),
+              ? _buildOutgoingMessage(context, themeColors)
+              : _buildIncomingMessage(context, themeColors),
         ),
       ],
     );
   }
 
-  Widget _buildTimeDivider(String timeText) {
+  Widget _buildTimeDivider(String timeText, AppThemeColors themeColors) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Center(
         child: Text(
           timeText,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 11.0,
             fontWeight: FontWeight.w400,
             letterSpacing: 0.2,
-            color: Color(0xFF9C9189), // warm-500
+            color: themeColors.textSecondary,
           ),
         ),
       ),
     );
   }
 
-  Widget _buildOutgoingMessage(BuildContext context) {
+  Widget _buildOutgoingMessage(
+    BuildContext context,
+    AppThemeColors themeColors,
+  ) {
     return Align(
       alignment: Alignment.centerRight,
       child: ConstrainedBox(
@@ -69,17 +75,14 @@ class MessageBubbleView extends StatelessWidget {
                 vertical: 9.0,
               ),
               decoration: BoxDecoration(
-                color: const Color(0xFF221912), // espresso-800
+                color: themeColors.bubbleOutgoing,
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(16.0),
                   topRight: Radius.circular(4.0), // asymmetric corner
                   bottomLeft: Radius.circular(16.0),
                   bottomRight: Radius.circular(16.0),
                 ),
-                border: Border.all(
-                  color: const Color(0x0AFFFFFF), // 4% white border
-                  width: 1.0,
-                ),
+                border: Border.all(color: themeColors.borderSubtle, width: 1.0),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.3),
@@ -91,6 +94,7 @@ class MessageBubbleView extends StatelessWidget {
               child: _buildMessageText(
                 message.text,
                 isOutgoing: true,
+                themeColors: themeColors,
                 highlightedMention: message.highlightedMention,
               ),
             ),
@@ -103,19 +107,19 @@ class MessageBubbleView extends StatelessWidget {
                   children: [
                     Text(
                       message.timestamp,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 10.0,
                         fontWeight: FontWeight.w400,
-                        color: Color(0xFF9C9189),
+                        color: themeColors.textTertiary,
                       ),
                     ),
                     if (message.deliveryStatus ==
                         MessageDeliveryStatus.read) ...[
                       const SizedBox(width: 4.0),
-                      const Icon(
+                      Icon(
                         Icons.done_all_rounded,
                         size: 13.0,
-                        color: AppColors.checkBlue,
+                        color: themeColors.checkBlue,
                       ),
                     ],
                   ],
@@ -128,7 +132,10 @@ class MessageBubbleView extends StatelessWidget {
     );
   }
 
-  Widget _buildIncomingMessage(BuildContext context) {
+  Widget _buildIncomingMessage(
+    BuildContext context,
+    AppThemeColors themeColors,
+  ) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -145,7 +152,7 @@ class MessageBubbleView extends StatelessWidget {
                 errorBuilder: (context, error, stackTrace) => Container(
                   width: 24.0,
                   height: 24.0,
-                  color: const Color(0xFF34281E),
+                  color: themeColors.surfaceContainerHigh,
                   child: Center(
                     child: Text(
                       (message.senderName != null &&
@@ -178,10 +185,10 @@ class MessageBubbleView extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 4.0, bottom: 4.0),
                   child: Text(
                     message.senderName!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.0,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFFB5AAA1), // warm-400
+                      color: themeColors.textSand,
                     ),
                   ),
                 ),
@@ -195,7 +202,7 @@ class MessageBubbleView extends StatelessWidget {
                     vertical: 9.0,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xE62A2017), // espresso-750 at 90%
+                    color: themeColors.bubbleIncoming,
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(4.0), // asymmetric corner
                       topRight: Radius.circular(16.0),
@@ -203,7 +210,7 @@ class MessageBubbleView extends StatelessWidget {
                       bottomRight: Radius.circular(16.0),
                     ),
                     border: Border.all(
-                      color: const Color(0x0AFFFFFF),
+                      color: themeColors.borderSubtle,
                       width: 1.0,
                     ),
                     boxShadow: [
@@ -214,7 +221,11 @@ class MessageBubbleView extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: _buildMessageText(message.text, isOutgoing: false),
+                  child: _buildMessageText(
+                    message.text,
+                    isOutgoing: false,
+                    themeColors: themeColors,
+                  ),
                 ),
 
               // Attached 3-Card Media Collage Stack
@@ -246,10 +257,10 @@ class MessageBubbleView extends StatelessWidget {
                           vertical: 2.5,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xE6221912), // espresso-800 at 90%
+                          color: themeColors.reactionBackground,
                           borderRadius: BorderRadius.circular(12.0),
                           border: Border.all(
-                            color: const Color(0x1AFFFFFF), // 10% white
+                            color: themeColors.borderGlass,
                             width: 1.0,
                           ),
                           boxShadow: [
@@ -270,10 +281,10 @@ class MessageBubbleView extends StatelessWidget {
                             const SizedBox(width: 4.0),
                             Text(
                               reaction.count.toString(),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.0,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFFE6DDD5), // warm-200
+                                color: themeColors.textSand,
                               ),
                             ),
                           ],
@@ -293,11 +304,12 @@ class MessageBubbleView extends StatelessWidget {
   Widget _buildMessageText(
     String text, {
     required bool isOutgoing,
+    required AppThemeColors themeColors,
     String? highlightedMention,
   }) {
     final textColor = isOutgoing
-        ? const Color(0xFFFAF6F0)
-        : const Color(0xFFF5EFEB);
+        ? themeColors.bubbleOutgoingText
+        : themeColors.bubbleIncomingText;
 
     if (highlightedMention != null && text.contains(highlightedMention)) {
       final parts = text.split(highlightedMention);
@@ -314,10 +326,10 @@ class MessageBubbleView extends StatelessWidget {
             ),
             TextSpan(
               text: highlightedMention,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFFF59E0B), // amber-500
+                color: themeColors.primary,
               ),
             ),
             if (parts.length > 1)

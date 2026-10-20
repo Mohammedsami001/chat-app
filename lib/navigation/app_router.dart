@@ -16,6 +16,7 @@ import '../features/profile/models/user_profile.dart';
 import '../features/profile/screens/edit_profile_screen.dart';
 import '../features/profile/screens/profile_screen.dart';
 import '../features/profile/screens/settings_screen.dart';
+import '../features/style/screens/style_screen.dart';
 import '../features/updates/models/status_update.dart';
 import '../features/updates/screens/create_status_screen.dart';
 import '../features/updates/screens/status_viewer_screen.dart';
@@ -104,7 +105,20 @@ GoRouter createAppRouter({
             ],
           ),
 
-          // Branch 3: Profile
+          // Branch 3: Style
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: AppRoutes.style,
+                name: AppRouteNames.style,
+                builder: (BuildContext context, GoRouterState state) {
+                  return const StyleScreen();
+                },
+              ),
+            ],
+          ),
+
+          // Branch 4: Profile
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(

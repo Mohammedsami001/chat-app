@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_theme_colors.dart';
 import '../theme/app_typography.dart';
 
 /// A theme-aware search bar input matching the Stitch search input specification.
@@ -68,19 +68,21 @@ class _AppSearchFieldState extends State<AppSearchField> {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Container(
       height: widget.height,
       decoration: BoxDecoration(
-        color: AppColors.surfaceInput,
+        color: themeColors.surfaceInput,
         borderRadius: widget.borderRadius,
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: themeColors.border),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14.0),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.search_rounded,
-            color: AppColors.textSecondary,
+            color: themeColors.textSecondary,
             size: AppDimensions.iconBase,
           ),
           const SizedBox(width: AppDimensions.spaceSm),
@@ -90,14 +92,16 @@ class _AppSearchFieldState extends State<AppSearchField> {
               autofocus: widget.autofocus,
               onChanged: widget.onChanged,
               onSubmitted: widget.onSubmitted,
-              style: AppTypography.bodyMedium,
-              cursorColor: AppColors.primary,
+              style: AppTypography.bodyMedium.copyWith(
+                color: themeColors.textPrimary,
+              ),
+              cursorColor: themeColors.primary,
               decoration: InputDecoration(
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
                 hintText: widget.hintText,
                 hintStyle: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textDisabled,
+                  color: themeColors.textDisabled,
                 ),
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
@@ -111,14 +115,14 @@ class _AppSearchFieldState extends State<AppSearchField> {
               child: Container(
                 width: 22.0,
                 height: 22.0,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.surfaceContainerHigh,
+                  color: themeColors.surfaceContainerHigh,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.close_rounded,
                   size: 14.0,
-                  color: AppColors.textSecondary,
+                  color: themeColors.textSecondary,
                 ),
               ),
             ),

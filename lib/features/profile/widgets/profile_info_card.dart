@@ -28,11 +28,13 @@ class ProfileInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer.withValues(alpha: 0.85),
+        color: themeColors.surfaceCard,
         borderRadius: BorderRadius.circular(AppDimensions.radiusBase),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: themeColors.borderSubtle),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.25),
@@ -46,6 +48,7 @@ class ProfileInfoCard extends StatelessWidget {
         children: [
           // Row 1: Name
           _buildInfoRow(
+            themeColors: themeColors,
             icon: Icons.person_outline_rounded,
             label: 'NAME',
             value: profile.name,
@@ -53,16 +56,17 @@ class ProfileInfoCard extends StatelessWidget {
             tooltip: 'Edit name',
           ),
 
-          const Divider(
+          Divider(
             height: 1.0,
             thickness: 1.0,
-            color: AppColors.divider,
+            color: themeColors.borderSubtle,
             indent: 14.0,
             endIndent: 14.0,
           ),
 
           // Row 2: About
           _buildInfoRow(
+            themeColors: themeColors,
             icon: Icons.info_outline_rounded,
             label: 'ABOUT',
             value: profile.about,
@@ -70,16 +74,17 @@ class ProfileInfoCard extends StatelessWidget {
             tooltip: 'Edit about',
           ),
 
-          const Divider(
+          Divider(
             height: 1.0,
             thickness: 1.0,
-            color: AppColors.divider,
+            color: themeColors.borderSubtle,
             indent: 14.0,
             endIndent: 14.0,
           ),
 
           // Row 3: Phone
           _buildInfoRow(
+            themeColors: themeColors,
             icon: Icons.phone_outlined,
             label: 'PHONE',
             value: profile.phoneNumber,
@@ -92,6 +97,7 @@ class ProfileInfoCard extends StatelessWidget {
   }
 
   Widget _buildInfoRow({
+    required AppThemeColors themeColors,
     required IconData icon,
     required String label,
     required String value,
@@ -103,8 +109,8 @@ class ProfileInfoCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12.0),
-        hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.5),
-        splashColor: AppColors.surfaceContainerHighest.withValues(alpha: 0.2),
+        hoverColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.5),
+        splashColor: themeColors.surfaceContainerHighest.withValues(alpha: 0.2),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0),
           child: Row(
@@ -115,12 +121,10 @@ class ProfileInfoCard extends StatelessWidget {
                 height: 32.0,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFF18100C),
-                  border: Border.all(
-                    color: AppColors.border.withValues(alpha: 0.6),
-                  ),
+                  color: themeColors.surfaceContainerHigh,
+                  border: Border.all(color: themeColors.borderSubtle),
                 ),
-                child: Icon(icon, size: 16.0, color: AppColors.textSand),
+                child: Icon(icon, size: 16.0, color: themeColors.textPrimary),
               ),
               const SizedBox(width: 12.0),
 
@@ -136,7 +140,7 @@ class ProfileInfoCard extends StatelessWidget {
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.8,
-                        color: AppColors.textSecondary,
+                        color: themeColors.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 2.0),
@@ -145,7 +149,7 @@ class ProfileInfoCard extends StatelessWidget {
                       style: AppTypography.bodyMedium.copyWith(
                         fontSize: 14.0,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                        color: themeColors.textPrimary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -159,7 +163,7 @@ class ProfileInfoCard extends StatelessWidget {
                 icon: const Icon(Icons.edit_outlined),
                 tooltip: tooltip,
                 iconSize: 16.0,
-                color: AppColors.textSecondary,
+                color: themeColors.textSecondary,
                 onPressed: onTap,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(

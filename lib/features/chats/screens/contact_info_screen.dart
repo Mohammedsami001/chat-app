@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/theme.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../navigation/app_routes.dart';
 import '../models/chat_conversation.dart';
@@ -87,18 +88,19 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   void _showMediaVisibilityDialog() {
+    final themeColors = AppThemeColors.of(context);
     showDialog<void>(
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          backgroundColor: const Color(0xFF1C140F),
+          backgroundColor: themeColors.surfaceDialog,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16.0),
-            side: const BorderSide(color: Color(0x1AFFFFFF)),
+            side: BorderSide(color: themeColors.borderSubtle),
           ),
-          title: const Text(
+          title: Text(
             'Media visibility',
-            style: TextStyle(color: Color(0xFFF6EFEB), fontSize: 17.0),
+            style: TextStyle(color: themeColors.textPrimary, fontSize: 17.0),
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -122,8 +124,8 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                         option,
                         style: TextStyle(
                           color: isSelected
-                              ? const Color(0xFFE07A3B)
-                              : const Color(0xFFF6EFEB),
+                              ? themeColors.accent
+                              : themeColors.textPrimary,
                           fontSize: 14.5,
                           fontWeight: isSelected
                               ? FontWeight.w600
@@ -131,9 +133,9 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                         ),
                       ),
                       if (isSelected)
-                        const Icon(
+                        Icon(
                           Icons.check_rounded,
-                          color: Color(0xFFE07A3B),
+                          color: themeColors.accent,
                           size: 20.0,
                         ),
                     ],
@@ -148,36 +150,41 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   void _showEncryptionInfoDialog() {
+    final themeColors = AppThemeColors.of(context);
     showDialog<void>(
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          backgroundColor: const Color(0xFF1C140F),
+          backgroundColor: themeColors.surfaceDialog,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16.0),
-            side: const BorderSide(color: Color(0x1AFFFFFF)),
+            side: BorderSide(color: themeColors.borderSubtle),
           ),
           title: Row(
-            children: const [
-              Icon(Icons.shield_outlined, color: Color(0xFFE07A3B), size: 24.0),
-              SizedBox(width: 8.0),
+            children: [
+              Icon(
+                Icons.shield_outlined,
+                color: themeColors.accent,
+                size: 24.0,
+              ),
+              const SizedBox(width: 8.0),
               Text(
                 'Encryption',
-                style: TextStyle(color: Color(0xFFF6EFEB), fontSize: 17.0),
+                style: TextStyle(
+                  color: themeColors.textPrimary,
+                  fontSize: 17.0,
+                ),
               ),
             ],
           ),
-          content: const Text(
+          content: Text(
             'Messages and calls are end-to-end encrypted. No one outside of this chat, not even Stitch, can read or listen to them.',
-            style: TextStyle(color: Color(0xFF9A8E85), fontSize: 13.5),
+            style: TextStyle(color: themeColors.textSecondary, fontSize: 13.5),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text(
-                'OK',
-                style: TextStyle(color: Color(0xFFE07A3B)),
-              ),
+              child: Text('OK', style: TextStyle(color: themeColors.accent)),
             ),
           ],
         );
@@ -186,6 +193,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   void _showBlockConfirmationDialog() {
+    final themeColors = AppThemeColors.of(context);
     final actionName = _conversation.isGroup
         ? 'Exit ${_conversation.name}'
         : 'Block ${_conversation.name}';
@@ -197,25 +205,25 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          backgroundColor: const Color(0xFF1C140F),
+          backgroundColor: themeColors.surfaceDialog,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16.0),
-            side: const BorderSide(color: Color(0x1AFFFFFF)),
+            side: BorderSide(color: themeColors.borderSubtle),
           ),
           title: Text(
             '$actionName?',
-            style: const TextStyle(color: Color(0xFFF6EFEB), fontSize: 17.0),
+            style: TextStyle(color: themeColors.textPrimary, fontSize: 17.0),
           ),
           content: Text(
             message,
-            style: const TextStyle(color: Color(0xFF9A8E85), fontSize: 13.5),
+            style: TextStyle(color: themeColors.textSecondary, fontSize: 13.5),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text(
+              child: Text(
                 'Cancel',
-                style: TextStyle(color: Color(0xFF9A8E85)),
+                style: TextStyle(color: themeColors.textSecondary),
               ),
             ),
             TextButton(
@@ -229,13 +237,13 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                           ? 'You exited ${_conversation.name}'
                           : '${_conversation.name} has been blocked',
                     ),
-                    backgroundColor: const Color(0xFF221611),
+                    backgroundColor: themeColors.surfacePrimary,
                   ),
                 );
               },
-              child: Text(
-                _conversation.isGroup ? 'Exit' : 'Block',
-                style: const TextStyle(
+              child: const Text(
+                'Block',
+                style: TextStyle(
                   color: Color(0xFFF87171),
                   fontWeight: FontWeight.w600,
                 ),
@@ -249,23 +257,20 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0B09), // brand.bg
+      backgroundColor: themeColors.background,
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        // Stitch .ambient-glow radial gradient matching original design
-        decoration: const BoxDecoration(
-          color: Color(0xFF0F0B09),
+        decoration: BoxDecoration(
+          color: themeColors.background,
           gradient: RadialGradient(
-            center: Alignment(0.0, -0.64), // circle at 50% 18%
+            center: const Alignment(0.0, -0.64),
             radius: 0.85,
-            colors: [
-              Color(0x478A4F2C), // rgba(138, 79, 44, 0.28)
-              Color(0x26372114), // rgba(55, 33, 20, 0.15)
-              Color(0xFF0F0B09),
-            ],
-            stops: [0.0, 0.45, 0.85],
+            colors: themeColors.ambientGlowGradient,
+            stops: const [0.0, 0.45, 0.85],
           ),
         ),
         child: SafeArea(
@@ -273,7 +278,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
           child: Column(
             children: [
               // Top Navigation Bar
-              _buildTopNavBar(),
+              _buildTopNavBar(context, themeColors),
 
               // Scrollable Content
               Expanded(
@@ -282,25 +287,26 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                   padding: const EdgeInsets.only(bottom: 32.0),
                   children: [
                     // Profile Header (Avatar, Name, Subtitle)
-                    _buildProfileHeader(),
+                    _buildProfileHeader(context, themeColors),
 
                     // Statistics Cards Row (Messages, Groups, Spaces)
-                    _buildStatisticsRow(),
+                    _buildStatisticsRow(context, themeColors),
 
                     // Media and Photos Gallery Preview
-                    _buildMediaGalleryPreview(),
+                    _buildMediaGalleryPreview(context, themeColors),
 
                     // Primary Settings Group (Notification, Media visibility, Bookmarked, Lock Chat)
-                    _buildPrimarySettingsGroup(),
+                    _buildPrimarySettingsGroup(context, themeColors),
 
                     // Secondary Settings Group (Encryption, Disappearing messages)
-                    _buildSecondarySettingsGroup(),
+                    _buildSecondarySettingsGroup(context, themeColors),
 
                     // Group Members Section (if group conversation)
-                    if (_conversation.isGroup) _buildGroupMembersSection(),
+                    if (_conversation.isGroup)
+                      _buildGroupMembersSection(context, themeColors),
 
                     // Danger Zone / Destructive Action
-                    _buildDangerZone(),
+                    _buildDangerZone(context, themeColors),
                   ],
                 ),
               ),
@@ -312,7 +318,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   /// Top Navigation Bar with Back button, centered screen title, and options button.
-  Widget _buildTopNavBar() {
+  Widget _buildTopNavBar(BuildContext context, AppThemeColors themeColors) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Row(
@@ -324,14 +330,14 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
             tooltip: 'Back',
             size: 40.0,
             iconSize: 20.0,
-            backgroundColor: const Color(0x12FFFFFF),
-            borderColor: const Color(0x0FFFFFFF),
-            iconColor: const Color(0xFFF6EFEB),
+            backgroundColor: themeColors.surfaceGlassDock,
+            borderColor: themeColors.borderSubtle,
+            iconColor: themeColors.textPrimary,
             onPressed: () => context.pop(),
           ),
 
           // Screen Title
-          const Expanded(
+          Expanded(
             child: Text(
               'Contact Information',
               textAlign: TextAlign.center,
@@ -340,7 +346,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
               style: TextStyle(
                 fontSize: 16.0,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFFF6EFEB),
+                color: themeColors.textPrimary,
                 letterSpacing: -0.2,
               ),
             ),
@@ -352,9 +358,9 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
             tooltip: 'Options',
             size: 40.0,
             iconSize: 20.0,
-            backgroundColor: const Color(0x12FFFFFF),
-            borderColor: const Color(0x0FFFFFFF),
-            iconColor: const Color(0xFFF6EFEB),
+            backgroundColor: themeColors.surfaceGlassDock,
+            borderColor: themeColors.borderSubtle,
+            iconColor: themeColors.textPrimary,
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
@@ -370,7 +376,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   /// Profile Header with avatar, subtle ring, name, and phone/status subtitle.
-  Widget _buildProfileHeader() {
+  Widget _buildProfileHeader(BuildContext context, AppThemeColors themeColors) {
     return Padding(
       padding: const EdgeInsets.only(top: 8.0, left: 24.0, right: 24.0),
       child: Column(
@@ -381,11 +387,11 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
             height: 96.0,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: const Color(0x1AFFFFFF), width: 1.0),
-              gradient: const LinearGradient(
+              border: Border.all(color: themeColors.borderSubtle, width: 1.0),
+              gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x1AFFFFFF), Colors.transparent],
+                colors: [themeColors.borderSubtle, Colors.transparent],
               ),
               boxShadow: const [
                 BoxShadow(
@@ -402,9 +408,9 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                       _conversation.avatarUrl!,
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) =>
-                          _buildAvatarFallback(),
+                          _buildAvatarFallback(themeColors),
                     )
-                  : _buildAvatarFallback(),
+                  : _buildAvatarFallback(themeColors),
             ),
           ),
           const SizedBox(height: 14.0),
@@ -412,11 +418,11 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
           // Contact or Group Name
           Text(
             _conversation.name,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 21.0,
               fontWeight: FontWeight.w600,
               letterSpacing: -0.3,
-              color: Color(0xFFF6EFEB),
+              color: themeColors.textPrimary,
             ),
             textAlign: TextAlign.center,
             maxLines: 1,
@@ -429,11 +435,11 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
             _conversation.isGroup
                 ? (_conversation.statusMessage ?? '6 members')
                 : (_conversation.phoneNumber ?? '+12-6541-1234'),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13.0,
               fontWeight: FontWeight.normal,
               letterSpacing: 0.2,
-              color: Color(0xFF9A8E85),
+              color: themeColors.textSecondary,
             ),
             textAlign: TextAlign.center,
           ),
@@ -442,24 +448,24 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
     );
   }
 
-  Widget _buildAvatarFallback() {
+  Widget _buildAvatarFallback(AppThemeColors themeColors) {
     return Container(
-      color: _conversation.groupEmblemColor ?? const Color(0xFF2E2018),
+      color: _conversation.groupEmblemColor ?? themeColors.surfaceSecondary,
       child: Center(
         child: _conversation.isGroup
             ? Icon(
                 _conversation.groupEmblemIcon ?? Icons.groups_rounded,
                 size: 40.0,
-                color: const Color(0xFFF6EFEB),
+                color: themeColors.textPrimary,
               )
             : Text(
                 _conversation.name.isNotEmpty
                     ? _conversation.name[0].toUpperCase()
                     : '?',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 32.0,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFFF6EFEB),
+                  color: themeColors.textPrimary,
                 ),
               ),
       ),
@@ -467,7 +473,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   /// 3-Card Statistics Row (Messages, Groups/Members, Spaces/Media).
-  Widget _buildStatisticsRow() {
+  Widget _buildStatisticsRow(BuildContext context, AppThemeColors themeColors) {
     final label2 = _conversation.isGroup ? 'Members' : 'Groups';
     final label3 = _conversation.isGroup ? 'Spaces' : 'Spaces';
 
@@ -477,6 +483,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
         children: [
           Expanded(
             child: _buildStatCard(
+              themeColors: themeColors,
               label: 'Messages',
               value: _conversation.messageCount,
             ),
@@ -484,6 +491,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
           const SizedBox(width: 10.0),
           Expanded(
             child: _buildStatCard(
+              themeColors: themeColors,
               label: label2,
               value: _conversation.groupCount,
             ),
@@ -491,6 +499,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
           const SizedBox(width: 10.0),
           Expanded(
             child: _buildStatCard(
+              themeColors: themeColors,
               label: label3,
               value: _conversation.spaceCount,
             ),
@@ -500,12 +509,16 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
     );
   }
 
-  Widget _buildStatCard({required String label, required String value}) {
+  Widget _buildStatCard({
+    required AppThemeColors themeColors,
+    required String label,
+    required String value,
+  }) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 14.0),
       decoration: BoxDecoration(
-        color: const Color(0xB3201813), // brand.card 70% espresso-800
-        border: Border.all(color: const Color(0x0FFFFFFF), width: 1.0),
+        color: themeColors.surfaceCard,
+        border: Border.all(color: themeColors.borderSubtle, width: 1.0),
         borderRadius: BorderRadius.circular(16.0),
       ),
       child: Column(
@@ -513,10 +526,10 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.normal,
-              color: Color(0xFF9A8E85),
+              color: themeColors.textSecondary,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -524,11 +537,11 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
           const SizedBox(height: 6.0),
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17.0,
               fontWeight: FontWeight.w600,
               letterSpacing: -0.2,
-              color: Color(0xFFF6EFEB),
+              color: themeColors.textPrimary,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -539,7 +552,10 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   /// 4-Thumbnail Media & Photos Preview with +42 frosted badge and navigation hook.
-  Widget _buildMediaGalleryPreview() {
+  Widget _buildMediaGalleryPreview(
+    BuildContext context,
+    AppThemeColors themeColors,
+  ) {
     return Padding(
       padding: const EdgeInsets.only(top: 24.0, left: 16.0, right: 16.0),
       child: Column(
@@ -551,13 +567,13 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Expanded(
+                Expanded(
                   child: Text(
                     'Media and photos',
                     style: TextStyle(
                       fontSize: 14.0,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFFF6EFEB),
+                      color: themeColors.textPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -575,20 +591,20 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
-                      children: const [
+                      children: [
                         Text(
                           'Open Media Viewer',
                           style: TextStyle(
                             fontSize: 12.0,
                             fontWeight: FontWeight.normal,
-                            color: Color(0xFF9A8E85),
+                            color: themeColors.textSecondary,
                           ),
                         ),
-                        SizedBox(width: 4.0),
+                        const SizedBox(width: 4.0),
                         Icon(
                           Icons.chevron_right_rounded,
                           size: 16.0,
-                          color: Color(0xFF9A8E85),
+                          color: themeColors.textSecondary,
                         ),
                       ],
                     ),
@@ -618,7 +634,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                         child: Container(
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: const Color(0x0FFFFFFF),
+                              color: themeColors.borderSubtle,
                               width: 1.0,
                             ),
                           ),
@@ -630,11 +646,11 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                                 fit: BoxFit.cover,
                                 errorBuilder: (context, error, stackTrace) =>
                                     Container(
-                                      color: const Color(0xFF2A1C16),
-                                      child: const Icon(
+                                      color: themeColors.surfaceSecondary,
+                                      child: Icon(
                                         Icons.image_outlined,
                                         size: 20.0,
-                                        color: Color(0xFF9A8E85),
+                                        color: themeColors.textSecondary,
                                       ),
                                     ),
                               ),
@@ -669,13 +685,16 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   /// Primary Settings Group (Notification, Media visibility, Bookmarked, Lock Chat).
-  Widget _buildPrimarySettingsGroup() {
+  Widget _buildPrimarySettingsGroup(
+    BuildContext context,
+    AppThemeColors themeColors,
+  ) {
     return Padding(
       padding: const EdgeInsets.only(top: 24.0, left: 16.0, right: 16.0),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xB3201813), // brand.card
-          border: Border.all(color: const Color(0x0FFFFFFF), width: 1.0),
+          color: themeColors.surfaceCard,
+          border: Border.all(color: themeColors.borderSubtle, width: 1.0),
           borderRadius: BorderRadius.circular(16.0),
         ),
         clipBehavior: Clip.antiAlias,
@@ -700,10 +719,10 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                 );
               },
             ),
-            const Divider(
+            Divider(
               height: 1.0,
               thickness: 1.0,
-              color: Color(0x0AFFFFFF),
+              color: themeColors.borderSubtle,
             ),
 
             // Setting 2: Media visibility
@@ -713,10 +732,10 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
               trailingText: _mediaVisibility,
               onTap: _showMediaVisibilityDialog,
             ),
-            const Divider(
+            Divider(
               height: 1.0,
               thickness: 1.0,
-              color: Color(0x0AFFFFFF),
+              color: themeColors.borderSubtle,
             ),
 
             // Setting 3: Bookmarked
@@ -732,22 +751,22 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                 );
               },
             ),
-            const Divider(
+            Divider(
               height: 1.0,
               thickness: 1.0,
-              color: Color(0x0AFFFFFF),
+              color: themeColors.borderSubtle,
             ),
 
-            // Setting 4: Lock Chat with iOS style toggle switch
+            // Setting 4: Lock Chat with toggle switch
             ContactSettingsTile(
               icon: Icons.lock_outline_rounded,
               title: 'Lock Chat',
               showChevron: false,
               trailing: Switch.adaptive(
                 value: _isChatLocked,
-                activeThumbColor: const Color(0xFFE07A3B), // brand.accentAmber
-                activeTrackColor: const Color(0x66E07A3B),
-                inactiveTrackColor: const Color(0x4044403C),
+                activeThumbColor: themeColors.accent,
+                activeTrackColor: themeColors.accent.withValues(alpha: 0.4),
+                inactiveTrackColor: themeColors.surfaceSecondary,
                 onChanged: (val) {
                   setState(() => _isChatLocked = val);
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -773,13 +792,16 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   /// Secondary Settings Group (Encryption, Disappearing messages).
-  Widget _buildSecondarySettingsGroup() {
+  Widget _buildSecondarySettingsGroup(
+    BuildContext context,
+    AppThemeColors themeColors,
+  ) {
     return Padding(
       padding: const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xB3201813),
-          border: Border.all(color: const Color(0x0FFFFFFF), width: 1.0),
+          color: themeColors.surfaceCard,
+          border: Border.all(color: themeColors.borderSubtle, width: 1.0),
           borderRadius: BorderRadius.circular(16.0),
         ),
         clipBehavior: Clip.antiAlias,
@@ -792,10 +814,10 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
               subtitle: 'Messages are end-to-end encrypted',
               onTap: _showEncryptionInfoDialog,
             ),
-            const Divider(
+            Divider(
               height: 1.0,
               thickness: 1.0,
-              color: Color(0x0AFFFFFF),
+              color: themeColors.borderSubtle,
             ),
 
             // Setting: Disappearing messages
@@ -812,7 +834,10 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   /// Group Members Card when conversation is a group.
-  Widget _buildGroupMembersSection() {
+  Widget _buildGroupMembersSection(
+    BuildContext context,
+    AppThemeColors themeColors,
+  ) {
     final members = _conversation.members.isNotEmpty
         ? _conversation.members
         : [
@@ -826,8 +851,8 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
       padding: const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xB3201813),
-          border: Border.all(color: const Color(0x0FFFFFFF), width: 1.0),
+          color: themeColors.surfaceCard,
+          border: Border.all(color: themeColors.borderSubtle, width: 1.0),
           borderRadius: BorderRadius.circular(16.0),
         ),
         clipBehavior: Clip.antiAlias,
@@ -841,17 +866,17 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
               ),
               child: Text(
                 '${members.length} participants',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13.0,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF9A8E85),
+                  color: themeColors.textSecondary,
                 ),
               ),
             ),
-            const Divider(
+            Divider(
               height: 1.0,
               thickness: 1.0,
-              color: Color(0x0AFFFFFF),
+              color: themeColors.borderSubtle,
             ),
             ...members.map((member) {
               final isAdmin = member == 'Khadija Dubois';
@@ -866,11 +891,11 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                       children: [
                         CircleAvatar(
                           radius: 18.0,
-                          backgroundColor: const Color(0xFF35231C),
+                          backgroundColor: themeColors.surfaceSecondary,
                           child: Text(
                             member[0],
-                            style: const TextStyle(
-                              color: Color(0xFFF6EFEB),
+                            style: TextStyle(
+                              color: themeColors.textPrimary,
                               fontSize: 14.0,
                               fontWeight: FontWeight.w600,
                             ),
@@ -883,17 +908,17 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                             children: [
                               Text(
                                 member,
-                                style: const TextStyle(
-                                  color: Color(0xFFF6EFEB),
+                                style: TextStyle(
+                                  color: themeColors.textPrimary,
                                   fontSize: 14.5,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
                               if (isAdmin)
-                                const Text(
+                                Text(
                                   'Group Admin',
                                   style: TextStyle(
-                                    color: Color(0xFFE07A3B),
+                                    color: themeColors.accent,
                                     fontSize: 11.5,
                                   ),
                                 ),
@@ -903,10 +928,10 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                       ],
                     ),
                   ),
-                  const Divider(
+                  Divider(
                     height: 1.0,
                     thickness: 1.0,
-                    color: Color(0x0AFFFFFF),
+                    color: themeColors.borderSubtle,
                   ),
                 ],
               );
@@ -918,7 +943,7 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
   }
 
   /// Destructive action card (Block or Exit Group).
-  Widget _buildDangerZone() {
+  Widget _buildDangerZone(BuildContext context, AppThemeColors themeColors) {
     final actionLabel = _conversation.isGroup
         ? 'Exit ${_conversation.name}'
         : 'Block ${_conversation.name}';
@@ -927,8 +952,8 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
       padding: const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0xB3201813),
-          border: Border.all(color: const Color(0x0FFFFFFF), width: 1.0),
+          color: themeColors.surfaceCard,
+          border: Border.all(color: themeColors.borderSubtle, width: 1.0),
           borderRadius: BorderRadius.circular(16.0),
         ),
         clipBehavior: Clip.antiAlias,

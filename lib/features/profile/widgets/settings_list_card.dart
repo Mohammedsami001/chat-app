@@ -15,11 +15,13 @@ class SettingsListCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainer.withValues(alpha: 0.85),
+        color: themeColors.surfaceCard,
         borderRadius: BorderRadius.circular(AppDimensions.radiusBase),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: themeColors.borderSubtle),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.25),
@@ -32,12 +34,12 @@ class SettingsListCard extends StatelessWidget {
       child: Column(
         children: [
           for (var i = 0; i < items.length; i++) ...[
-            _buildSettingsRow(items[i]),
+            _buildSettingsRow(context, themeColors, items[i]),
             if (i < items.length - 1)
-              const Divider(
+              Divider(
                 height: 1.0,
                 thickness: 1.0,
-                color: AppColors.divider,
+                color: themeColors.borderSubtle,
                 indent: 58.0,
                 endIndent: 14.0,
               ),
@@ -47,14 +49,18 @@ class SettingsListCard extends StatelessWidget {
     );
   }
 
-  Widget _buildSettingsRow(SettingsItem item) {
+  Widget _buildSettingsRow(
+    BuildContext context,
+    AppThemeColors themeColors,
+    SettingsItem item,
+  ) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: () => onItemTap?.call(item),
         borderRadius: BorderRadius.circular(12.0),
-        hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.5),
-        splashColor: AppColors.surfaceContainerHighest.withValues(alpha: 0.2),
+        hoverColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.5),
+        splashColor: themeColors.surfaceContainerHighest.withValues(alpha: 0.2),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
           child: Row(
@@ -65,12 +71,14 @@ class SettingsListCard extends StatelessWidget {
                 height: 36.0,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFF18100C),
-                  border: Border.all(
-                    color: AppColors.border.withValues(alpha: 0.6),
-                  ),
+                  color: themeColors.surfaceContainerHigh,
+                  border: Border.all(color: themeColors.borderSubtle),
                 ),
-                child: Icon(item.icon, size: 18.0, color: AppColors.textSand),
+                child: Icon(
+                  item.icon,
+                  size: 18.0,
+                  color: themeColors.textPrimary,
+                ),
               ),
               const SizedBox(width: 14.0),
 
@@ -85,7 +93,7 @@ class SettingsListCard extends StatelessWidget {
                       style: AppTypography.titleMedium.copyWith(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                        color: themeColors.textPrimary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -95,7 +103,7 @@ class SettingsListCard extends StatelessWidget {
                       item.subtitle,
                       style: AppTypography.caption.copyWith(
                         fontSize: 12.0,
-                        color: AppColors.textSand,
+                        color: themeColors.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -107,10 +115,10 @@ class SettingsListCard extends StatelessWidget {
               const SizedBox(width: 8.0),
 
               // Chevron Right
-              const Icon(
+              Icon(
                 Icons.chevron_right_rounded,
                 size: 20.0,
-                color: AppColors.textTertiary,
+                color: themeColors.textTertiary,
               ),
             ],
           ),

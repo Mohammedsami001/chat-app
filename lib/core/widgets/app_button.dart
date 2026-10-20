@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_theme_colors.dart';
 import '../theme/app_typography.dart';
 
 enum AppButtonVariant { primary, secondary, outline, destructive }
@@ -27,28 +27,29 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
     final Color backgroundColor;
     final Color foregroundColor;
     final BorderSide? borderSide;
 
     switch (variant) {
       case AppButtonVariant.primary:
-        backgroundColor = AppColors.primary;
-        foregroundColor = AppColors.background;
+        backgroundColor = themeColors.primary;
+        foregroundColor = themeColors.background;
         borderSide = null;
       case AppButtonVariant.secondary:
-        backgroundColor = AppColors.surfaceContainerHigh;
-        foregroundColor = AppColors.textPrimary;
-        borderSide = const BorderSide(color: AppColors.borderWarm);
+        backgroundColor = themeColors.surfaceContainerHigh;
+        foregroundColor = themeColors.textPrimary;
+        borderSide = BorderSide(color: themeColors.borderWarm);
       case AppButtonVariant.outline:
         backgroundColor = Colors.transparent;
-        foregroundColor = AppColors.primary;
-        borderSide = const BorderSide(color: AppColors.borderWarm);
+        foregroundColor = themeColors.primary;
+        borderSide = BorderSide(color: themeColors.borderWarm);
       case AppButtonVariant.destructive:
-        backgroundColor = AppColors.destructive.withValues(alpha: 0.12);
-        foregroundColor = AppColors.destructive;
+        backgroundColor = themeColors.badgeRed.withValues(alpha: 0.12);
+        foregroundColor = themeColors.badgeRed;
         borderSide = BorderSide(
-          color: AppColors.destructive.withValues(alpha: 0.3),
+          color: themeColors.badgeRed.withValues(alpha: 0.3),
         );
     }
 

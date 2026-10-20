@@ -17,6 +17,7 @@ import '../widgets/call_history_tile.dart';
 /// - Grouped call history list (Today, Yesterday) with contact avatars, direction,
 ///   timestamp, missed call highlights, and action buttons
 /// - Responsive layout and empty state handling
+/// - Reactive theming using AppThemeColors
 class CallsScreen extends StatefulWidget {
   const CallsScreen({super.key});
 
@@ -26,23 +27,33 @@ class CallsScreen extends StatefulWidget {
 
 class _CallsScreenState extends State<CallsScreen> {
   CallFilter _selectedFilter = CallFilter.all;
+  late List<CallRecord> _calls;
 
-  /// Local list of call records.
-  final List<CallRecord> _calls = List.of(CallSampleData.calls);
+  @override
+  void initState() {
+    super.initState();
+    _calls = List.from(CallSampleData.calls);
+  }
 
-  /// Shows a simulated call action notification without claiming a real call took place.
-  void _showSimulatedCallNotice({
-    required String mode,
-    required String recipient,
-  }) {
+  void _onFilterSelected(CallFilter filter) {
+    if (_selectedFilter != filter) {
+      setState(() {
+        _selectedFilter = filter;
+      });
+    }
+  }
+
+  /// Triggers a simulated voice or video call interaction.
+  void _startCallSimulation({required String mode, required String recipient}) {
+    final themeColors = AppThemeColors.of(context);
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.surfaceContainerHigh,
+        backgroundColor: themeColors.surfaceContainerHigh,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
-          side: const BorderSide(color: AppColors.borderWarm),
+          side: BorderSide(color: themeColors.borderWarm),
         ),
         margin: const EdgeInsets.fromLTRB(
           16.0,
@@ -56,8 +67,8 @@ class _CallsScreenState extends State<CallsScreen> {
             Container(
               width: 8.0,
               height: 8.0,
-              decoration: const BoxDecoration(
-                color: AppColors.statusOnline,
+              decoration: BoxDecoration(
+                color: themeColors.statusOnline,
                 shape: BoxShape.circle,
               ),
             ),
@@ -66,7 +77,7 @@ class _CallsScreenState extends State<CallsScreen> {
               child: Text(
                 '$mode simulation: Calling $recipient...',
                 style: AppTypography.caption.copyWith(
-                  color: AppColors.textPrimary,
+                  color: themeColors.textPrimary,
                   fontWeight: FontWeight.w500,
                 ),
                 maxLines: 1,
@@ -81,15 +92,16 @@ class _CallsScreenState extends State<CallsScreen> {
 
   /// Shows the quick action contact selection dialog for starting a voice or video call.
   void _showQuickActionSheet({required CallType type}) {
+    final themeColors = AppThemeColors.of(context);
     final modeLabel = type == CallType.voice ? 'Voice Call' : 'Video Call';
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.surfaceContainerHigh,
+        backgroundColor: themeColors.surfaceContainerHigh,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
-          side: const BorderSide(color: AppColors.borderWarm),
+          side: BorderSide(color: themeColors.borderWarm),
         ),
         margin: const EdgeInsets.fromLTRB(
           16.0,
@@ -100,7 +112,7 @@ class _CallsScreenState extends State<CallsScreen> {
         duration: const Duration(seconds: 2),
         action: SnackBarAction(
           label: 'New Chat',
-          textColor: AppColors.primary,
+          textColor: themeColors.primary,
           onPressed: () => context.pushNamed(AppRouteNames.newChat),
         ),
         content: Row(
@@ -110,14 +122,14 @@ class _CallsScreenState extends State<CallsScreen> {
                   ? Icons.phone_rounded
                   : Icons.videocam_rounded,
               size: 16.0,
-              color: AppColors.primary,
+              color: themeColors.primary,
             ),
             const SizedBox(width: AppDimensions.spaceSm),
             Expanded(
               child: Text(
                 '$modeLabel simulation: Select a contact from history or New Chat.',
                 style: AppTypography.caption.copyWith(
-                  color: AppColors.textPrimary,
+                  color: themeColors.textPrimary,
                   fontWeight: FontWeight.w500,
                 ),
                 maxLines: 1,
@@ -132,12 +144,13 @@ class _CallsScreenState extends State<CallsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
     final filteredCalls = _calls
         .where((call) => call.matchesFilter(_selectedFilter))
         .toList();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: themeColors.background,
       body: SafeArea(
         bottom: false,
         child: CustomScrollView(
@@ -149,7 +162,12 @@ class _CallsScreenState extends State<CallsScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Calls', style: AppTypography.headerLarge),
+                    Text(
+                      'Calls',
+                      style: AppTypography.headerLarge.copyWith(
+                        color: themeColors.textPrimary,
+                      ),
+                    ),
                     Row(
                       children: [
                         AppIconButton(
@@ -157,9 +175,9 @@ class _CallsScreenState extends State<CallsScreen> {
                           tooltip: 'Search calls',
                           size: 40.0,
                           iconSize: 19.0,
-                          backgroundColor: Colors.white.withValues(alpha: 0.05),
-                          borderColor: Colors.white.withValues(alpha: 0.04),
-                          iconColor: AppColors.textSand,
+                          backgroundColor: themeColors.surfaceButton,
+                          borderColor: themeColors.borderSubtle,
+                          iconColor: themeColors.textSand,
                           onPressed: () =>
                               context.pushNamed(AppRouteNames.search),
                         ),
@@ -169,14 +187,16 @@ class _CallsScreenState extends State<CallsScreen> {
                           tooltip: 'More options',
                           size: 40.0,
                           iconSize: 19.0,
-                          backgroundColor: Colors.white.withValues(alpha: 0.05),
-                          borderColor: Colors.white.withValues(alpha: 0.04),
-                          iconColor: AppColors.textSand,
+                          backgroundColor: themeColors.surfaceButton,
+                          borderColor: themeColors.borderSubtle,
+                          iconColor: themeColors.textSand,
                           onPressed: () {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('More options menu'),
-                                duration: Duration(milliseconds: 1200),
+                              SnackBar(
+                                content: const Text('More options menu'),
+                                backgroundColor:
+                                    themeColors.surfaceContainerHigh,
+                                duration: const Duration(milliseconds: 1200),
                               ),
                             );
                           },
@@ -201,7 +221,7 @@ class _CallsScreenState extends State<CallsScreen> {
                         fontSize: 11.0,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.8,
-                        color: AppColors.textSecondary,
+                        color: themeColors.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 2.0),
@@ -209,7 +229,7 @@ class _CallsScreenState extends State<CallsScreen> {
                       'Reach your people anytime.',
                       style: AppTypography.bodySmall.copyWith(
                         fontSize: 11.0,
-                        color: AppColors.textTertiary,
+                        color: themeColors.textTertiary,
                       ),
                     ),
                     const SizedBox(height: 10.0),
@@ -226,6 +246,7 @@ class _CallsScreenState extends State<CallsScreen> {
                           ),
                         ),
                         const SizedBox(width: 10.0),
+
                         // Start Video Tile
                         Expanded(
                           child: _QuickCallActionCard(
@@ -243,58 +264,44 @@ class _CallsScreenState extends State<CallsScreen> {
               ),
             ),
 
-            // Filter Chips Bar (All, Missed, Incoming, Outgoing)
+            // Category Filter Chips
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: SingleChildScrollView(
+              child: SizedBox(
+                height: 38.0,
+                child: ListView(
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4.0),
-                    child: Row(
-                      children: [
-                        AppFilterChip(
-                          label: 'All',
-                          isSelected: _selectedFilter == CallFilter.all,
-                          onTap: () {
-                            setState(() => _selectedFilter = CallFilter.all);
-                          },
-                        ),
-                        const SizedBox(width: 8.0),
-                        AppFilterChip(
-                          label: 'Missed',
-                          isSelected: _selectedFilter == CallFilter.missed,
-                          onTap: () {
-                            setState(() => _selectedFilter = CallFilter.missed);
-                          },
-                        ),
-                        const SizedBox(width: 8.0),
-                        AppFilterChip(
-                          label: 'Incoming',
-                          isSelected: _selectedFilter == CallFilter.incoming,
-                          onTap: () {
-                            setState(
-                              () => _selectedFilter = CallFilter.incoming,
-                            );
-                          },
-                        ),
-                        const SizedBox(width: 8.0),
-                        AppFilterChip(
-                          label: 'Outgoing',
-                          isSelected: _selectedFilter == CallFilter.outgoing,
-                          onTap: () {
-                            setState(
-                              () => _selectedFilter = CallFilter.outgoing,
-                            );
-                          },
-                        ),
-                      ],
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  children: [
+                    AppFilterChip(
+                      label: 'All',
+                      isSelected: _selectedFilter == CallFilter.all,
+                      onTap: () => _onFilterSelected(CallFilter.all),
                     ),
-                  ),
+                    const SizedBox(width: AppDimensions.spaceSm),
+                    AppFilterChip(
+                      label: 'Missed',
+                      isSelected: _selectedFilter == CallFilter.missed,
+                      onTap: () => _onFilterSelected(CallFilter.missed),
+                    ),
+                    const SizedBox(width: AppDimensions.spaceSm),
+                    AppFilterChip(
+                      label: 'Incoming',
+                      isSelected: _selectedFilter == CallFilter.incoming,
+                      onTap: () => _onFilterSelected(CallFilter.incoming),
+                    ),
+                    const SizedBox(width: AppDimensions.spaceSm),
+                    AppFilterChip(
+                      label: 'Outgoing',
+                      isSelected: _selectedFilter == CallFilter.outgoing,
+                      onTap: () => _onFilterSelected(CallFilter.outgoing),
+                    ),
+                  ],
                 ),
               ),
             ),
+
+            const SliverToBoxAdapter(child: SizedBox(height: 12.0)),
 
             // Call History Section Header
             SliverToBoxAdapter(
@@ -308,7 +315,7 @@ class _CallsScreenState extends State<CallsScreen> {
                         fontSize: 11.0,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.8,
-                        color: AppColors.textSecondary,
+                        color: themeColors.textSecondary,
                       ),
                     ),
                   ],
@@ -316,7 +323,7 @@ class _CallsScreenState extends State<CallsScreen> {
               ),
             ),
 
-            // Call History List or Empty State
+            // Call history list or Empty state
             if (filteredCalls.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,
@@ -324,97 +331,81 @@ class _CallsScreenState extends State<CallsScreen> {
               )
             else
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(
-                  16.0,
-                  0.0,
-                  16.0,
-                  AppDimensions.navBarHeight + 40.0,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
                 sliver: SliverList(
                   delegate: SliverChildListDelegate(
                     _buildGroupedCallList(filteredCalls),
                   ),
                 ),
               ),
+
+            // Bottom padding for persistent bottom navigation dock
+            const SliverToBoxAdapter(
+              child: SizedBox(height: AppDimensions.navBarHeight + 32.0),
+            ),
           ],
         ),
       ),
     );
   }
 
-  /// Builds grouped call history items separated by date headers (Today, Yesterday).
+  /// Groups calls by date group (e.g. 'Today', 'Yesterday') and renders
+  /// section headers and rows matching Stitch design.
   List<Widget> _buildGroupedCallList(List<CallRecord> calls) {
+    final themeColors = AppThemeColors.of(context);
     final widgets = <Widget>[];
+    String? currentGroup;
 
-    // Extract unique groups preserving order
-    final groups = <String>[];
-    for (final call in calls) {
-      if (!groups.contains(call.dateGroup)) {
-        groups.add(call.dateGroup);
-      }
-    }
-
-    for (var g = 0; g < groups.length; g++) {
-      final groupName = groups[g];
-      final groupCalls = calls
-          .where((call) => call.dateGroup == groupName)
-          .toList();
-
-      // Date group label
-      widgets.add(
-        Padding(
-          padding: EdgeInsets.fromLTRB(4.0, g == 0 ? 4.0 : 16.0, 4.0, 6.0),
-          child: Text(
-            groupName.toUpperCase(),
-            style: AppTypography.caption.copyWith(
-              fontSize: 11.0,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.8,
-              color: AppColors.textSecondary,
+    for (int i = 0; i < calls.length; i++) {
+      final record = calls[i];
+      if (record.dateGroup != currentGroup) {
+        currentGroup = record.dateGroup;
+        widgets.add(
+          Padding(
+            padding: const EdgeInsets.only(top: 10.0, bottom: 6.0),
+            child: Text(
+              currentGroup.toUpperCase(),
+              style: AppTypography.caption.copyWith(
+                fontSize: 11.0,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.8,
+                color: themeColors.textSecondary,
+              ),
             ),
           ),
+        );
+      }
+
+      widgets.add(
+        CallHistoryTile(
+          record: record,
+          onTap: () {
+            context.pushNamed(AppRouteNames.callDetails, extra: record);
+          },
+          onAvatarTap: () {
+            context.pushNamed(AppRouteNames.callDetails, extra: record);
+          },
+          onCallAction: () {
+            _startCallSimulation(
+              mode: record.type == CallType.voice ? 'Voice call' : 'Video call',
+              recipient: record.name,
+            );
+          },
         ),
       );
 
-      // List of call items in this group
-      for (var i = 0; i < groupCalls.length; i++) {
-        final record = groupCalls[i];
+      // Subtle divider between calls in the same group
+      final isLastInGroup =
+          i == calls.length - 1 || calls[i + 1].dateGroup != currentGroup;
+      if (!isLastInGroup) {
         widgets.add(
-          CallHistoryTile(
-            record: record,
-            onTap: () {
-              // Open Call Details screen with the selected record
-              context.pushNamed(AppRouteNames.callDetails, extra: record);
-            },
-            onAvatarTap: () {
-              // Open Contact Info screen for this contact
-              context.pushNamed(
-                AppRouteNames.contactInfo,
-                queryParameters: {'id': record.contactId},
-              );
-            },
-            onCallAction: () {
-              _showSimulatedCallNotice(
-                mode: record.type == CallType.voice
-                    ? 'Voice call'
-                    : 'Video call',
-                recipient: record.name,
-              );
-            },
+          Divider(
+            height: 1.0,
+            thickness: 1.0,
+            color: themeColors.divider,
+            indent: AppDimensions.avatarMd + AppDimensions.spaceMd,
           ),
         );
-
-        // Divider between rows in the same group
-        if (i < groupCalls.length - 1) {
-          widgets.add(
-            const Divider(
-              height: 1.0,
-              thickness: 1.0,
-              color: AppColors.divider,
-              indent: AppDimensions.avatarMd + AppDimensions.spaceMd,
-            ),
-          );
-        }
       }
     }
 
@@ -423,6 +414,8 @@ class _CallsScreenState extends State<CallsScreen> {
 
   /// Builds the empty state container matching Stitch design.
   Widget _buildEmptyState() {
+    final themeColors = AppThemeColors.of(context);
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 48.0),
@@ -433,21 +426,21 @@ class _CallsScreenState extends State<CallsScreen> {
               width: 52.0,
               height: 52.0,
               decoration: BoxDecoration(
-                color: AppColors.surfaceContainer,
+                color: themeColors.surfaceContainer,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: themeColors.border),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.phone_missed_rounded,
                 size: 22.0,
-                color: AppColors.textSecondary,
+                color: themeColors.textSecondary,
               ),
             ),
             const SizedBox(height: AppDimensions.spaceMd),
             Text(
               'No calls found',
               style: AppTypography.titleMedium.copyWith(
-                color: AppColors.textSand,
+                color: themeColors.textSand,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -455,7 +448,7 @@ class _CallsScreenState extends State<CallsScreen> {
             Text(
               'There are no calls in this filter category.',
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textTertiary,
+                color: themeColors.textTertiary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -483,19 +476,21 @@ class _QuickCallActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12.0),
-        hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.5),
-        splashColor: AppColors.primary.withValues(alpha: 0.1),
+        hoverColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.5),
+        splashColor: themeColors.primary.withValues(alpha: 0.1),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 9.0),
           decoration: BoxDecoration(
-            color: AppColors.surfaceContainer.withValues(alpha: 0.9),
+            color: themeColors.surfaceContainer.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(12.0),
-            border: Border.all(color: AppColors.borderWarm),
+            border: Border.all(color: themeColors.borderWarm),
           ),
           child: Row(
             children: [
@@ -503,11 +498,11 @@ class _QuickCallActionCard extends StatelessWidget {
                 width: 32.0,
                 height: 32.0,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2F1E16),
+                  color: themeColors.surfaceContainerHigh,
                   borderRadius: BorderRadius.circular(8.0),
-                  border: Border.all(color: const Color(0xFF442C20)),
+                  border: Border.all(color: themeColors.borderSubtle),
                 ),
-                child: Icon(icon, size: 16.0, color: AppColors.textSand),
+                child: Icon(icon, size: 16.0, color: themeColors.textSand),
               ),
               const SizedBox(width: 10.0),
               Expanded(
@@ -520,7 +515,7 @@ class _QuickCallActionCard extends StatelessWidget {
                       style: AppTypography.caption.copyWith(
                         fontSize: 12.0,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                        color: themeColors.textPrimary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -530,7 +525,7 @@ class _QuickCallActionCard extends StatelessWidget {
                       subtitle,
                       style: AppTypography.caption.copyWith(
                         fontSize: 10.0,
-                        color: AppColors.textSecondary,
+                        color: themeColors.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

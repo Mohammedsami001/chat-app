@@ -11,8 +11,10 @@ class NewContactScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: themeColors.background,
       appBar: AppBar(
         leading: AppIconButton(
           icon: const Icon(Icons.arrow_back_rounded),

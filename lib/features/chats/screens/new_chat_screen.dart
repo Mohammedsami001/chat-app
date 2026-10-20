@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/theme.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_search_field.dart';
 import '../../../navigation/app_routes.dart';
@@ -11,7 +12,7 @@ import '../widgets/contact_list_tile.dart';
 /// Complete New Chat contact picker screen matching the Google Stitch design.
 ///
 /// Features:
-/// - Atmospheric dark espresso canvas with subtle top radial gradient.
+/// - Atmospheric dark canvas with subtle top radial gradient reacting to active theme.
 /// - Header with circular Back button, screen title, and New Group action button.
 /// - Search bar filtering contacts by name, status, or phone number in real-time.
 /// - Quick actions: "New group" (with multi-select picker) and "New contact" (routed).
@@ -59,7 +60,6 @@ class _NewChatScreenState extends State<NewChatScreen> {
           final queryDigits = _searchQuery.replaceAll(RegExp(r'[^0-9]'), '');
           final phoneMatch =
               queryDigits.isNotEmpty && phoneDigits.contains(queryDigits);
-
           return nameMatch || statusMatch || phoneMatch;
         }).toList();
       }
@@ -72,66 +72,72 @@ class _NewChatScreenState extends State<NewChatScreen> {
   }
 
   void _openConversation(ChatContact contact) {
+    final existingIndex = ChatSampleData.conversations.indexWhere(
+      (c) =>
+          c.name.toLowerCase() == contact.name.toLowerCase() ||
+          c.id == contact.id,
+    );
+    final targetId = existingIndex != -1
+        ? ChatSampleData.conversations[existingIndex].id
+        : contact.id;
+
     context.pushNamed(
       AppRouteNames.individualChat,
-      pathParameters: {'id': contact.id},
+      pathParameters: {'id': targetId},
     );
   }
 
   void _showNewGroupModal() {
     final selectedContactIds = <String>{};
+    final themeColors = AppThemeColors.of(context);
 
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF18120E), // espresso-900
+      backgroundColor: themeColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20.0)),
-        side: BorderSide(color: Color(0x14FFFFFF), width: 1.0),
       ),
       builder: (ctx) {
         return StatefulBuilder(
           builder: (context, setModalState) {
             return SafeArea(
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16.0,
-                  vertical: 16.0,
-                ),
+                padding: const EdgeInsets.fromLTRB(20.0, 16.0, 20.0, 20.0),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Handle Bar
+                    // Modal handle bar
                     Center(
                       child: Container(
                         width: 36.0,
                         height: 4.0,
                         decoration: BoxDecoration(
-                          color: const Color(0x33A99789),
+                          color: themeColors.textTertiary,
                           borderRadius: BorderRadius.circular(2.0),
                         ),
                       ),
                     ),
                     const SizedBox(height: 16.0),
 
-                    // Sheet Title & Selected Counter
+                    // Header row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
+                        Text(
                           'New Group',
                           style: TextStyle(
                             fontSize: 18.0,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFFF5EFEA),
+                            color: themeColors.textPrimary,
                           ),
                         ),
                         Text(
                           '${selectedContactIds.length} selected',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13.0,
-                            color: Color(0xFFE0A364),
+                            color: themeColors.primary,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -150,12 +156,12 @@ class _NewChatScreenState extends State<NewChatScreen> {
                           final isSelected = selectedContactIds.contains(c.id);
                           return CheckboxListTile(
                             contentPadding: EdgeInsets.zero,
-                            activeColor: const Color(0xFFE07A3B),
-                            checkColor: Colors.white,
+                            activeColor: themeColors.primary,
+                            checkColor: themeColors.background,
                             title: Text(
                               c.name,
-                              style: const TextStyle(
-                                color: Color(0xFFF5EFEA),
+                              style: TextStyle(
+                                color: themeColors.textPrimary,
                                 fontSize: 14.5,
                               ),
                             ),
@@ -163,13 +169,13 @@ class _NewChatScreenState extends State<NewChatScreen> {
                               c.status.isNotEmpty
                                   ? c.status
                                   : (c.phoneNumber ?? ''),
-                              style: const TextStyle(
-                                color: Color(0xFF9C897D),
+                              style: TextStyle(
+                                color: themeColors.textSecondary,
                                 fontSize: 12.0,
                               ),
                             ),
                             value: isSelected,
-                            onChanged: (bool? val) {
+                            onChanged: (val) {
                               setModalState(() {
                                 if (val == true) {
                                   selectedContactIds.add(c.id);
@@ -184,20 +190,15 @@ class _NewChatScreenState extends State<NewChatScreen> {
                     ),
                     const SizedBox(height: 16.0),
 
-                    // Confirm Create Group Button
+                    // Create Group Action Button
                     SizedBox(
-                      width: double.infinity,
-                      height: 48.0,
+                      height: 46.0,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF35231C),
-                          foregroundColor: const Color(0xFFF5EFEA),
+                          backgroundColor: themeColors.primary,
+                          foregroundColor: themeColors.background,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14.0),
-                            side: const BorderSide(
-                              color: Color(0x33E0A364),
-                              width: 1.0,
-                            ),
+                            borderRadius: BorderRadius.circular(24.0),
                           ),
                         ),
                         onPressed: selectedContactIds.isNotEmpty
@@ -208,7 +209,8 @@ class _NewChatScreenState extends State<NewChatScreen> {
                                     content: Text(
                                       'Group created with ${selectedContactIds.length} members',
                                     ),
-                                    backgroundColor: const Color(0xFF221611),
+                                    backgroundColor:
+                                        themeColors.surfaceContainerHigh,
                                   ),
                                 );
                               }
@@ -234,35 +236,33 @@ class _NewChatScreenState extends State<NewChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xFF130E0B), // espresso-950
+      backgroundColor: themeColors.background,
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        // Atmospheric radial glow matching Stitch reference
-        decoration: const BoxDecoration(
-          color: Color(0xFF130E0B),
+        decoration: BoxDecoration(
+          color: themeColors.background,
           gradient: RadialGradient(
-            center: Alignment(0.0, -0.7),
-            radius: 0.85,
-            colors: [Color(0x332E1D15), Color(0x1A1F140F), Color(0xFF130E0B)],
-            stops: [0.0, 0.5, 1.0],
+            center: const Alignment(0.0, -0.76),
+            radius: 0.9,
+            colors: themeColors.ambientGlowGradient,
+            stops: const [0.0, 0.38, 0.75],
           ),
         ),
         child: SafeArea(
-          bottom: true,
+          bottom: false,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // 1. Header Bar
-              _buildHeader(),
+              _buildHeader(themeColors),
 
               // 2. Search Field
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16.0,
-                  vertical: 4.0,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: AppSearchField(
                   controller: _searchController,
                   hintText: 'Search name or number',
@@ -284,6 +284,7 @@ class _NewChatScreenState extends State<NewChatScreen> {
                       title: 'New group',
                       subtitle: 'Create a group conversation',
                       onTap: _showNewGroupModal,
+                      themeColors: themeColors,
                     ),
                     const SizedBox(height: 6.0),
 
@@ -293,6 +294,7 @@ class _NewChatScreenState extends State<NewChatScreen> {
                       title: 'New contact',
                       subtitle: 'Add someone to your contacts',
                       onTap: () => context.pushNamed(AppRouteNames.newContact),
+                      themeColors: themeColors,
                     ),
                     const SizedBox(height: 20.0),
 
@@ -300,21 +302,21 @@ class _NewChatScreenState extends State<NewChatScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
+                        Text(
                           'CONTACTS ON CHAT',
                           style: TextStyle(
                             fontSize: 12.0,
                             fontWeight: FontWeight.w600,
                             letterSpacing: 1.2,
-                            color: Color(0xFFA99789), // warm-400
+                            color: themeColors.textSecondary,
                           ),
                         ),
                         Text(
                           '${_filteredContacts.length} ${_filteredContacts.length == 1 ? 'contact' : 'contacts'}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF8A776A), // warm-500
+                            color: themeColors.textTertiary,
                           ),
                         ),
                       ],
@@ -323,7 +325,7 @@ class _NewChatScreenState extends State<NewChatScreen> {
 
                     // 5. Contact Items or Empty State
                     if (_filteredContacts.isEmpty)
-                      _buildEmptySearchState()
+                      _buildEmptySearchState(themeColors)
                     else
                       ...List.generate(_filteredContacts.length, (index) {
                         final contact = _filteredContacts[index];
@@ -335,10 +337,10 @@ class _NewChatScreenState extends State<NewChatScreen> {
                               onTap: () => _openConversation(contact),
                             ),
                             if (!isLast)
-                              const Divider(
+                              Divider(
                                 height: 1.0,
                                 thickness: 1.0,
-                                color: Color(0x1F2A1C16), // espresso-750/30
+                                color: themeColors.divider,
                               ),
                           ],
                         );
@@ -355,7 +357,7 @@ class _NewChatScreenState extends State<NewChatScreen> {
   }
 
   /// Top navigation header with Back button, title, and New Group action button.
-  Widget _buildHeader() {
+  Widget _buildHeader(AppThemeColors themeColors) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Row(
@@ -367,19 +369,19 @@ class _NewChatScreenState extends State<NewChatScreen> {
             tooltip: 'Back',
             size: 40.0,
             iconSize: 20.0,
-            backgroundColor: const Color(0xCC241712), // espresso-800/80
-            borderColor: const Color(0x6632221A), // espresso-700/40
-            iconColor: const Color(0xFFE8DDD4), // warm-200
+            backgroundColor: themeColors.surfaceButton,
+            borderColor: themeColors.borderSubtle,
+            iconColor: themeColors.textSand,
             onPressed: () => context.pop(),
           ),
 
           // Screen Title
-          const Text(
+          Text(
             'New chat',
             style: TextStyle(
               fontSize: 17.0,
               fontWeight: FontWeight.w600,
-              color: Color(0xFFF5EFEA), // warm-100
+              color: themeColors.textPrimary,
               letterSpacing: -0.2,
             ),
           ),
@@ -390,9 +392,9 @@ class _NewChatScreenState extends State<NewChatScreen> {
             tooltip: 'Create group',
             size: 40.0,
             iconSize: 20.0,
-            backgroundColor: const Color(0xCC241712), // espresso-800/80
-            borderColor: const Color(0x6632221A), // espresso-700/40
-            iconColor: const Color(0xFFE8DDD4), // warm-200
+            backgroundColor: themeColors.surfaceButton,
+            borderColor: themeColors.borderSubtle,
+            iconColor: themeColors.textSand,
             onPressed: _showNewGroupModal,
           ),
         ],
@@ -406,13 +408,14 @@ class _NewChatScreenState extends State<NewChatScreen> {
     required String title,
     required String subtitle,
     required VoidCallback onTap,
+    required AppThemeColors themeColors,
   }) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16.0),
-      hoverColor: const Color(0x0AFFFFFF),
-      splashColor: const Color(0x14FFFFFF),
-      highlightColor: const Color(0x08FFFFFF),
+      hoverColor: Colors.white.withValues(alpha: 0.04),
+      splashColor: themeColors.primary.withValues(alpha: 0.1),
+      highlightColor: Colors.white.withValues(alpha: 0.02),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 8.0),
         child: Row(
@@ -423,18 +426,11 @@ class _NewChatScreenState extends State<NewChatScreen> {
               height: 44.0,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xB3221611), // 70% espresso container
-                border: Border.all(
-                  color: const Color(0x66382319), // border
-                  width: 1.0,
-                ),
+                color: themeColors.surfaceContainerHigh,
+                border: Border.all(color: themeColors.borderSubtle, width: 1.0),
               ),
               child: Center(
-                child: Icon(
-                  icon,
-                  size: 22.0,
-                  color: const Color(0xFFE8DDD4), // warm-200
-                ),
+                child: Icon(icon, size: 22.0, color: themeColors.primary),
               ),
             ),
             const SizedBox(width: 14.0),
@@ -447,20 +443,20 @@ class _NewChatScreenState extends State<NewChatScreen> {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15.0,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFFF5EFEA), // warm-100
+                      color: themeColors.textPrimary,
                       letterSpacing: -0.2,
                     ),
                   ),
                   const SizedBox(height: 2.0),
                   Text(
                     subtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.normal,
-                      color: Color(0xFFA99789), // warm-400
+                      color: themeColors.textSecondary,
                     ),
                   ),
                 ],
@@ -468,10 +464,10 @@ class _NewChatScreenState extends State<NewChatScreen> {
             ),
 
             // Trailing Chevron
-            const Icon(
+            Icon(
               Icons.chevron_right_rounded,
               size: 18.0,
-              color: Color(0xFF8A776A), // warm-500
+              color: themeColors.textTertiary,
             ),
           ],
         ),
@@ -480,7 +476,7 @@ class _NewChatScreenState extends State<NewChatScreen> {
   }
 
   /// Empty state rendered when search query yields 0 matching contacts.
-  Widget _buildEmptySearchState() {
+  Widget _buildEmptySearchState(AppThemeColors themeColors) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 40.0),
       child: Center(
@@ -491,38 +487,41 @@ class _NewChatScreenState extends State<NewChatScreen> {
               height: 48.0,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xCC241712),
-                border: Border.all(color: const Color(0x6632221A), width: 1.0),
+                color: themeColors.surfaceContainerHigh,
+                border: Border.all(color: themeColors.borderSubtle, width: 1.0),
               ),
-              child: const Center(
+              child: Center(
                 child: Icon(
                   Icons.search_rounded,
                   size: 22.0,
-                  color: Color(0xFFA99789),
+                  color: themeColors.textTertiary,
                 ),
               ),
             ),
             const SizedBox(height: 12.0),
-            const Text(
+            Text(
               'No contacts found',
               style: TextStyle(
                 fontSize: 14.0,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFFE8DDD4),
+                color: themeColors.textPrimary,
               ),
             ),
             const SizedBox(height: 4.0),
-            const Text(
+            Text(
               'Check the spelling or try searching a number',
-              style: TextStyle(fontSize: 12.0, color: Color(0xFF8A776A)),
+              style: TextStyle(
+                fontSize: 12.0,
+                color: themeColors.textSecondary,
+              ),
             ),
             const SizedBox(height: 16.0),
             TextButton(
               onPressed: _handleClearSearch,
-              child: const Text(
+              child: Text(
                 'Clear search',
                 style: TextStyle(
-                  color: Color(0xFFE07A3B),
+                  color: themeColors.primary,
                   fontWeight: FontWeight.w500,
                 ),
               ),

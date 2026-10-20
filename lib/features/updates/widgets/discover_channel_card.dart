@@ -24,19 +24,21 @@ class DiscoverChannelCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppDimensions.radiusBase),
-        hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.4),
-        splashColor: AppColors.surfaceContainerHighest.withValues(alpha: 0.2),
+        hoverColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.4),
+        splashColor: themeColors.surfaceContainerHighest.withValues(alpha: 0.2),
         child: Container(
           padding: const EdgeInsets.all(12.0),
           decoration: BoxDecoration(
-            color: AppColors.surfaceContainer.withValues(alpha: 0.45),
+            color: themeColors.surfaceContainer.withValues(alpha: 0.45),
             borderRadius: BorderRadius.circular(AppDimensions.radiusBase),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: themeColors.borderSubtle),
           ),
           child: Row(
             children: [
@@ -59,7 +61,7 @@ class DiscoverChannelCard extends StatelessWidget {
                       style: AppTypography.titleMedium.copyWith(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                        color: themeColors.textPrimary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -69,7 +71,7 @@ class DiscoverChannelCard extends StatelessWidget {
                       channel.followerCount,
                       style: AppTypography.caption.copyWith(
                         fontSize: 12.0,
-                        color: AppColors.textTertiary,
+                        color: themeColors.textTertiary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -85,15 +87,15 @@ class DiscoverChannelCard extends StatelessWidget {
                 onPressed: onFollowToggle,
                 style: OutlinedButton.styleFrom(
                   backgroundColor: channel.isFollowing
-                      ? AppColors.primary
-                      : AppColors.surfaceContainerHigh,
+                      ? themeColors.accent
+                      : themeColors.surfaceContainerHigh,
                   foregroundColor: channel.isFollowing
-                      ? AppColors.backgroundDark
-                      : AppColors.textPrimary,
+                      ? themeColors.backgroundDark
+                      : themeColors.textPrimary,
                   side: BorderSide(
                     color: channel.isFollowing
-                        ? AppColors.primary
-                        : AppColors.borderWarm,
+                        ? themeColors.accent
+                        : themeColors.borderSubtle,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
@@ -113,8 +115,8 @@ class DiscoverChannelCard extends StatelessWidget {
                     fontSize: 12.0,
                     fontWeight: FontWeight.w600,
                     color: channel.isFollowing
-                        ? AppColors.backgroundDark
-                        : AppColors.textPrimary,
+                        ? themeColors.backgroundDark
+                        : themeColors.textPrimary,
                   ),
                 ),
               ),

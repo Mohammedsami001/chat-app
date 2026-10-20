@@ -7,7 +7,7 @@ import '../models/call_record.dart';
 /// A call history row matching the Google Stitch Calls design.
 ///
 /// Displays contact avatar, name, call direction/type indicator, timestamp,
-/// and a right-side phone or video action button.
+/// and a right-side phone or video action button with theme adaptation.
 class CallHistoryTile extends StatelessWidget {
   const CallHistoryTile({
     super.key,
@@ -31,9 +31,10 @@ class CallHistoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
     final statusColor = record.isMissed
         ? AppColors.missedCall
-        : AppColors.textSand;
+        : themeColors.textSand;
 
     final directionIcon = record.direction == CallDirection.outgoing
         ? Icons.call_made_rounded
@@ -51,7 +52,7 @@ class CallHistoryTile extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
       hoverColor: Colors.white.withValues(alpha: 0.04),
-      splashColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.2),
+      splashColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.2),
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppDimensions.spaceXs,
@@ -81,7 +82,7 @@ class CallHistoryTile extends StatelessWidget {
                     style: AppTypography.titleMedium.copyWith(
                       fontSize: 15.0,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.textPrimary,
+                      color: themeColors.textPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -119,7 +120,7 @@ class CallHistoryTile extends StatelessWidget {
               tooltip: actionTooltip,
               size: 38.0,
               iconSize: 19.0,
-              iconColor: AppColors.textSand,
+              iconColor: themeColors.textSand,
               backgroundColor: Colors.transparent,
               borderColor: Colors.transparent,
               onPressed: onCallAction,

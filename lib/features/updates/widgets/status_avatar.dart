@@ -38,6 +38,8 @@ class StatusAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     if (isUser) {
       return SizedBox(
         width: size,
@@ -55,9 +57,9 @@ class StatusAvatar extends StatelessWidget {
                 width: 20.0,
                 height: 20.0,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryDeep,
+                  color: themeColors.accent,
                   shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.background, width: 2.0),
+                  border: Border.all(color: themeColors.background, width: 2.0),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.4),
@@ -66,11 +68,11 @@ class StatusAvatar extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const Center(
+                child: Center(
                   child: Icon(
                     Icons.add_rounded,
                     size: 14.0,
-                    color: AppColors.backgroundDark,
+                    color: themeColors.backgroundDark,
                   ),
                 ),
               ),
@@ -81,19 +83,25 @@ class StatusAvatar extends StatelessWidget {
     }
 
     if (hasActiveStory) {
-      // Warm ochre/terracotta active story ring matching Stitch
+      // Active story ring with theme accent gradient
       return Container(
         width: size + 6.0,
         height: size + 6.0,
         padding: const EdgeInsets.all(2.5),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: SweepGradient(colors: AppColors.storyRingActiveGradient),
+          gradient: SweepGradient(
+            colors: [
+              themeColors.accent,
+              themeColors.accent.withValues(alpha: 0.5),
+              themeColors.accent,
+            ],
+          ),
         ),
         child: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: AppColors.background,
+            color: themeColors.background,
           ),
           padding: const EdgeInsets.all(2.0),
           child: AppAvatar(name: name, imageUrl: imageUrl, size: size - 3.0),
@@ -109,12 +117,12 @@ class StatusAvatar extends StatelessWidget {
         padding: const EdgeInsets.all(2.0),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: AppColors.storyRingViewed, width: 1.5),
+          border: Border.all(color: themeColors.borderSubtle, width: 1.5),
         ),
         child: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: AppColors.background,
+            color: themeColors.background,
           ),
           padding: const EdgeInsets.all(2.0),
           child: AppAvatar(name: name, imageUrl: imageUrl, size: size - 4.0),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_theme_colors.dart';
 import '../theme/app_typography.dart';
 
 /// A theme-aware filter chip matching the horizontal category tabs
@@ -29,15 +29,16 @@ class AppFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
     final backgroundColor = isSelected
-        ? AppColors.chipActive
-        : AppColors.chipInactive;
+        ? themeColors.chipActive
+        : themeColors.chipInactive;
     final borderColor = isSelected
-        ? AppColors.borderGlow.withValues(alpha: 0.3)
-        : AppColors.border;
+        ? themeColors.borderGlow.withValues(alpha: 0.3)
+        : themeColors.border;
     final textStyle = isSelected
-        ? AppTypography.chipLabelActive
-        : AppTypography.chipLabel;
+        ? AppTypography.chipLabelActive.copyWith(color: themeColors.textPrimary)
+        : AppTypography.chipLabel.copyWith(color: themeColors.textSecondary);
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
@@ -62,8 +63,8 @@ class AppFilterChip extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: AppDimensions.borderRadiusPill,
-          hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.4),
-          splashColor: AppColors.primary.withValues(alpha: 0.15),
+          hoverColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.4),
+          splashColor: themeColors.primary.withValues(alpha: 0.15),
           child: Padding(
             padding: AppDimensions.paddingChip,
             child: Row(
@@ -79,16 +80,16 @@ class AppFilterChip extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? AppColors.primary.withValues(alpha: 0.25)
-                          : AppColors.surfaceContainerHighest,
+                          ? themeColors.primary.withValues(alpha: 0.25)
+                          : themeColors.surfaceContainerHighest,
                       borderRadius: AppDimensions.borderRadiusPill,
                     ),
                     child: Text(
                       count.toString(),
                       style: AppTypography.caption.copyWith(
                         color: isSelected
-                            ? AppColors.primary
-                            : AppColors.textSecondary,
+                            ? themeColors.primary
+                            : themeColors.textSecondary,
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
                       ),

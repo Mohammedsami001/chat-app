@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/app_avatar.dart';
 import '../../../navigation/app_routes.dart';
 import '../models/chat_conversation.dart';
@@ -10,7 +11,7 @@ import '../models/chat_conversation.dart';
 ///
 /// Handles avatar / group emblem, online status dots, message previews with
 /// sender prefixes, camera attachment icons, read receipts, pin indicators,
-/// and unread notification counter badges.
+/// and unread notification counter badges with theme-adaptive colors.
 class ConversationTile extends StatelessWidget {
   const ConversationTile({super.key, required this.conversation, this.onTap});
 
@@ -22,6 +23,8 @@ class ConversationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return InkWell(
       onTap:
           onTap ??
@@ -30,21 +33,18 @@ class ConversationTile extends StatelessWidget {
             pathParameters: {'id': conversation.id},
           ),
       hoverColor: Colors.white.withValues(alpha: 0.02),
-      splashColor: AppColors.primary.withValues(alpha: 0.08),
+      splashColor: themeColors.primary.withValues(alpha: 0.08),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 14.0),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(
-            bottom: BorderSide(
-              color: Color(0x0AFFFFFF), // Stitch divide-white/[0.04]
-              width: 1.0,
-            ),
+            bottom: BorderSide(color: themeColors.divider, width: 1.0),
           ),
         ),
         child: Row(
           children: [
             // Avatar or Group Emblem
-            _buildAvatar(),
+            _buildAvatar(themeColors),
             const SizedBox(width: 14.0),
 
             // Content Column
@@ -59,11 +59,11 @@ class ConversationTile extends StatelessWidget {
                       Expanded(
                         child: Text(
                           conversation.name,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15.5,
                             fontWeight: FontWeight.w600,
                             letterSpacing: -0.2,
-                            color: Color(0xFFF5EDE6),
+                            color: themeColors.textPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -72,10 +72,10 @@ class ConversationTile extends StatelessWidget {
                       const SizedBox(width: 8.0),
                       Text(
                         conversation.timestamp,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF9C8F85),
+                          color: themeColors.textSecondary,
                         ),
                       ),
                     ],
@@ -85,9 +85,9 @@ class ConversationTile extends StatelessWidget {
                   // Bottom Row: Message preview and Indicators
                   Row(
                     children: [
-                      Expanded(child: _buildMessagePreview()),
+                      Expanded(child: _buildMessagePreview(themeColors)),
                       const SizedBox(width: 8.0),
-                      _buildTrailingStatus(),
+                      _buildTrailingStatus(themeColors),
                     ],
                   ),
                 ],
@@ -99,7 +99,7 @@ class ConversationTile extends StatelessWidget {
     );
   }
 
-  Widget _buildAvatar() {
+  Widget _buildAvatar(AppThemeColors themeColors) {
     if (conversation.groupEmblemColor != null) {
       return Container(
         width: 48.0,
@@ -129,17 +129,17 @@ class ConversationTile extends StatelessWidget {
     );
   }
 
-  Widget _buildMessagePreview() {
+  Widget _buildMessagePreview(AppThemeColors themeColors) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         // Outgoing delivery status (Double blue ticks)
         if (conversation.isOutgoing &&
             conversation.deliveryStatus == MessageDeliveryStatus.read) ...[
-          const Icon(
+          Icon(
             Icons.done_all_rounded,
             size: 16.0,
-            color: AppColors.checkBlue,
+            color: themeColors.checkBlue,
           ),
           const SizedBox(width: 4.0),
         ],
@@ -152,30 +152,30 @@ class ConversationTile extends StatelessWidget {
                 if (conversation.senderPrefix != null) ...[
                   TextSpan(
                     text: '${conversation.senderPrefix} ',
-                    style: const TextStyle(
-                      color: Color(0xFFB5ABA2),
+                    style: TextStyle(
+                      color: themeColors.textSand,
                       fontSize: 13.5,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                 ],
                 if (conversation.hasPhoto) ...[
-                  const WidgetSpan(
+                  WidgetSpan(
                     alignment: PlaceholderAlignment.middle,
                     child: Padding(
-                      padding: EdgeInsets.only(right: 4.0),
+                      padding: const EdgeInsets.only(right: 4.0),
                       child: Icon(
                         Icons.camera_alt_outlined,
                         size: 14.0,
-                        color: Color(0xFFB5ABA2),
+                        color: themeColors.textSand,
                       ),
                     ),
                   ),
                 ],
                 TextSpan(
                   text: conversation.lastMessage,
-                  style: const TextStyle(
-                    color: Color(0xFF9C8F85),
+                  style: TextStyle(
+                    color: themeColors.textSecondary,
                     fontSize: 13.5,
                     fontWeight: FontWeight.w400,
                   ),
@@ -190,16 +190,16 @@ class ConversationTile extends StatelessWidget {
     );
   }
 
-  Widget _buildTrailingStatus() {
+  Widget _buildTrailingStatus(AppThemeColors themeColors) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         // Pin indicator
         if (conversation.isPinned) ...[
-          const Icon(
+          Icon(
             Icons.push_pin_rounded,
             size: 14.0,
-            color: Color(0xFF9C8F85),
+            color: themeColors.textTertiary,
           ),
           const SizedBox(width: 6.0),
         ],
@@ -209,9 +209,9 @@ class ConversationTile extends StatelessWidget {
           Container(
             width: 18.0,
             height: 18.0,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.badgeRed, // #DF382B
+              color: themeColors.badgeRed,
             ),
             child: Center(
               child: Text(

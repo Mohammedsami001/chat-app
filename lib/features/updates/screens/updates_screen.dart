@@ -52,14 +52,15 @@ class _UpdatesScreenState extends State<UpdatesScreen> {
   }
 
   void _openStatusSettings() {
+    final themeColors = AppThemeColors.of(context);
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.surfaceContainerHigh,
+        backgroundColor: themeColors.surfaceDialog,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
-          side: const BorderSide(color: AppColors.borderWarm),
+          side: BorderSide(color: themeColors.borderSubtle),
         ),
         margin: const EdgeInsets.fromLTRB(
           16.0,
@@ -71,7 +72,7 @@ class _UpdatesScreenState extends State<UpdatesScreen> {
         content: Text(
           'Status privacy: My contacts',
           style: AppTypography.caption.copyWith(
-            color: AppColors.textPrimary,
+            color: themeColors.textPrimary,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -80,6 +81,7 @@ class _UpdatesScreenState extends State<UpdatesScreen> {
   }
 
   void _toggleChannelFollow() {
+    final themeColors = AppThemeColors.of(context);
     final nextState = !_channel.isFollowing;
     setState(() {
       _channel = _channel.copyWith(isFollowing: nextState);
@@ -89,10 +91,10 @@ class _UpdatesScreenState extends State<UpdatesScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.surfaceContainerHigh,
+        backgroundColor: themeColors.surfaceDialog,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
-          side: const BorderSide(color: AppColors.borderWarm),
+          side: BorderSide(color: themeColors.borderSubtle),
         ),
         margin: const EdgeInsets.fromLTRB(
           16.0,
@@ -106,7 +108,7 @@ class _UpdatesScreenState extends State<UpdatesScreen> {
               ? 'Following ${_channel.name}'
               : 'Unfollowed ${_channel.name}',
           style: AppTypography.caption.copyWith(
-            color: AppColors.textPrimary,
+            color: themeColors.textPrimary,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -116,167 +118,187 @@ class _UpdatesScreenState extends State<UpdatesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        bottom: false,
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(
-            20.0,
-            16.0,
-            20.0,
-            AppDimensions.navBarHeight + 40.0,
+      backgroundColor: themeColors.background,
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: BoxDecoration(
+          color: themeColors.background,
+          gradient: RadialGradient(
+            center: const Alignment(0.0, -0.64),
+            radius: 0.85,
+            colors: themeColors.ambientGlowGradient,
+            stops: const [0.0, 0.45, 0.85],
           ),
-          children: [
-            // Header
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text('Updates', style: AppTypography.headerLarge),
-                Row(
-                  children: [
-                    AppIconButton(
-                      icon: const Icon(Icons.camera_alt_outlined),
-                      tooltip: 'Camera',
-                      size: 40.0,
-                      iconSize: 20.0,
-                      backgroundColor: Colors.white.withValues(alpha: 0.05),
-                      borderColor: Colors.white.withValues(alpha: 0.04),
-                      iconColor: AppColors.textSand,
-                      onPressed: () =>
-                          context.pushNamed(AppRouteNames.createStatus),
-                    ),
-                    const SizedBox(width: AppDimensions.spaceSm),
-                    AppIconButton(
-                      icon: const Icon(Icons.edit_outlined),
-                      tooltip: 'Text status',
-                      size: 40.0,
-                      iconSize: 20.0,
-                      backgroundColor: Colors.white.withValues(alpha: 0.05),
-                      borderColor: Colors.white.withValues(alpha: 0.04),
-                      iconColor: AppColors.textSand,
-                      onPressed: () =>
-                          context.pushNamed(AppRouteNames.createStatus),
-                    ),
-                  ],
-                ),
-              ],
+        ),
+        child: SafeArea(
+          bottom: false,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(
+              20.0,
+              16.0,
+              20.0,
+              AppDimensions.navBarHeight + 40.0,
             ),
-            const SizedBox(height: 20.0),
-
-            // Section 1: My Status
-            Text(
-              'STATUS',
-              style: AppTypography.caption.copyWith(
-                fontSize: 11.0,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.8,
-                color: AppColors.textSecondary,
-              ),
-            ),
-            const SizedBox(height: 6.0),
-            StatusTile(
-              status: _myStatus,
-              isUser: true,
-              onTap: () => context.pushNamed(AppRouteNames.createStatus),
-              onOptionsTap: _openStatusSettings,
-            ),
-            const SizedBox(height: 12.0),
-
-            // Subtle separator
-            const Divider(
-              height: 1.0,
-              thickness: 1.0,
-              color: AppColors.divider,
-            ),
-            const SizedBox(height: 16.0),
-
-            // Section 2: Recent Updates
-            if (_recentUpdates.isNotEmpty) ...[
+            children: [
+              // Header
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'RECENT UPDATES',
-                    style: AppTypography.caption.copyWith(
-                      fontSize: 11.0,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.8,
-                      color: AppColors.textSecondary,
+                    'Updates',
+                    style: AppTypography.headerLarge.copyWith(
+                      color: themeColors.textPrimary,
                     ),
                   ),
-                  Text(
-                    '${_recentUpdates.length} new',
-                    style: AppTypography.caption.copyWith(
-                      fontSize: 11.0,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.textSecondary,
-                    ),
+                  Row(
+                    children: [
+                      AppIconButton(
+                        icon: const Icon(Icons.camera_alt_outlined),
+                        tooltip: 'Camera',
+                        size: 40.0,
+                        iconSize: 20.0,
+                        backgroundColor: themeColors.surfaceGlassDock,
+                        borderColor: themeColors.borderSubtle,
+                        iconColor: themeColors.textPrimary,
+                        onPressed: () =>
+                            context.pushNamed(AppRouteNames.createStatus),
+                      ),
+                      const SizedBox(width: AppDimensions.spaceSm),
+                      AppIconButton(
+                        icon: const Icon(Icons.edit_outlined),
+                        tooltip: 'Text status',
+                        size: 40.0,
+                        iconSize: 20.0,
+                        backgroundColor: themeColors.surfaceGlassDock,
+                        borderColor: themeColors.borderSubtle,
+                        iconColor: themeColors.textPrimary,
+                        onPressed: () =>
+                            context.pushNamed(AppRouteNames.createStatus),
+                      ),
+                    ],
                   ),
                 ],
               ),
-              const SizedBox(height: 6.0),
-              for (final update in _recentUpdates)
-                StatusTile(
-                  key: ValueKey(update.id),
-                  status: update,
-                  onTap: () => _openStatusViewer(update),
-                ),
-              const SizedBox(height: 16.0),
-            ],
+              const SizedBox(height: 20.0),
 
-            // Section 3: Viewed Updates
-            if (_viewedUpdates.isNotEmpty) ...[
+              // Section 1: My Status
               Text(
-                'VIEWED UPDATES',
+                'STATUS',
                 style: AppTypography.caption.copyWith(
                   fontSize: 11.0,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.8,
-                  color: AppColors.textSecondary,
+                  color: themeColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 6.0),
-              for (final update in _viewedUpdates)
-                StatusTile(
-                  key: ValueKey(update.id),
-                  status: update,
-                  onTap: () => _openStatusViewer(update),
-                ),
-              const SizedBox(height: 20.0),
-            ],
+              StatusTile(
+                status: _myStatus,
+                isUser: true,
+                onTap: () => context.pushNamed(AppRouteNames.createStatus),
+                onOptionsTap: _openStatusSettings,
+              ),
+              const SizedBox(height: 12.0),
 
-            // Section 4: Channel Discovery
-            const Divider(
-              height: 1.0,
-              thickness: 1.0,
-              color: AppColors.divider,
-            ),
-            const SizedBox(height: 16.0),
-            Text(
-              'DISCOVER UPDATES',
-              style: AppTypography.caption.copyWith(
-                fontSize: 11.0,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.8,
-                color: AppColors.textSecondary,
+              // Subtle separator
+              Divider(
+                height: 1.0,
+                thickness: 1.0,
+                color: themeColors.borderSubtle,
               ),
-            ),
-            const SizedBox(height: 4.0),
-            Text(
-              'Find updates from channels and creators you follow.',
-              style: AppTypography.bodySmall.copyWith(
-                fontSize: 13.0,
-                color: AppColors.textTertiary,
+              const SizedBox(height: 16.0),
+
+              // Section 2: Recent Updates
+              if (_recentUpdates.isNotEmpty) ...[
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'RECENT UPDATES',
+                      style: AppTypography.caption.copyWith(
+                        fontSize: 11.0,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.8,
+                        color: themeColors.textSecondary,
+                      ),
+                    ),
+                    Text(
+                      '${_recentUpdates.length} new',
+                      style: AppTypography.caption.copyWith(
+                        fontSize: 11.0,
+                        fontWeight: FontWeight.w500,
+                        color: themeColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6.0),
+                for (final update in _recentUpdates)
+                  StatusTile(
+                    key: ValueKey(update.id),
+                    status: update,
+                    onTap: () => _openStatusViewer(update),
+                  ),
+                const SizedBox(height: 16.0),
+              ],
+
+              // Section 3: Viewed Updates
+              if (_viewedUpdates.isNotEmpty) ...[
+                Text(
+                  'VIEWED UPDATES',
+                  style: AppTypography.caption.copyWith(
+                    fontSize: 11.0,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.8,
+                    color: themeColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 6.0),
+                for (final update in _viewedUpdates)
+                  StatusTile(
+                    key: ValueKey(update.id),
+                    status: update,
+                    onTap: () => _openStatusViewer(update),
+                  ),
+                const SizedBox(height: 20.0),
+              ],
+
+              // Section 4: Channel Discovery
+              Divider(
+                height: 1.0,
+                thickness: 1.0,
+                color: themeColors.borderSubtle,
               ),
-            ),
-            const SizedBox(height: 12.0),
-            DiscoverChannelCard(
-              channel: _channel,
-              onFollowToggle: _toggleChannelFollow,
-              onTap: _toggleChannelFollow,
-            ),
-          ],
+              const SizedBox(height: 16.0),
+              Text(
+                'DISCOVER UPDATES',
+                style: AppTypography.caption.copyWith(
+                  fontSize: 11.0,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.8,
+                  color: themeColors.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 4.0),
+              Text(
+                'Find updates from channels and creators you follow.',
+                style: AppTypography.bodySmall.copyWith(
+                  fontSize: 13.0,
+                  color: themeColors.textTertiary,
+                ),
+              ),
+              const SizedBox(height: 12.0),
+              DiscoverChannelCard(
+                channel: _channel,
+                onFollowToggle: _toggleChannelFollow,
+                onTap: _toggleChannelFollow,
+              ),
+            ],
+          ),
         ),
       ),
     );

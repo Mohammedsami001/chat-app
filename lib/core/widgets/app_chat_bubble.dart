@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_theme_colors.dart';
 import '../theme/app_typography.dart';
 import 'app_avatar.dart';
 
@@ -14,7 +14,7 @@ class AppReaction {
 }
 
 /// A theme-aware directional chat bubble matching Stitch specifications:
-/// asymmetric rounded corners, espresso bubble surfaces, and reaction pills.
+/// asymmetric rounded corners, theme-adaptive surfaces, and reaction pills.
 class AppChatBubble extends StatelessWidget {
   const AppChatBubble({
     super.key,
@@ -58,9 +58,13 @@ class AppChatBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
     final bubbleColor = isOutgoing
-        ? AppColors.bubbleOutgoing
-        : AppColors.bubbleIncoming;
+        ? themeColors.bubbleOutgoing
+        : themeColors.bubbleIncoming;
+    final textColor = isOutgoing
+        ? themeColors.bubbleOutgoingText
+        : themeColors.bubbleIncomingText;
     final borderRadius = isOutgoing
         ? AppDimensions.bubbleOutgoingRadius
         : AppDimensions.bubbleIncomingRadius;
@@ -75,7 +79,7 @@ class AppChatBubble extends StatelessWidget {
       decoration: BoxDecoration(
         color: bubbleColor,
         borderRadius: borderRadius,
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: themeColors.borderSubtle),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.25),
@@ -93,7 +97,7 @@ class AppChatBubble extends StatelessWidget {
             Text(
               senderName!,
               style: AppTypography.caption.copyWith(
-                color: AppColors.textSand,
+                color: themeColors.textSand,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -105,7 +109,10 @@ class AppChatBubble extends StatelessWidget {
               const SizedBox(height: AppDimensions.spaceXs),
           ],
           if (message.isNotEmpty)
-            Text(message, style: AppTypography.bodyMedium),
+            Text(
+              message,
+              style: AppTypography.bodyMedium.copyWith(color: textColor),
+            ),
         ],
       ),
     );
@@ -125,9 +132,9 @@ class AppChatBubble extends StatelessWidget {
                 vertical: 3.0,
               ),
               decoration: BoxDecoration(
-                color: AppColors.reactionBackground,
+                color: themeColors.reactionBackground,
                 borderRadius: AppDimensions.borderRadiusPill,
-                border: Border.all(color: AppColors.borderGlass),
+                border: Border.all(color: themeColors.borderGlass),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -137,7 +144,7 @@ class AppChatBubble extends StatelessWidget {
                   Text(
                     reaction.count.toString(),
                     style: AppTypography.caption.copyWith(
-                      color: AppColors.textSand,
+                      color: themeColors.textSand,
                       fontSize: 11.0,
                     ),
                   ),
@@ -161,7 +168,7 @@ class AppChatBubble extends StatelessWidget {
               timestamp!,
               style: AppTypography.caption.copyWith(
                 fontSize: 10.5,
-                color: AppColors.textTertiary,
+                color: themeColors.textTertiary,
               ),
             ),
             if (isOutgoing && (isDelivered || isRead)) ...[
@@ -169,7 +176,9 @@ class AppChatBubble extends StatelessWidget {
               Icon(
                 Icons.done_all_rounded,
                 size: 14.0,
-                color: isRead ? AppColors.checkBlue : AppColors.textTertiary,
+                color: isRead
+                    ? themeColors.checkBlue
+                    : themeColors.textTertiary,
               ),
             ],
           ],

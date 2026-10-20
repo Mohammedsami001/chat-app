@@ -39,6 +39,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   void _saveProfile() {
+    final themeColors = AppThemeColors.of(context);
     final updated = (widget.profile ?? UserProfile.defaultProfile).copyWith(
       name: _nameController.text.trim().isNotEmpty
           ? _nameController.text.trim()
@@ -52,16 +53,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.surfaceContainerHigh,
+        backgroundColor: themeColors.surfaceDialog,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
-          side: const BorderSide(color: AppColors.borderWarm),
+          side: BorderSide(color: themeColors.borderSubtle),
         ),
         margin: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 24.0),
         duration: const Duration(seconds: 2),
-        content: const Text(
+        content: Text(
           'Profile details updated locally',
-          style: TextStyle(color: AppColors.textPrimary),
+          style: TextStyle(color: themeColors.textPrimary),
         ),
       ),
     );
@@ -71,8 +72,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: themeColors.background,
       appBar: AppBar(
         leading: AppIconButton(
           icon: const Icon(Icons.arrow_back_rounded),
@@ -87,7 +90,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             child: Text(
               'Save',
               style: AppTypography.titleSmall.copyWith(
-                color: AppColors.primary,
+                color: themeColors.accent,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -131,14 +134,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       child: Container(
                         width: 32.0,
                         height: 32.0,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.primary,
+                          color: themeColors.accent,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.camera_alt_rounded,
                           size: 16.0,
-                          color: AppColors.backgroundDark,
+                          color: themeColors.backgroundDark,
                         ),
                       ),
                     ),
@@ -160,14 +163,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     fontSize: 11.0,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.8,
-                    color: AppColors.textSecondary,
+                    color: themeColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: AppDimensions.spaceXs),
                 TextField(
                   controller: _nameController,
                   style: AppTypography.titleMedium.copyWith(
-                    color: AppColors.textPrimary,
+                    color: themeColors.textPrimary,
                   ),
                   decoration: const InputDecoration(
                     border: InputBorder.none,
@@ -184,14 +187,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     fontSize: 11.0,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.8,
-                    color: AppColors.textSecondary,
+                    color: themeColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: AppDimensions.spaceXs),
                 TextField(
                   controller: _aboutController,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textPrimary,
+                    color: themeColors.textPrimary,
                     fontSize: 14.0,
                   ),
                   decoration: const InputDecoration(
@@ -209,7 +212,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     fontSize: 11.0,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.8,
-                    color: AppColors.textSecondary,
+                    color: themeColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: AppDimensions.spaceXs),
@@ -218,15 +221,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     Text(
                       _phone,
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textTertiary,
+                        color: themeColors.textTertiary,
                         fontSize: 14.0,
                       ),
                     ),
                     const Spacer(),
-                    const Icon(
+                    Icon(
                       Icons.lock_outline_rounded,
                       size: 16.0,
-                      color: AppColors.textTertiary,
+                      color: themeColors.textTertiary,
                     ),
                   ],
                 ),

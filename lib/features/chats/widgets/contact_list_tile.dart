@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_theme_colors.dart';
 import '../models/chat_contact.dart';
 
-/// Contact list item widget matching Stitch New Chat design.
+/// Contact list item widget matching Stitch New Chat design with theme support.
 ///
 /// Features 44px circular avatar with subtle border, green online badge,
 /// truncated name, status subtitle, and interactive ripple feedback.
@@ -17,12 +18,14 @@ class ContactListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12.0),
-      hoverColor: const Color(0x0AFFFFFF),
-      splashColor: const Color(0x14FFFFFF),
-      highlightColor: const Color(0x08FFFFFF),
+      hoverColor: Colors.white.withValues(alpha: 0.04),
+      splashColor: themeColors.primary.withValues(alpha: 0.1),
+      highlightColor: Colors.white.withValues(alpha: 0.02),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 10.0),
         child: Row(
@@ -37,7 +40,7 @@ class ContactListTile extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: const Color(0x26442F24), // border espresso-700/60
+                      color: themeColors.borderSubtle,
                       width: 1.0,
                     ),
                   ),
@@ -47,9 +50,9 @@ class ContactListTile extends StatelessWidget {
                             contact.avatarUrl!,
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) =>
-                                _buildAvatarFallback(),
+                                _buildAvatarFallback(themeColors),
                           )
-                        : _buildAvatarFallback(),
+                        : _buildAvatarFallback(themeColors),
                   ),
                 ),
                 if (contact.isOnline)
@@ -60,10 +63,10 @@ class ContactListTile extends StatelessWidget {
                       width: 11.0,
                       height: 11.0,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF10B981), // emerald-500
+                        color: themeColors.statusOnline,
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: const Color(0xFF130E0B), // espresso-950 ring
+                          color: themeColors.background,
                           width: 2.0,
                         ),
                       ),
@@ -81,10 +84,10 @@ class ContactListTile extends StatelessWidget {
                 children: [
                   Text(
                     contact.name,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14.5,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFFF4EDE6), // warm-100
+                      color: themeColors.textPrimary,
                       letterSpacing: -0.1,
                     ),
                     maxLines: 1,
@@ -95,10 +98,10 @@ class ContactListTile extends StatelessWidget {
                     contact.status.isNotEmpty
                         ? contact.status
                         : (contact.phoneNumber ?? ''),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.0,
                       fontWeight: FontWeight.normal,
-                      color: Color(0xFF9C897D), // warm-400
+                      color: themeColors.textSecondary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -112,14 +115,14 @@ class ContactListTile extends StatelessWidget {
     );
   }
 
-  Widget _buildAvatarFallback() {
+  Widget _buildAvatarFallback(AppThemeColors themeColors) {
     return Container(
-      color: const Color(0xFF241712),
+      color: themeColors.surfaceContainerHigh,
       child: Center(
         child: Text(
           contact.name.isNotEmpty ? contact.name[0].toUpperCase() : '?',
-          style: const TextStyle(
-            color: Color(0xFFF4EDE6),
+          style: TextStyle(
+            color: themeColors.textPrimary,
             fontSize: 18.0,
             fontWeight: FontWeight.w600,
           ),

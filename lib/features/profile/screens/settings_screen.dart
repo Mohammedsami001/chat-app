@@ -11,20 +11,21 @@ class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   void _showSettingNotice(BuildContext context, String title) {
+    final themeColors = AppThemeColors.of(context);
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.surfaceContainerHigh,
+        backgroundColor: themeColors.surfaceDialog,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
-          side: const BorderSide(color: AppColors.borderWarm),
+          side: BorderSide(color: themeColors.borderSubtle),
         ),
         margin: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 24.0),
         duration: const Duration(seconds: 2),
         content: Text(
           '$title settings (Local placeholder)',
-          style: const TextStyle(color: AppColors.textPrimary),
+          style: TextStyle(color: themeColors.textPrimary),
         ),
       ),
     );
@@ -32,8 +33,10 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: themeColors.background,
       appBar: AppBar(
         leading: AppIconButton(
           icon: const Icon(Icons.arrow_back_rounded),
@@ -54,14 +57,14 @@ class SettingsScreen extends StatelessWidget {
                   Container(
                     width: 36.0,
                     height: 36.0,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: AppColors.surfaceContainerHigh,
+                      color: themeColors.surfaceContainerHigh,
                     ),
                     child: Icon(
                       item.icon,
                       size: AppDimensions.iconSm,
-                      color: AppColors.textSand,
+                      color: themeColors.textPrimary,
                     ),
                   ),
                   const SizedBox(width: AppDimensions.spaceMd),
@@ -80,9 +83,9 @@ class SettingsScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.chevron_right_rounded,
-                    color: AppColors.textTertiary,
+                    color: themeColors.textTertiary,
                   ),
                 ],
               ),

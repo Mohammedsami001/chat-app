@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimensions.dart';
+import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../navigation/app_routes.dart';
 
@@ -18,18 +18,20 @@ class ChatsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(20.0, 16.0, 20.0, 10.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Text(
+          Text(
             'Chats',
             style: TextStyle(
               fontSize: 30.0,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.5,
-              color: Color(0xFFF7EEE7),
+              color: themeColors.textPrimary,
             ),
           ),
           Row(
@@ -60,10 +62,10 @@ class ChatsHeader extends StatelessWidget {
                     onMorePressed ??
                     () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Options menu'),
-                          duration: Duration(seconds: 1),
-                          backgroundColor: AppColors.surfaceContainerHigh,
+                        SnackBar(
+                          content: const Text('Options menu'),
+                          duration: const Duration(seconds: 1),
+                          backgroundColor: themeColors.surfaceContainerHigh,
                         ),
                       );
                     },
