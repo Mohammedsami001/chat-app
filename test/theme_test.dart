@@ -7,8 +7,6 @@ import 'package:chat_app/features/chats/models/chat_message.dart';
 import 'package:chat_app/features/chats/screens/individual_chat_screen.dart';
 import 'package:chat_app/features/chats/widgets/chat_composer.dart';
 import 'package:chat_app/features/chats/widgets/message_bubble_view.dart';
-import 'package:chat_app/features/style/models/writing_tone.dart';
-import 'package:chat_app/features/style/screens/style_screen.dart';
 import 'package:chat_app/navigation/app_router.dart';
 import 'package:chat_app/navigation/widgets/floating_bottom_nav_bar.dart';
 
@@ -91,65 +89,21 @@ void main() {
     });
 
     testWidgets(
-      'Style screen does not contain old theme-switching preview cards',
+      'Bottom navigation contains exactly 4 destinations and no Style tab',
       (tester) async {
-        await tester.pumpWidget(
-          MaterialApp(theme: AppTheme.theme, home: const StyleScreen()),
-        );
-        await tester.pumpAndSettle();
-
-        // Ensure no theme cards or obsolete labels exist
-        expect(find.text('Espresso'), findsNothing);
-        expect(find.text('Midnight Blue'), findsNothing);
-        expect(find.text('Obsidian AMOLED'), findsNothing);
-        expect(find.text('APP COLOR THEME'), findsNothing);
-        expect(find.text('Select Theme'), findsNothing);
+        expect(FloatingBottomNavBar.destinations.length, equals(4));
+        final labels = FloatingBottomNavBar.destinations
+            .map((d) => d.label)
+            .toList();
+        expect(labels, equals(['Chats', 'Calls', 'Updates', 'Profile']));
+        expect(labels.contains('Style'), isFalse);
       },
     );
   });
 
-  group('Phase 5.9: Style Screen Writing-Tone Functionality Intact', () {
-    testWidgets('Style screen displays writing tones and updates selection', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        MaterialApp(theme: AppTheme.theme, home: const StyleScreen()),
-      );
-      await tester.pumpAndSettle();
-
-      // Heading and section exist
-      expect(find.text('Style & Tone'), findsOneWidget);
-      expect(find.text('WRITING STYLE'), findsOneWidget);
-      expect(find.text('Select Active Tone'), findsOneWidget);
-
-      // Verify all 4 writing styles are present
-      for (final tone in WritingTone.values) {
-        expect(find.text(tone.title), findsOneWidget);
-      }
-
-      // Default tone is Casual & Friendly
-      expect(find.text(WritingTone.casual.subtitle), findsOneWidget);
-
-      // Select 'Professional & Crisp'
-      await tester.tap(find.text(WritingTone.professional.title));
-      await tester.pumpAndSettle();
-
-      // Subtitle updates to professional
-      expect(find.text(WritingTone.professional.subtitle), findsOneWidget);
-      expect(find.text(WritingTone.professional.sampleReply), findsOneWidget);
-
-      // Select 'Minimal & Concise'
-      await tester.tap(find.text(WritingTone.minimal.title));
-      await tester.pumpAndSettle();
-
-      expect(find.text(WritingTone.minimal.subtitle), findsOneWidget);
-      expect(find.text(WritingTone.minimal.sampleReply), findsOneWidget);
-    });
-  });
-
-  group('Phase 6: Translucent Floating Bottom Navigation', () {
+  group('Floating Bottom Navigation - 4 Core Tabs', () {
     testWidgets(
-      'Floating bottom dock renders with frosted glass and Ivory styling',
+      'Floating bottom dock renders with frosted glass and 4 core Ivory tabs',
       (tester) async {
         int activeIndex = 0;
         await tester.pumpWidget(
@@ -169,12 +123,12 @@ void main() {
         // Has BackdropFilter for frosted glass effect
         expect(find.byType(BackdropFilter), findsWidgets);
 
-        // Verify tabs exist
+        // Verify exactly the 4 tabs exist
         expect(find.text('Chats'), findsOneWidget);
         expect(find.text('Calls'), findsOneWidget);
         expect(find.text('Updates'), findsOneWidget);
         expect(find.text('Profile'), findsOneWidget);
-        expect(find.text('Style'), findsOneWidget);
+        expect(find.text('Style'), findsNothing);
 
         // Selected tab has color #242424
         final selectedText = tester.widget<Text>(find.text('Chats'));

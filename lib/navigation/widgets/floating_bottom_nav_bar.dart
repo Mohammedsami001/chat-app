@@ -62,11 +62,6 @@ class FloatingBottomNavBar extends StatelessWidget {
       badgeColor: AppColors.primary,
     ),
     NavDestinationItem(
-      label: 'Style',
-      icon: Icons.palette_outlined,
-      activeIcon: Icons.palette_rounded,
-    ),
-    NavDestinationItem(
       label: 'Profile',
       icon: Icons.person_outline_rounded,
       activeIcon: Icons.person_rounded,

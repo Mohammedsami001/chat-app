@@ -28,20 +28,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
         context.pushNamed(AppRouteNames.newChat);
       case 2: // Updates tab -> Opens Create Status
         context.pushNamed(AppRouteNames.createStatus);
-      case 3: // Style tab -> Style options notice
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            behavior: SnackBarBehavior.floating,
-            backgroundColor: AppThemeColors.of(context).surfaceContainerHigh,
-            content: Text(
-              'Customize appearance and styles below',
-              style: TextStyle(color: AppThemeColors.of(context).textPrimary),
-            ),
-            duration: const Duration(milliseconds: 1500),
-          ),
-        );
-      case 4: // Profile tab -> Opens Edit Profile
+      case 3: // Profile tab -> Opens Edit Profile
         context.pushNamed(AppRouteNames.editProfile);
       default:
         context.pushNamed(AppRouteNames.newChat);
@@ -57,8 +44,6 @@ class ScaffoldWithNavBar extends StatelessWidget {
       case 2:
         return 'New Status';
       case 3:
-        return 'Style Options';
-      case 4:
         return 'Edit Profile';
       default:
         return 'New Action';
