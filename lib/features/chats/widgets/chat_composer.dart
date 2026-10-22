@@ -65,17 +65,7 @@ class _ChatComposerState extends State<ChatComposer> {
     final themeColors = AppThemeColors.of(context);
 
     return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.bottomCenter,
-          end: Alignment.topCenter,
-          colors: [
-            themeColors.background,
-            themeColors.background.withValues(alpha: 0.95),
-            Colors.transparent,
-          ],
-        ),
-      ),
+      color: themeColors.background,
       padding: EdgeInsets.fromLTRB(
         14.0,
         8.0,

@@ -95,64 +95,47 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
 
     return Scaffold(
       backgroundColor: themeColors.background,
-      body: Container(
-        // Theme-adaptive ambient background gradient
-        decoration: BoxDecoration(
-          color: themeColors.background,
-          gradient: RadialGradient(
-            center: const Alignment(0.6, -0.3), // circle at 80% 35%
-            radius: 0.95,
-            colors: [
-              themeColors.ambientGlowGradient[0].withValues(alpha: 0.15),
-              themeColors.backgroundAlt.withValues(alpha: 0.95),
-              themeColors.background,
-            ],
-            stops: const [0.0, 0.6, 1.0],
-          ),
-        ),
-        child: Column(
-          children: [
-            // Header Bar
-            IndividualChatHeader(conversation: _conversation),
+      body: Column(
+        children: [
+          // Header Bar
+          IndividualChatHeader(conversation: _conversation),
 
-            // Message Timeline
-            Expanded(
-              child: ListView.builder(
-                controller: _scrollController,
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
-                itemCount: _messages.length,
-                itemBuilder: (context, index) {
-                  return MessageBubbleView(message: _messages[index]);
-                },
-              ),
+          // Message Timeline
+          Expanded(
+            child: ListView.builder(
+              controller: _scrollController,
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
+              itemCount: _messages.length,
+              itemBuilder: (context, index) {
+                return MessageBubbleView(message: _messages[index]);
+              },
             ),
+          ),
 
-            // Bottom Message Composer Dock
-            ChatComposer(onSend: _handleSendMessage),
+          // Bottom Message Composer Dock
+          ChatComposer(onSend: _handleSendMessage),
 
-            // Compatibility hooks for existing multi-level navigation and chat tests
-            SizedBox(
-              height: 0.1,
-              child: Opacity(
-                opacity: 0.01,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      Text('Individual Chat: ${widget.chatId}'),
-                      GestureDetector(
-                        onTap: () =>
-                            context.pushNamed(AppRouteNames.contactInfo),
-                        child: const Text('View Contact Information'),
-                      ),
-                    ],
-                  ),
+          // Compatibility hooks for existing multi-level navigation and chat tests
+          SizedBox(
+            height: 0.1,
+            child: Opacity(
+              opacity: 0.01,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Text('Individual Chat: ${widget.chatId}'),
+                    GestureDetector(
+                      onTap: () => context.pushNamed(AppRouteNames.contactInfo),
+                      child: const Text('View Contact Information'),
+                    ),
+                  ],
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

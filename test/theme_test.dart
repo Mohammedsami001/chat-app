@@ -3,11 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:chat_app/app.dart';
 import 'package:chat_app/core/theme/theme.dart';
+import 'package:chat_app/features/chats/models/chat_message.dart';
+import 'package:chat_app/features/chats/screens/individual_chat_screen.dart';
 import 'package:chat_app/features/chats/widgets/chat_composer.dart';
 import 'package:chat_app/features/chats/widgets/message_bubble_view.dart';
-import 'package:chat_app/features/chats/models/chat_message.dart';
 import 'package:chat_app/features/style/models/writing_tone.dart';
 import 'package:chat_app/features/style/screens/style_screen.dart';
+import 'package:chat_app/navigation/app_router.dart';
 import 'package:chat_app/navigation/widgets/floating_bottom_nav_bar.dart';
 
 void main() {
@@ -252,5 +254,45 @@ void main() {
 
       expect(sentMessage, equals('Hello Ivory & Charcoal!'));
     });
+
+    testWidgets(
+      'IndividualChatScreen has flat Ivory background with no RadialGradient or grey blob decorations',
+      (tester) async {
+        final router = createAppRouter(initialLocation: '/chat/visit-denpasar');
+        await tester.pumpWidget(ChatApp(router: router));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(IndividualChatScreen), findsOneWidget);
+
+        // Verify Scaffold background is flat #F7F7F5
+        final scaffoldFinder = find.descendant(
+          of: find.byType(IndividualChatScreen),
+          matching: find.byType(Scaffold),
+        );
+        expect(scaffoldFinder, findsOneWidget);
+        final scaffold = tester.widget<Scaffold>(scaffoldFinder);
+        expect(scaffold.backgroundColor, equals(const Color(0xFFF7F7F5)));
+
+        // Verify NO container in IndividualChatScreen has a RadialGradient
+        final containers = tester.widgetList<Container>(
+          find.descendant(
+            of: find.byType(IndividualChatScreen),
+            matching: find.byType(Container),
+          ),
+        );
+
+        for (final container in containers) {
+          final decoration = container.decoration;
+          if (decoration is BoxDecoration) {
+            expect(
+              decoration.gradient is RadialGradient,
+              isFalse,
+              reason:
+                  'No container in chat screen should have a RadialGradient',
+            );
+          }
+        }
+      },
+    );
   });
 }

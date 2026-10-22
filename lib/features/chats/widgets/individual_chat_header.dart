@@ -41,7 +41,7 @@ class IndividualChatHeader extends StatelessWidget
 
     return Container(
       decoration: BoxDecoration(
-        color: themeColors.surfaceGlassDock,
+        color: themeColors.surface,
         border: Border(
           bottom: BorderSide(color: themeColors.divider, width: 1.0),
         ),
