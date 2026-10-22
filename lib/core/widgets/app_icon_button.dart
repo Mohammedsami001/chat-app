@@ -30,7 +30,7 @@ class AppIconButton extends StatelessWidget {
   /// Icon size.
   final double iconSize;
 
-  /// Icon color (defaults to [AppThemeColors.textSand]).
+  /// Icon color (defaults to [AppThemeColors.textPrimary]).
   final Color? iconColor;
 
   /// Button background color (defaults to [AppThemeColors.surfaceButton]).
@@ -45,7 +45,7 @@ class AppIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeColors = AppThemeColors.of(context);
-    final effectiveIconColor = iconColor ?? themeColors.textSand;
+    final effectiveIconColor = iconColor ?? themeColors.textPrimary;
     final effectiveBg = backgroundColor ?? themeColors.surfaceButton;
     final effectiveBorder = borderColor ?? themeColors.borderSubtle;
 

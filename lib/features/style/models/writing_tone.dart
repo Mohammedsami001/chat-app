@@ -37,4 +37,7 @@ enum WritingTone {
   final String title;
   final String subtitle;
   final String sample;
+
+  /// Alias for sample text preview.
+  String get sampleReply => sample;
 }

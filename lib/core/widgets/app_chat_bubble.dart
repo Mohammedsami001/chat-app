@@ -82,9 +82,9 @@ class AppChatBubble extends StatelessWidget {
         border: Border.all(color: themeColors.borderSubtle),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.25),
-            blurRadius: 8.0,
-            offset: const Offset(0, 2),
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 4.0,
+            offset: const Offset(0, 1),
           ),
         ],
       ),
@@ -97,7 +97,7 @@ class AppChatBubble extends StatelessWidget {
             Text(
               senderName!,
               style: AppTypography.caption.copyWith(
-                color: themeColors.textSand,
+                color: themeColors.textSecondary,
                 fontWeight: FontWeight.w600,
               ),
             ),

@@ -26,7 +26,6 @@ abstract final class ChatSampleData {
       avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCIcm1Qzfnyc3qCScZTTSXU5HZyP52ibkDzm0qVbKUnFOxWCqK-wf65IAhzj5tUyZMW5RosPyICOaJKQ2_4qTAEQRCLqU1IJHU7ATK0wg8hHO2lGYRLXIkD4h2DSb5WvtpcZn4ylltboa5JdSGTeZFS2EP-3tZHHgLDse3txGO55Y-TrKvQPJEX1qxjeQF1NXDRGH95HhKrKD59lt5oPG1vI11Kpshzr5NV0y2fdqEhaQ0eCRU3Up3x',
       hasUnreadStory: true,
       unreadCount: 1,
-      ringColor: Color(0xFF995D3A),
     ),
     // Story 2: Imran
     StoryItem(
@@ -35,7 +34,6 @@ abstract final class ChatSampleData {
       avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBUAzpDwSNC3YE6T3PYPi7QWxo4WC1bFoktyK2GHLaqWn-dfgSVuAkY89SRIwZ9rfnF342pPOsvnKWUA25xaeHNuOdb7DYwnemhSJP41tBftdlZuCSf9N9hwf_DN10ou1gp9EqwI0d2FM9ccs_ONhWyequo1m55GwjcI-F4ocI_T-l_YJCSzpqqPyC-Z5VH7LEgD0o0dCxLP8HA2tWokIhlzXICPeeQ0kewotrKeyPD0nCs4TOmIBgO',
       hasUnreadStory: true,
       unreadCount: 1,
-      ringColor: Color(0xFF855333),
     ),
     // Story 3: Stella
     StoryItem(
@@ -44,7 +42,6 @@ abstract final class ChatSampleData {
       avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAgdWrgYVsooQnnc_jgpAtI6xODuSJUWjcXlaPS6wexZjs2_TPuu7pLptCaDcQiGKd03kEXpW2_q4GCSxHkDnYwpHw7TW1GvcxxnKm9x-XHZFAY8gOhga0gnu2b3_L5EbMHF69I54XsZzA_e5NaujEJ3Rd3dKVIGzUX0ZmMXsXSpvTHEVS7F8espjG3wdiUKiTPijvsDHMZP4xiiAZMIzW8NqM71kclYoN6MjbzxZ66FU0pzTIsjVqy',
       hasUnreadStory: true,
       unreadCount: 1,
-      ringColor: Color(0xFFA3633D),
     ),
     // Story 4: Dina
     StoryItem(
@@ -53,7 +50,6 @@ abstract final class ChatSampleData {
       avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBAw8U4aGBguOCOZxMEZoD0z_KKPKYNDLL0BwCGtjcnE48w9yWhBh54cmYGBVvv_uTdiHOGo6BkOIzXgeVsJ8wbe7PrBzpccqnYb9gf0zpcZboa0AFeO3Iv04Hn2v9WqZSFlcDZ_LvwyXz71syzxBxl0rJw7wF27cSV-XytblXtp69lhw31xn7_5YLrMNaf8Z6wrnGECN1x3TBepS2eQo5ThMgR6jlldvey2HauOc1yipfPNheTWvVC',
       hasUnreadStory: true,
       unreadCount: 2,
-      ringColor: Color(0xFF704830),
     ),
     // Story 5: Jim (viewed status)
     StoryItem(
@@ -62,7 +58,6 @@ abstract final class ChatSampleData {
       avatarUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBOk9_x3yX-sHqGsdOqWGWZcQg2W7yhAtI6MaaOOwR2M77NgAu7Vm9ZChtrTMXfS3fWdbpjT7Ceh2-ma7ffezqWBsJShrBFjxrwptgoEaptiJ9-aoeDC1GCbiBz5fRPUEWnZ87syR8kaZhWH2_UM_QUPwKr6P5D4ywJZWy9VQQfq752zVxHtzDVgtVhstisM_MsaayMc68xL9ZjS5pYQnzcen2awRHdnpzYeXc4x0E-K2F4YNZ6JRsZ',
       hasUnreadStory: false,
       isViewed: true,
-      ringColor: Color(0xFF5A3A26),
     ),
   ];
 
@@ -149,7 +144,7 @@ abstract final class ChatSampleData {
       id: 'cansaas',
       name: 'Cansaas',
       isGroup: true,
-      groupEmblemColor: Color(0xFF084B3D),
+      groupEmblemColor: Color(0xFFEDECE7),
       groupEmblemIcon: Icons.star_rounded,
       timestamp: '18 mins',
       senderPrefix: 'You :',

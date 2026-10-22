@@ -12,12 +12,15 @@ Widget _wrapWithTheme(Widget child) {
 
 void main() {
   group('Design System Tokens', () {
-    test('AppColors verify exact Stitch primary and background values', () {
-      expect(AppColors.background, const Color(0xFF130E0B));
-      expect(AppColors.primary, const Color(0xFFE0A364));
-      expect(AppColors.surface, const Color(0xFF201510));
-      expect(AppColors.textPrimary, const Color(0xFFF5EEE8));
-      expect(AppColors.badgeRed, const Color(0xFFDF382B));
+    test('AppColors verify exact Ivory & Charcoal design tokens', () {
+      expect(AppColors.background, const Color(0xFFF7F7F5));
+      expect(AppColors.primary, const Color(0xFF303030));
+      expect(AppColors.surface, const Color(0xFFFFFFFF));
+      expect(AppColors.textPrimary, const Color(0xFF242424));
+      expect(AppColors.bubbleOutgoing, const Color(0xFF303030));
+      expect(AppColors.bubbleIncoming, const Color(0xFFEAE9E4));
+      expect(AppColors.surfaceInput, const Color(0xFFEDECE7));
+      expect(AppColors.badgeRed, const Color(0xFFDC2626));
     });
 
     test('AppDimensions verify layout dimensions', () {

@@ -1,167 +1,191 @@
 import 'package:flutter/material.dart';
 
-/// Centralized color palette derived directly from Google Stitch design exports.
-/// Visual direction: Dark espresso-brown messaging application with warm surfaces,
-/// subtle glass borders, caramel/amber accents, and high-contrast readable text.
+/// Centralized color palette defining the unified Ivory & Charcoal design system.
+/// Visual direction: Minimalistic, clean, uncluttered, premium, and soft light palette.
 abstract final class AppColors {
   AppColors._();
 
   // ---------------------------------------------------------------------------
-  // Canvas & Backgrounds (Exact Stitch values)
+  // Canvas & Backgrounds (Ivory & Charcoal)
   // ---------------------------------------------------------------------------
-  /// Main background canvas across screens (#130E0B / #140F0C)
-  static const Color background = Color(0xFF130E0B);
+  /// Primary background canvas across screens (#F7F7F5)
+  static const Color background = Color(0xFFF7F7F5);
+  static const Color primaryBackground = background;
 
-  /// Alternate slightly warmer canvas (#140F0C)
-  static const Color backgroundAlt = Color(0xFF140F0C);
+  /// Alternate slightly warmer canvas (#F5F4F0)
+  static const Color backgroundAlt = Color(0xFFF5F4F0);
 
-  /// Deepest background tone (#0E0907 / #0F0B09)
-  static const Color backgroundDark = Color(0xFF0E0907);
+  /// Deeper background surface tone (#EFEFEA)
+  static const Color backgroundDark = Color(0xFFEFEFEA);
 
-  /// Ambient top radial gradient warm glow colors
-  static const Color ambientGlowCenter = Color(
-    0x478A4F2E,
-  ); // rgba(138, 79, 46, 0.28)
-  static const Color ambientGlowMid = Color(
-    0x26371E12,
-  ); // rgba(55, 30, 18, 0.15)
-  static const Color ambientGlowOuter = Color(0x00120D0A);
+  /// Minimal clean ambient glow (zero harsh gradients)
+  static const Color ambientGlowCenter = Colors.transparent;
+  static const Color ambientGlowMid = Colors.transparent;
+  static const Color ambientGlowOuter = Colors.transparent;
 
   // ---------------------------------------------------------------------------
-  // Surfaces & Cards (Warm Espresso & Frosted Glass)
+  // Surfaces & Cards (Pure White & Warm Grey)
   // ---------------------------------------------------------------------------
-  /// Standard card & conversation item surface (#201510)
-  static const Color surface = Color(0xFF201510);
+  /// Primary surface: Cards, dialogs, sheets, and elevated surfaces (#FFFFFF)
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color primarySurface = surface;
 
-  /// Slightly elevated container surface (#221611)
-  static const Color surfaceContainer = Color(0xFF221611);
+  /// Secondary container surface (#FFFFFF)
+  static const Color surfaceContainer = Color(0xFFFFFFFF);
 
-  /// Elevated card & hover state (#2A1C16)
-  static const Color surfaceContainerHigh = Color(0xFF2A1C16);
+  /// Slightly elevated container surface (#F2F1ED)
+  static const Color surfaceContainerHigh = Color(0xFFF2F1ED);
 
-  /// Highest surface elevation / chip fill (#35231C)
-  static const Color surfaceContainerHighest = Color(0xFF35231C);
+  /// Secondary surface: Received message bubbles and secondary containers (#EAE9E4)
+  static const Color surfaceContainerHighest = Color(0xFFEAE9E4);
+  static const Color secondarySurface = surfaceContainerHighest;
 
-  /// Glassmorphic translucent surface used in floating navbar (~72% #201510)
-  static const Color surfaceGlass = Color(0xB8201510);
+  /// Glassmorphic translucent surface used in floating navbar (85% #FFFFFF)
+  static const Color surfaceGlass = Color(0xD9FFFFFF);
 
-  /// Translucent glass dock surface (~72% dark espresso-brown #201510)
-  static const Color surfaceGlassDock = Color(0xB8201510);
+  /// Translucent glass dock surface (85% pure white #FFFFFF)
+  static const Color surfaceGlassDock = Color(0xD9FFFFFF);
+  static const Color navigationSurface = surfaceGlassDock;
 
-  /// Two-tone subtle vertical gradient for floating glass dock depth
+  /// Subtle vertical gradient for floating glass dock depth
   static const List<Color> dockGlassGradient = <Color>[
-    Color(0xCC261A13), // 80% warm espresso highlight at the top edge
-    Color(0xAD1C120D), // 68% deeper espresso at bottom
+    Color(0xEEFFFFFF), // 93% white at top highlight edge
+    Color(0xD9FFFFFF), // 85% white at bottom
   ];
 
-  /// Input field capsule background (90% #251B14)
-  static const Color surfaceInput = Color(0xE6251B14);
+  /// Tertiary surface: Input fields, composer, and subtle interactive backgrounds (#EDECE7)
+  static const Color surfaceInput = Color(0xFFEDECE7);
+  static const Color tertiarySurface = surfaceInput;
+  static const Color composerBackground = surfaceInput;
 
-  /// Circular header action button background (60% #342822)
-  static const Color surfaceButton = Color(0x99342822);
+  /// Subtle circular button surface (#EDECE7)
+  static const Color surfaceButton = Color(0xFFEDECE7);
 
-  /// Outgoing message bubble (#221912 / espresso-800)
-  static const Color bubbleOutgoing = Color(0xFF221912);
+  /// Sent message bubble: Charcoal (#303030)
+  static const Color bubbleOutgoing = Color(0xFF303030);
 
-  /// Incoming message bubble (90% #2A2017 / espresso-750)
-  static const Color bubbleIncoming = Color(0xE62A2017);
+  /// Received message bubble: Warm light grey (#EAE9E4)
+  static const Color bubbleIncoming = Color(0xFFEAE9E4);
+
+  /// Sent message bubble text: Pure white (#FFFFFF)
+  static const Color bubbleOutgoingText = Color(0xFFFFFFFF);
+
+  /// Received message bubble text: Charcoal (#242424)
+  static const Color bubbleIncomingText = Color(0xFF242424);
 
   // ---------------------------------------------------------------------------
-  // Brand & Accent Colors (Caramel, Amber & Warm Earth)
+  // Brand & Accent Colors (Charcoal & Deep Monochromes)
   // ---------------------------------------------------------------------------
-  /// Primary warm amber accent (#E0A364 / #D49B6A)
-  static const Color primary = Color(0xFFE0A364);
+  /// Primary accent: Primary buttons, selected controls, key actions (#303030)
+  static const Color primary = Color(0xFF303030);
+  static const Color primaryAccent = primary;
 
-  /// Primary variant (#D49B6A)
-  static const Color primaryWarm = Color(0xFFD49B6A);
+  /// Primary variant (#424242)
+  static const Color primaryWarm = Color(0xFF424242);
 
-  /// Deep warm ochre accent (#C97A48 / #E07A3B)
-  static const Color primaryDeep = Color(0xFFC97A48);
+  /// Deep primary charcoal (#1E1E1E)
+  static const Color primaryDeep = Color(0xFF1E1E1E);
 
-  /// Floating Action Button background (#392C25)
-  static const Color fabBackground = Color(0xFF392C25);
+  /// Floating Action Button background: Charcoal (#303030)
+  static const Color fabBackground = Color(0xFF303030);
 
-  /// Active filter chip fill (#463830)
-  static const Color chipActive = Color(0xFF463830);
+  /// Floating Action Button foreground: White (#FFFFFF)
+  static const Color fabForeground = Color(0xFFFFFFFF);
 
-  /// Inactive filter chip fill (75% #271E19)
-  static const Color chipInactive = Color(0xBF271E19);
+  /// Inverse text / white on dark surfaces (#FFFFFF)
+  static const Color textInverse = Color(0xFFFFFFFF);
+  static const Color inverseText = Color(0xFFFFFFFF);
 
-  // Story ring gradient tokens
+  /// Active filter chip fill: Charcoal (#303030)
+  static const Color chipActive = Color(0xFF303030);
+
+  /// Inactive filter chip fill: Tertiary surface (#EDECE7)
+  static const Color chipInactive = Color(0xFFEDECE7);
+
+  // Story ring gradient tokens (minimal clean monochrome / subtle warmth)
   static const List<Color> storyRingActiveGradient = <Color>[
-    Color(0xFFC97A48),
-    Color(0xFFE0A364),
-    Color(0xFFA85A2A),
-    Color(0xFFC97A48),
+    Color(0xFF303030),
+    Color(0xFF555550),
+    Color(0xFF303030),
+    Color(0xFF555550),
   ];
-  static const Color storyRingViewed = Color(0xFF3B2820);
+  static const Color storyRingViewed = Color(0xFFB5B4AE);
 
   // ---------------------------------------------------------------------------
-  // Typography Colors (Warm Sand & Cream)
+  // Typography Colors (Charcoal & Muted Greys)
   // ---------------------------------------------------------------------------
-  /// Primary high-contrast text (#F5EEE8 / #F4EDE6)
-  static const Color textPrimary = Color(0xFFF5EEE8);
+  /// Primary high-contrast text: Charcoal (#242424)
+  static const Color textPrimary = Color(0xFF242424);
 
-  /// Secondary muted text for subtitles and timestamps (#9C897D / #998D84)
-  static const Color textSecondary = Color(0xFF9C897D);
+  /// Secondary muted text for timestamps, descriptions, labels (#858580)
+  static const Color textSecondary = Color(0xFF858580);
 
-  /// Muted sand text (#C5B3A5 / #D6C7BC)
-  static const Color textSand = Color(0xFFC5B3A5);
+  /// Muted secondary text alias (#858580)
+  static const Color textSand = Color(0xFF858580);
 
-  /// Tertiary subtle text (#7D6B60 / #716760)
-  static const Color textTertiary = Color(0xFF7D6B60);
+  /// Tertiary subtle text (#9E9E99)
+  static const Color textTertiary = Color(0xFF9E9E99);
 
-  /// Disabled / placeholder text (#67564A)
-  static const Color textDisabled = Color(0xFF67564A);
+  /// Disabled controls and inactive elements (#B5B4AE)
+  static const Color textDisabled = Color(0xFFB5B4AE);
+  static const Color disabled = textDisabled;
+  static const Color disabledContent = textDisabled;
+
+  // ---------------------------------------------------------------------------
+  // Navigation Bar Icons
+  // ---------------------------------------------------------------------------
+  static const Color navIconSelected = Color(0xFF242424);
+  static const Color navIconUnselected = Color(0xFF858580);
 
   // ---------------------------------------------------------------------------
   // Borders, Outlines & Dividers
   // ---------------------------------------------------------------------------
-  /// Primary card border (#332720 / #35231C)
-  static const Color border = Color(0xFF332720);
+  /// Card borders, dividers, and separators (#E7E6E1)
+  static const Color border = Color(0xFFE7E6E1);
 
-  /// Warm secondary border (#3D271D)
-  static const Color borderWarm = Color(0xFF3D271D);
+  /// Secondary border (#DFDDD7)
+  static const Color borderWarm = Color(0xFFDFDDD7);
 
-  /// Translucent subtle glass border (8% white)
-  static const Color borderGlass = Color(0x14FFFFFF);
+  /// Translucent subtle glass border (20% #E7E6E1)
+  static const Color borderGlass = Color(0x33E7E6E1);
 
-  /// Translucent glass dock border highlight (15% warm sand)
-  static const Color borderGlassDock = Color(0x26F5EEE8);
+  /// Translucent glass dock border highlight (40% white)
+  static const Color borderGlassDock = Color(0x66FFFFFF);
+  static const Color navigationBorder = borderGlassDock;
 
-  /// Very subtle border (4% white)
-  static const Color borderSubtle = Color(0x0AFFFFFF);
+  /// Very subtle border (#E7E6E1)
+  static const Color borderSubtle = Color(0xFFE7E6E1);
 
-  /// Amber border highlight
-  static const Color borderGlow = Color(0x66E0A364);
+  /// Subtle charcoal border highlight
+  static const Color borderGlow = Color(0x1F303030);
 
-  /// Standard divider line (4% white)
-  static const Color divider = Color(0x0AFFFFFF);
+  /// Standard divider line (#E7E6E1)
+  static const Color divider = Color(0xFFE7E6E1);
 
-  /// Warm divider (#35231C at 40% opacity)
-  static const Color dividerWarm = Color(0x6635231C);
+  /// Secondary divider (#DFDDD7)
+  static const Color dividerWarm = Color(0xFFDFDDD7);
 
   // ---------------------------------------------------------------------------
   // Functional Status Colors
   // ---------------------------------------------------------------------------
-  /// Unread notification count badge (#DF382B / #EA2E2E)
-  static const Color badgeRed = Color(0xFFDF382B);
+  /// Unread notification count badge (#DC2626)
+  static const Color badgeRed = Color(0xFFDC2626);
 
   /// Online user status dot (#10B981)
   static const Color statusOnline = Color(0xFF10B981);
 
-  /// Warm amber online indicator used in Stitch chats home (#E87038)
-  static const Color statusOnlineAmber = Color(0xFFE87038);
+  /// Subtle online indicator (#10B981)
+  static const Color statusOnlineAmber = Color(0xFF10B981);
 
-  /// Read receipt double-ticks (#509CF6 / #4FA8FF)
-  static const Color checkBlue = Color(0xFF509CF6);
+  /// Read receipt indicator (#303030)
+  static const Color checkBlue = Color(0xFF303030);
 
-  /// Missed call alert (#E05C52)
-  static const Color missedCall = Color(0xFFE05C52);
+  /// Missed call alert (#DC2626)
+  static const Color missedCall = Color(0xFFDC2626);
 
-  /// Destructive action / block contact (#EF4444)
-  static const Color destructive = Color(0xFFEF4444);
+  /// Destructive action / block contact (#DC2626)
+  static const Color destructive = Color(0xFFDC2626);
 
-  /// Reaction pill background (90% #221912)
-  static const Color reactionBackground = Color(0xE6221912);
+  /// Reaction pill background: Tertiary surface (#EDECE7)
+  static const Color reactionBackground = Color(0xFFEDECE7);
 }

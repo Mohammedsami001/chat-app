@@ -35,7 +35,7 @@ class AppButton extends StatelessWidget {
     switch (variant) {
       case AppButtonVariant.primary:
         backgroundColor = themeColors.primary;
-        foregroundColor = themeColors.background;
+        foregroundColor = Colors.white;
         borderSide = null;
       case AppButtonVariant.secondary:
         backgroundColor = themeColors.surfaceContainerHigh;

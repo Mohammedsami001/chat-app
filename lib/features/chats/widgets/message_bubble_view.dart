@@ -85,9 +85,9 @@ class MessageBubbleView extends StatelessWidget {
                 border: Border.all(color: themeColors.borderSubtle, width: 1.0),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.3),
-                    blurRadius: 8.0,
-                    offset: const Offset(0, 2),
+                    color: Colors.black.withValues(alpha: 0.08),
+                    blurRadius: 6.0,
+                    offset: const Offset(0, 1),
                   ),
                 ],
               ),
@@ -215,8 +215,8 @@ class MessageBubbleView extends StatelessWidget {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.25),
-                        blurRadius: 6.0,
+                        color: Colors.black.withValues(alpha: 0.04),
+                        blurRadius: 4.0,
                         offset: const Offset(0, 1),
                       ),
                     ],
@@ -265,7 +265,7 @@ class MessageBubbleView extends StatelessWidget {
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.3),
+                              color: Colors.black.withValues(alpha: 0.05),
                               blurRadius: 4.0,
                               offset: const Offset(0, 1),
                             ),

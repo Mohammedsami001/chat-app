@@ -241,10 +241,10 @@ class _ContactInfoScreenState extends State<ContactInfoScreen> {
                   ),
                 );
               },
-              child: const Text(
+              child: Text(
                 'Block',
                 style: TextStyle(
-                  color: Color(0xFFF87171),
+                  color: themeColors.badgeRed,
                   fontWeight: FontWeight.w600,
                 ),
               ),

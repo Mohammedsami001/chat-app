@@ -94,18 +94,18 @@ class _IndividualChatScreenState extends State<IndividualChatScreen> {
     final themeColors = AppThemeColors.of(context);
 
     return Scaffold(
-      backgroundColor: themeColors.backgroundDark,
+      backgroundColor: themeColors.background,
       body: Container(
         // Theme-adaptive ambient background gradient
         decoration: BoxDecoration(
-          color: themeColors.backgroundDark,
+          color: themeColors.background,
           gradient: RadialGradient(
             center: const Alignment(0.6, -0.3), // circle at 80% 35%
             radius: 0.95,
             colors: [
-              themeColors.ambientGlowGradient[0].withValues(alpha: 0.45),
+              themeColors.ambientGlowGradient[0].withValues(alpha: 0.15),
               themeColors.backgroundAlt.withValues(alpha: 0.95),
-              themeColors.backgroundDark,
+              themeColors.background,
             ],
             stops: const [0.0, 0.6, 1.0],
           ),

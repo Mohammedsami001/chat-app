@@ -20,8 +20,8 @@ class NavDestinationItem {
 }
 
 /// A floating capsule navigation bar with a separate circular Floating Action Button (FAB)
-/// featuring a theme-adaptive translucent frosted-glass effect with subtle border, soft shadows,
-/// and clear active tab accent styling across all main tabs.
+/// featuring a refined Ivory & Charcoal translucent frosted-glass effect with subtle border,
+/// soft shadows, and clean active tab accent styling across all main tabs.
 class FloatingBottomNavBar extends StatelessWidget {
   const FloatingBottomNavBar({
     super.key,
@@ -59,7 +59,7 @@ class FloatingBottomNavBar extends StatelessWidget {
       label: 'Updates',
       icon: Icons.motion_photos_on_outlined,
       activeIcon: Icons.motion_photos_on_rounded,
-      badgeColor: AppColors.primaryDeep,
+      badgeColor: AppColors.primary,
     ),
     NavDestinationItem(
       label: 'Style',
@@ -91,13 +91,13 @@ class FloatingBottomNavBar extends StatelessWidget {
                   borderRadius: AppDimensions.borderRadiusPill,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.35),
-                      blurRadius: 24.0,
+                      color: Colors.black.withValues(alpha: 0.08),
+                      blurRadius: 20.0,
                       spreadRadius: -2.0,
-                      offset: const Offset(0, 8),
+                      offset: const Offset(0, 6),
                     ),
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.15),
+                      color: Colors.black.withValues(alpha: 0.04),
                       blurRadius: 8.0,
                       offset: const Offset(0, 2),
                     ),
@@ -150,15 +150,9 @@ class FloatingBottomNavBar extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.35),
-                    blurRadius: 24.0,
-                    spreadRadius: -2.0,
-                    offset: const Offset(0, 8),
-                  ),
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.15),
-                    blurRadius: 8.0,
-                    offset: const Offset(0, 2),
+                    color: Colors.black.withValues(alpha: 0.16),
+                    blurRadius: 16.0,
+                    offset: const Offset(0, 4),
                   ),
                 ],
               ),
@@ -168,7 +162,7 @@ class FloatingBottomNavBar extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: themeColors.fabBackground.withValues(alpha: 0.85),
+                      color: themeColors.fabBackground,
                       border: Border.all(
                         color: themeColors.borderGlassDock,
                         width: 1.0,
@@ -180,11 +174,8 @@ class FloatingBottomNavBar extends StatelessWidget {
                       child: InkWell(
                         onTap: onFabPressed,
                         customBorder: const CircleBorder(),
-                        hoverColor: themeColors.surfaceContainerHighest
-                            .withValues(alpha: 0.5),
-                        splashColor: themeColors.primary.withValues(
-                          alpha: 0.25,
-                        ),
+                        hoverColor: Colors.white.withValues(alpha: 0.15),
+                        splashColor: Colors.white.withValues(alpha: 0.25),
                         child: Tooltip(
                           message: fabTooltip,
                           child: Center(
@@ -235,8 +226,8 @@ class FloatingBottomNavBar extends StatelessWidget {
         child: InkWell(
           onTap: () => onTap(index),
           borderRadius: AppDimensions.borderRadiusPill,
-          hoverColor: themeColors.surfaceContainerHigh.withValues(alpha: 0.35),
-          splashColor: themeColors.primary.withValues(alpha: 0.15),
+          hoverColor: Colors.black.withValues(alpha: 0.04),
+          splashColor: Colors.black.withValues(alpha: 0.08),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOut,
@@ -244,7 +235,7 @@ class FloatingBottomNavBar extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20.0),
               color: isSelected
-                  ? themeColors.primary.withValues(alpha: 0.12)
+                  ? themeColors.primary.withValues(alpha: 0.08)
                   : Colors.transparent,
             ),
             child: Column(
@@ -266,7 +257,7 @@ class FloatingBottomNavBar extends StatelessWidget {
                             shape: BoxShape.circle,
                             color: item.badgeColor,
                             border: Border.all(
-                              color: themeColors.surfaceContainer,
+                              color: themeColors.surface,
                               width: 1.0,
                             ),
                           ),

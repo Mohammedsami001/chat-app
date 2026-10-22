@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimensions.dart';
+import '../../../core/theme/app_theme_colors.dart';
 import '../models/chat_category.dart';
 
-/// Horizontal category filter chip bar for Chats Home matching Google Stitch design.
+/// Horizontal category filter chip bar for Chats Home matching the Ivory & Charcoal design.
 ///
 /// Supports 'All', 'Favorites', 'Work', 'Groups', and 'Communities' with
 /// reactive selection state and animated visual transitions.
@@ -23,6 +23,8 @@ class ChatCategoryChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeColors = AppThemeColors.of(context);
+
     return SizedBox(
       height: 38.0,
       child: ListView.separated(
@@ -34,20 +36,23 @@ class ChatCategoryChips extends StatelessWidget {
           final category = ChatCategory.values[index];
           final isSelected = category == selectedCategory;
 
-          return _buildChip(category, isSelected);
+          return _buildChip(context, themeColors, category, isSelected);
         },
       ),
     );
   }
 
-  Widget _buildChip(ChatCategory category, bool isSelected) {
+  Widget _buildChip(
+    BuildContext context,
+    AppThemeColors themeColors,
+    ChatCategory category,
+    bool isSelected,
+  ) {
     final backgroundColor = isSelected
-        ? const Color(0xFF463830) // Stitch exact active chip background
-        : const Color(0xBF271E19); // Stitch 75% #271E19 inactive background
+        ? themeColors.chipActive
+        : themeColors.chipInactive;
 
-    final textColor = isSelected
-        ? Colors.white
-        : const Color(0xFF9D8F85); // Stitch inactive text color
+    final textColor = isSelected ? Colors.white : themeColors.textSecondary;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
@@ -55,10 +60,14 @@ class ChatCategoryChips extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: AppDimensions.borderRadiusPill,
+        border: Border.all(
+          color: isSelected ? themeColors.chipActive : themeColors.border,
+          width: 1.0,
+        ),
         boxShadow: isSelected
             ? [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.25),
+                  color: Colors.black.withValues(alpha: 0.08),
                   blurRadius: 4.0,
                   offset: const Offset(0, 1),
                 ),
@@ -71,8 +80,8 @@ class ChatCategoryChips extends StatelessWidget {
         child: InkWell(
           onTap: () => onCategorySelected(category),
           borderRadius: AppDimensions.borderRadiusPill,
-          hoverColor: AppColors.surfaceContainerHigh.withValues(alpha: 0.4),
-          splashColor: AppColors.primary.withValues(alpha: 0.15),
+          hoverColor: Colors.black.withValues(alpha: 0.04),
+          splashColor: Colors.black.withValues(alpha: 0.08),
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: isSelected ? 16.0 : 14.0,

@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
-import 'app_theme_mode.dart';
 
-/// Centralized semantic color tokens for the multi-theme architecture.
-/// Implemented as a [ThemeExtension] so any widget can dynamically read
-/// tokens via [AppThemeColors.of(context)].
+/// Centralized semantic color tokens for the unified Ivory & Charcoal design system.
+/// Implemented as a [ThemeExtension] so any widget dynamically reads tokens
+/// via [AppThemeColors.of(context)].
 @immutable
 class AppThemeColors extends ThemeExtension<AppThemeColors> {
   const AppThemeColors({
-    this.mode = AppThemeMode.espresso,
     required this.background,
     required this.backgroundAlt,
     required this.backgroundDark,
@@ -53,9 +51,6 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     required this.checkBlue,
     required this.reactionBackground,
   });
-
-  /// The active theme mode identifier corresponding to this palette.
-  final AppThemeMode mode;
 
   // Backgrounds & Canvas
   final Color background;
@@ -105,12 +100,17 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   final Color fabBackground;
   final Color fabForeground;
 
-  // Semantic Aliases for phase requirement terminology
+  // Semantic Aliases for convenient design system access
   Color get accent => primary;
+  Color get primaryAccent => primary;
+  Color get inverseText => bubbleOutgoingText;
   Color get surfacePrimary => surface;
-  Color get surfaceSecondary => surfaceContainer;
-  Color get surfaceCard => surfaceContainer;
-  Color get surfaceDialog => surfaceContainerHigh;
+  Color get surfaceSecondary => surfaceContainerHighest;
+  Color get surfaceTertiary => surfaceInput;
+  Color get surfaceCard => surface;
+  Color get surfaceDialog => surface;
+  Color get navIconSelected => navSelected;
+  Color get navIconUnselected => navUnselected;
 
   // Controls, Inputs & Status
   final Color surfaceInput;
@@ -123,19 +123,18 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   final Color reactionBackground;
 
   // ---------------------------------------------------------------------------
-  // Preset Palettes
+  // Unified Ivory & Charcoal Preset
   // ---------------------------------------------------------------------------
 
-  /// 1. Espresso (Original Default Stitch Theme)
-  static const AppThemeColors espresso = AppThemeColors(
-    mode: AppThemeMode.espresso,
+  /// The unified Ivory & Charcoal design system palette preset.
+  static const AppThemeColors ivoryCharcoal = AppThemeColors(
     background: AppColors.background,
     backgroundAlt: AppColors.backgroundAlt,
     backgroundDark: AppColors.backgroundDark,
     ambientGlowGradient: <Color>[
-      Color(0x478A4F2E),
-      Color(0x26371E12),
-      Color(0x00120D0A),
+      Colors.transparent,
+      Colors.transparent,
+      Colors.transparent,
     ],
     surface: AppColors.surface,
     surfaceContainer: AppColors.surfaceContainer,
@@ -151,8 +150,8 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     primaryDeep: AppColors.primaryDeep,
     bubbleOutgoing: AppColors.bubbleOutgoing,
     bubbleIncoming: AppColors.bubbleIncoming,
-    bubbleOutgoingText: AppColors.textPrimary,
-    bubbleIncomingText: AppColors.textPrimary,
+    bubbleOutgoingText: AppColors.bubbleOutgoingText,
+    bubbleIncomingText: AppColors.bubbleIncomingText,
     border: AppColors.border,
     borderWarm: AppColors.borderWarm,
     borderGlass: AppColors.borderGlass,
@@ -163,10 +162,10 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     dividerWarm: AppColors.dividerWarm,
     surfaceGlassDock: AppColors.surfaceGlassDock,
     dockGlassGradient: AppColors.dockGlassGradient,
-    navSelected: AppColors.primary,
-    navUnselected: AppColors.textSecondary,
+    navSelected: Color(0xFF242424),
+    navUnselected: Color(0xFF858580),
     fabBackground: AppColors.fabBackground,
-    fabForeground: Colors.white,
+    fabForeground: AppColors.fabForeground,
     surfaceInput: AppColors.surfaceInput,
     surfaceButton: AppColors.surfaceButton,
     chipActive: AppColors.chipActive,
@@ -177,117 +176,14 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     reactionBackground: AppColors.reactionBackground,
   );
 
-  /// 2. Midnight Blue (Deep Dark Navy with Refined Blue Accents)
-  static const AppThemeColors midnightBlue = AppThemeColors(
-    mode: AppThemeMode.midnightBlue,
-    background: Color(0xFF0B1120),
-    backgroundAlt: Color(0xFF0E1626),
-    backgroundDark: Color(0xFF070B14),
-    ambientGlowGradient: <Color>[
-      Color(0x38244A80),
-      Color(0x1C151F32),
-      Color(0x000B1120),
-    ],
-    surface: Color(0xFF151F32),
-    surfaceContainer: Color(0xFF182338),
-    surfaceContainerHigh: Color(0xFF1E2D47),
-    surfaceContainerHighest: Color(0xFF253757),
-    textPrimary: Color(0xFFF1F5FC),
-    textSecondary: Color(0xFFA4B0C4),
-    textSand: Color(0xFFC3D2E8),
-    textTertiary: Color(0xFF7585A1),
-    textDisabled: Color(0xFF55657E),
-    primary: Color(0xFF6EA8FE),
-    primaryWarm: Color(0xFF85B8FF),
-    primaryDeep: Color(0xFF4A8BF0),
-    bubbleOutgoing: Color(0xFF244A80),
-    bubbleIncoming: Color(0xFF172237),
-    bubbleOutgoingText: Color(0xFFF1F5FC),
-    bubbleIncomingText: Color(0xFFF1F5FC),
-    border: Color(0xFF29364C),
-    borderWarm: Color(0xFF33435E),
-    borderGlass: Color(0x266EA8FE),
-    borderGlassDock: Color(0x3D6EA8FE),
-    borderSubtle: Color(0x1A29364C),
-    borderGlow: Color(0x666EA8FE),
-    divider: Color(0xFF29364C),
-    dividerWarm: Color(0x6629364C),
-    surfaceGlassDock: Color(0xCC151F32),
-    dockGlassGradient: <Color>[Color(0xDD1C2940), Color(0xBF151F32)],
-    navSelected: Color(0xFF6EA8FE),
-    navUnselected: Color(0xFFA4B0C4),
-    fabBackground: Color(0xFF244A80),
-    fabForeground: Colors.white,
-    surfaceInput: Color(0xE6151F32),
-    surfaceButton: Color(0x991C2940),
-    chipActive: Color(0xFF244A80),
-    chipInactive: Color(0xBF151F32),
-    badgeRed: Color(0xFFDF382B),
-    statusOnline: Color(0xFF10B981),
-    checkBlue: Color(0xFF6EA8FE),
-    reactionBackground: Color(0xE6172237),
-  );
-
-  /// 3. Obsidian AMOLED (Pure Black OLED Monochrome)
-  static const AppThemeColors obsidianAmoled = AppThemeColors(
-    mode: AppThemeMode.obsidianAmoled,
-    background: Color(0xFF000000),
-    backgroundAlt: Color(0xFF050505),
-    backgroundDark: Color(0xFF000000),
-    ambientGlowGradient: <Color>[
-      Colors.transparent,
-      Colors.transparent,
-      Colors.transparent,
-    ],
-    surface: Color(0xFF0A0A0A),
-    surfaceContainer: Color(0xFF0F0F0F),
-    surfaceContainerHigh: Color(0xFF181818),
-    surfaceContainerHighest: Color(0xFF222222),
-    textPrimary: Color(0xFFF5F5F5),
-    textSecondary: Color(0xFFA3A3A3),
-    textSand: Color(0xFFD4D4D4),
-    textTertiary: Color(0xFF737373),
-    textDisabled: Color(0xFF525252),
-    primary: Color(0xFFE5E5E5),
-    primaryWarm: Color(0xFFFFFFFF),
-    primaryDeep: Color(0xFFCCCCCC),
-    bubbleOutgoing: Color(0xFF292929),
-    bubbleIncoming: Color(0xFF151515),
-    bubbleOutgoingText: Color(0xFFFFFFFF),
-    bubbleIncomingText: Color(0xFFF5F5F5),
-    border: Color(0xFF262626),
-    borderWarm: Color(0xFF333333),
-    borderGlass: Color(0x24FFFFFF),
-    borderGlassDock: Color(0x33404040),
-    borderSubtle: Color(0x1F262626),
-    borderGlow: Color(0x66E5E5E5),
-    divider: Color(0xFF262626),
-    dividerWarm: Color(0x66262626),
-    surfaceGlassDock: Color(0xD90A0A0A),
-    dockGlassGradient: <Color>[Color(0xE6141414), Color(0xCC0A0A0A)],
-    navSelected: Color(0xFFFFFFFF),
-    navUnselected: Color(0xFFA3A3A3),
-    fabBackground: Color(0xFF262626),
-    fabForeground: Colors.white,
-    surfaceInput: Color(0xE60F0F0F),
-    surfaceButton: Color(0x99181818),
-    chipActive: Color(0xFF292929),
-    chipInactive: Color(0xBF121212),
-    badgeRed: Color(0xFFEF4444),
-    statusOnline: Color(0xFF10B981),
-    checkBlue: Color(0xFFE5E5E5),
-    reactionBackground: Color(0xE6151515),
-  );
-
-  /// Access active theme tokens from context, falling back to [espresso].
+  /// Access active theme tokens from context, falling back to [ivoryCharcoal].
   static AppThemeColors of(BuildContext context) {
     return Theme.of(context).extension<AppThemeColors>() ??
-        AppThemeColors.espresso;
+        AppThemeColors.ivoryCharcoal;
   }
 
   @override
   AppThemeColors copyWith({
-    AppThemeMode? mode,
     Color? background,
     Color? backgroundAlt,
     Color? backgroundDark,
@@ -332,7 +228,6 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     Color? reactionBackground,
   }) {
     return AppThemeColors(
-      mode: mode ?? this.mode,
       background: background ?? this.background,
       backgroundAlt: backgroundAlt ?? this.backgroundAlt,
       backgroundDark: backgroundDark ?? this.backgroundDark,
@@ -386,7 +281,6 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   ) {
     if (other is! AppThemeColors) return this;
     return AppThemeColors(
-      mode: t < 0.5 ? mode : other.mode,
       background: Color.lerp(background, other.background, t)!,
       backgroundAlt: Color.lerp(backgroundAlt, other.backgroundAlt, t)!,
       backgroundDark: Color.lerp(backgroundDark, other.backgroundDark, t)!,

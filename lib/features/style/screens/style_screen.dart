@@ -2,19 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_dimensions.dart';
 import '../../../core/theme/app_theme_colors.dart';
-import '../../../core/theme/app_theme_controller.dart';
-import '../../../core/theme/app_theme_mode.dart';
 import '../../../core/theme/app_typography.dart';
 import '../models/writing_tone.dart';
-import '../widgets/theme_preview_card.dart';
 
-/// Style & Appearance screen accessible via the persistent floating bottom navigation.
+/// Style & Tone screen accessible via the persistent floating bottom navigation.
 ///
-/// Provides two independently configured sections:
-/// 1. **App Appearance / Color Themes**: Instant reactive switching between Espresso,
-///    Midnight Blue, and Obsidian AMOLED.
-/// 2. **Writing Tone / Style**: Interactive selection of composition and smart-reply
-///    tone without conflating with app appearance.
+/// Houses the independent Writing Tone / Style composition preferences
+/// adhering to the unified Ivory & Charcoal design system.
 class StyleScreen extends StatefulWidget {
   const StyleScreen({super.key});
 
@@ -25,10 +19,6 @@ class StyleScreen extends StatefulWidget {
 class _StyleScreenState extends State<StyleScreen> {
   WritingTone _selectedTone = WritingTone.casual;
 
-  void _onThemeSelected(AppThemeMode mode) {
-    AppThemeController.instance.setTheme(mode);
-  }
-
   void _onToneSelected(WritingTone tone) {
     setState(() {
       _selectedTone = tone;
@@ -38,7 +28,6 @@ class _StyleScreenState extends State<StyleScreen> {
   @override
   Widget build(BuildContext context) {
     final themeColors = AppThemeColors.of(context);
-    final activeTheme = AppThemeController.instance.currentTheme;
 
     return Scaffold(
       backgroundColor: themeColors.background,
@@ -53,53 +42,15 @@ class _StyleScreenState extends State<StyleScreen> {
           ),
           children: [
             // Screen Header
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Style & Theme',
-                  style: AppTypography.headerLarge.copyWith(
-                    color: themeColors.textPrimary,
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10.0,
-                    vertical: 4.0,
-                  ),
-                  decoration: BoxDecoration(
-                    color: themeColors.primary.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(12.0),
-                    border: Border.all(
-                      color: themeColors.primary.withValues(alpha: 0.3),
-                      width: 1.0,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.palette_outlined,
-                        size: 14.0,
-                        color: themeColors.primary,
-                      ),
-                      const SizedBox(width: 4.0),
-                      Text(
-                        activeTheme.displayName,
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                          color: themeColors.primary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+            Text(
+              'Style & Tone',
+              style: AppTypography.headerLarge.copyWith(
+                color: themeColors.textPrimary,
+              ),
             ),
             const SizedBox(height: 6.0),
             Text(
-              'Customize your visual theme and message composition style.',
+              'Customize smart replies and message composition tone.',
               style: AppTypography.bodySmall.copyWith(
                 color: themeColors.textSecondary,
               ),
@@ -107,27 +58,7 @@ class _StyleScreenState extends State<StyleScreen> {
             const SizedBox(height: 24.0),
 
             // -----------------------------------------------------------------
-            // Section 1: App Appearance / Color Themes
-            // -----------------------------------------------------------------
-            _buildSectionHeader(
-              title: 'COLOR THEMES',
-              subtitle: 'Select an interface palette',
-              themeColors: themeColors,
-            ),
-            const SizedBox(height: 12.0),
-
-            // 3 Selectable Theme Cards
-            for (final mode in AppThemeMode.values)
-              ThemePreviewCard(
-                mode: mode,
-                isSelected: activeTheme == mode,
-                onSelect: _onThemeSelected,
-              ),
-
-            const SizedBox(height: 24.0),
-
-            // -----------------------------------------------------------------
-            // Section 2: Writing Tone / Style
+            // Writing Tone / Style Section
             // -----------------------------------------------------------------
             _buildSectionHeader(
               title: 'WRITING STYLE',
@@ -136,12 +67,19 @@ class _StyleScreenState extends State<StyleScreen> {
             ),
             const SizedBox(height: 12.0),
 
-            // Writing Tone Selector Cards
+            // Writing Tone Selector Card
             Container(
               decoration: BoxDecoration(
                 color: themeColors.surface,
                 borderRadius: AppDimensions.borderRadiusLg,
                 border: Border.all(color: themeColors.border, width: 1.0),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.04),
+                    blurRadius: 10.0,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -166,23 +104,21 @@ class _StyleScreenState extends State<StyleScreen> {
                         label: Text(tone.title),
                         selected: isSelected,
                         onSelected: (_) => _onToneSelected(tone),
-                        selectedColor: themeColors.primary.withValues(
-                          alpha: 0.2,
-                        ),
-                        backgroundColor: themeColors.surfaceContainerHigh,
+                        selectedColor: themeColors.primary,
+                        backgroundColor: themeColors.chipInactive,
                         labelStyle: TextStyle(
                           fontSize: 12.5,
                           fontWeight: isSelected
                               ? FontWeight.w600
                               : FontWeight.w400,
                           color: isSelected
-                              ? themeColors.primary
+                              ? Colors.white
                               : themeColors.textSecondary,
                         ),
                         side: BorderSide(
                           color: isSelected
                               ? themeColors.primary
-                              : themeColors.borderSubtle,
+                              : themeColors.border,
                         ),
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8.0,
@@ -198,12 +134,9 @@ class _StyleScreenState extends State<StyleScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(12.0),
                     decoration: BoxDecoration(
-                      color: themeColors.surfaceContainer,
+                      color: themeColors.surfaceInput,
                       borderRadius: BorderRadius.circular(10.0),
-                      border: Border.all(
-                        color: themeColors.borderSubtle,
-                        width: 1.0,
-                      ),
+                      border: Border.all(color: themeColors.border, width: 1.0),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -233,7 +166,7 @@ class _StyleScreenState extends State<StyleScreen> {
                           style: TextStyle(
                             fontSize: 11.0,
                             fontWeight: FontWeight.w600,
-                            color: themeColors.textTertiary,
+                            color: themeColors.textSecondary,
                           ),
                         ),
                         const SizedBox(height: 4.0),

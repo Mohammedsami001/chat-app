@@ -37,7 +37,7 @@ class AppFilterChip extends StatelessWidget {
         ? themeColors.borderGlow.withValues(alpha: 0.3)
         : themeColors.border;
     final textStyle = isSelected
-        ? AppTypography.chipLabelActive.copyWith(color: themeColors.textPrimary)
+        ? AppTypography.chipLabelActive.copyWith(color: Colors.white)
         : AppTypography.chipLabel.copyWith(color: themeColors.textSecondary);
 
     return AnimatedContainer(
@@ -50,9 +50,9 @@ class AppFilterChip extends StatelessWidget {
         boxShadow: isSelected
             ? [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.35),
-                  blurRadius: 8.0,
-                  offset: const Offset(0, 2),
+                  color: Colors.black.withValues(alpha: 0.08),
+                  blurRadius: 4.0,
+                  offset: const Offset(0, 1),
                 ),
               ]
             : null,
@@ -80,7 +80,7 @@ class AppFilterChip extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? themeColors.primary.withValues(alpha: 0.25)
+                          ? Colors.white.withValues(alpha: 0.2)
                           : themeColors.surfaceContainerHighest,
                       borderRadius: AppDimensions.borderRadiusPill,
                     ),
@@ -88,7 +88,7 @@ class AppFilterChip extends StatelessWidget {
                       count.toString(),
                       style: AppTypography.caption.copyWith(
                         color: isSelected
-                            ? themeColors.primary
+                            ? Colors.white
                             : themeColors.textSecondary,
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,

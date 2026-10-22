@@ -2,33 +2,33 @@ import 'package:flutter/material.dart';
 
 import 'app_dimensions.dart';
 import 'app_theme_colors.dart';
-import 'app_theme_mode.dart';
 import 'app_typography.dart';
 
-/// Centralized application theme configuration integrating all Stitch design tokens
-/// and supporting dynamic theme switching across Espresso, Midnight Blue, and Obsidian AMOLED.
+/// Centralized application theme configuration defining the unified
+/// Ivory & Charcoal design system.
 abstract final class AppTheme {
   AppTheme._();
 
-  /// Backward-compatible dark theme getter matching the original Espresso palette.
-  static ThemeData get darkTheme => themeFor(AppThemeMode.espresso);
+  /// The unified Ivory & Charcoal application theme.
+  static ThemeData get theme => _buildIvoryCharcoalTheme();
 
-  /// Builds a complete [ThemeData] instance for the requested [AppThemeMode].
-  static ThemeData themeFor(AppThemeMode mode) {
-    final colors = switch (mode) {
-      AppThemeMode.espresso => AppThemeColors.espresso,
-      AppThemeMode.midnightBlue => AppThemeColors.midnightBlue,
-      AppThemeMode.obsidianAmoled => AppThemeColors.obsidianAmoled,
-    };
+  /// Backward-compatible theme getter pointing to the unified theme.
+  static ThemeData get darkTheme => theme;
+
+  /// Backward-compatible helper method returning the fixed Ivory & Charcoal theme.
+  static ThemeData themeFor([dynamic _]) => theme;
+
+  static ThemeData _buildIvoryCharcoalTheme() {
+    const colors = AppThemeColors.ivoryCharcoal;
 
     final colorScheme = ColorScheme(
-      brightness: Brightness.dark,
+      brightness: Brightness.light,
       primary: colors.primary,
-      onPrimary: colors.background,
+      onPrimary: Colors.white,
       primaryContainer: colors.surfaceContainerHighest,
       onPrimaryContainer: colors.textPrimary,
-      secondary: colors.textSand,
-      onSecondary: colors.background,
+      secondary: colors.textSecondary,
+      onSecondary: Colors.white,
       secondaryContainer: colors.surfaceContainerHigh,
       onSecondaryContainer: colors.textPrimary,
       error: colors.badgeRed,
@@ -44,7 +44,7 @@ abstract final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: Brightness.light,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colors.background,
       fontFamily: AppTypography.fontFamily,
@@ -88,7 +88,7 @@ abstract final class AppTheme {
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: colors.fabBackground,
         foregroundColor: colors.fabForeground,
-        elevation: 8,
+        elevation: 4,
         shape: CircleBorder(side: BorderSide(color: colors.borderGlass)),
       ),
 
@@ -131,7 +131,9 @@ abstract final class AppTheme {
         titleMedium: AppTypography.titleMedium.copyWith(
           color: colors.textPrimary,
         ),
-        titleSmall: AppTypography.titleSmall.copyWith(color: colors.textSand),
+        titleSmall: AppTypography.titleSmall.copyWith(
+          color: colors.textSecondary,
+        ),
         bodyLarge: AppTypography.titleMedium.copyWith(
           color: colors.textPrimary,
         ),
@@ -147,7 +149,7 @@ abstract final class AppTheme {
       ),
 
       // Semantic Color Extension
-      extensions: <ThemeExtension<dynamic>>[colors],
+      extensions: const <ThemeExtension<dynamic>>[colors],
     );
   }
 }

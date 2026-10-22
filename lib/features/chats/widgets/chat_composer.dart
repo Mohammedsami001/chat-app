@@ -70,8 +70,8 @@ class _ChatComposerState extends State<ChatComposer> {
           begin: Alignment.bottomCenter,
           end: Alignment.topCenter,
           colors: [
-            themeColors.backgroundDark,
-            themeColors.backgroundDark.withValues(alpha: 0.9),
+            themeColors.background,
+            themeColors.background.withValues(alpha: 0.95),
             Colors.transparent,
           ],
         ),
@@ -94,8 +94,8 @@ class _ChatComposerState extends State<ChatComposer> {
                 border: Border.all(color: themeColors.borderSubtle, width: 1.0),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.35),
-                    blurRadius: 10.0,
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 8.0,
                     offset: const Offset(0, 2),
                   ),
                 ],
@@ -204,9 +204,9 @@ class _ChatComposerState extends State<ChatComposer> {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.4),
-                  blurRadius: 10.0,
-                  offset: const Offset(0, 3),
+                  color: Colors.black.withValues(alpha: 0.12),
+                  blurRadius: 8.0,
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
@@ -224,7 +224,7 @@ class _ChatComposerState extends State<ChatComposer> {
                       _hasText ? Icons.send_rounded : Icons.add_rounded,
                       size: 22.0,
                       color: _hasText
-                          ? themeColors.background
+                          ? themeColors.inverseText
                           : themeColors.fabForeground,
                     ),
                   ),

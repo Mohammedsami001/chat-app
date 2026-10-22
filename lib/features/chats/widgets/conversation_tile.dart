@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/app_avatar.dart';
 import '../../../navigation/app_routes.dart';
@@ -107,13 +106,13 @@ class ConversationTile extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: conversation.groupEmblemColor,
-          border: Border.all(color: const Color(0x3310B981), width: 1.0),
+          border: Border.all(color: themeColors.border, width: 1.0),
         ),
         child: Center(
           child: Icon(
             conversation.groupEmblemIcon ?? Icons.star_rounded,
             size: 24.0,
-            color: const Color(0xFF9AF0D3),
+            color: themeColors.primaryAccent,
           ),
         ),
       );
@@ -124,7 +123,7 @@ class ConversationTile extends StatelessWidget {
       name: conversation.name,
       size: 48.0,
       isOnline: conversation.isOnline,
-      onlineColor: AppColors.statusOnlineAmber,
+      onlineColor: themeColors.primaryAccent,
       onlineAtTop: true,
     );
   }

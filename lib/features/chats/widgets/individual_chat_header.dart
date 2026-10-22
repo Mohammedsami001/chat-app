@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme_colors.dart';
 import '../../../core/widgets/app_avatar.dart';
 import '../../../core/widgets/app_icon_button.dart';
@@ -83,7 +82,7 @@ class IndividualChatHeader extends StatelessWidget
                     ),
                     child: Row(
                       children: [
-                        _buildHeaderAvatar(),
+                        _buildHeaderAvatar(themeColors),
                         const SizedBox(width: 10.0),
                         Expanded(
                           child: Column(
@@ -186,7 +185,7 @@ class IndividualChatHeader extends StatelessWidget
     );
   }
 
-  Widget _buildHeaderAvatar() {
+  Widget _buildHeaderAvatar(AppThemeColors themeColors) {
     if (conversation.groupEmblemColor != null) {
       return Container(
         width: 36.0,
@@ -194,13 +193,13 @@ class IndividualChatHeader extends StatelessWidget
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: conversation.groupEmblemColor,
-          border: Border.all(color: const Color(0x3310B981), width: 1.0),
+          border: Border.all(color: themeColors.border, width: 1.0),
         ),
         child: Center(
           child: Icon(
             conversation.groupEmblemIcon ?? Icons.star_rounded,
             size: 18.0,
-            color: const Color(0xFF9AF0D3),
+            color: themeColors.primaryAccent,
           ),
         ),
       );
@@ -211,7 +210,7 @@ class IndividualChatHeader extends StatelessWidget
       name: conversation.name,
       size: 36.0,
       isOnline: conversation.isOnline,
-      onlineColor: AppColors.statusOnlineAmber,
+      onlineColor: themeColors.primaryAccent,
       onlineAtTop: true,
     );
   }

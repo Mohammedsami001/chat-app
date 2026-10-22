@@ -115,12 +115,13 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _showFilterOptionsSheet() {
+    final themeColors = AppThemeColors.of(context);
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF18110D),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.0)),
-        side: BorderSide(color: Color(0x333D271D)),
+      backgroundColor: themeColors.surfaceDialog,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20.0)),
+        side: BorderSide(color: themeColors.borderSubtle),
       ),
       builder: (ctx) {
         return SafeArea(
@@ -138,43 +139,55 @@ class _SearchScreenState extends State<SearchScreen> {
                     width: 36.0,
                     height: 4.0,
                     decoration: BoxDecoration(
-                      color: const Color(0x339C897D),
+                      color: themeColors.border,
                       borderRadius: BorderRadius.circular(2.0),
                     ),
                   ),
                 ),
                 const SizedBox(height: 16.0),
-                const Text(
+                Text(
                   'Search Options',
                   style: TextStyle(
                     fontSize: 18.0,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFFF4EDE6),
+                    color: themeColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 12.0),
-                const Text(
+                Text(
                   'Filter by category, date range, and sort preference.',
-                  style: TextStyle(fontSize: 13.0, color: Color(0xFF9C897D)),
+                  style: TextStyle(
+                    fontSize: 13.0,
+                    color: themeColors.textSecondary,
+                  ),
                 ),
                 const SizedBox(height: 20.0),
-                const ListTile(
+                ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.sort_rounded, color: Color(0xFFE0A364)),
+                  leading: Icon(
+                    Icons.sort_rounded,
+                    color: themeColors.primaryAccent,
+                  ),
                   title: Text(
                     'Sorted by relevance',
-                    style: TextStyle(color: Color(0xFFF4EDE6), fontSize: 14.5),
+                    style: TextStyle(
+                      color: themeColors.textPrimary,
+                      fontSize: 14.5,
+                    ),
                   ),
-                  trailing: Icon(Icons.check_rounded, color: Color(0xFFE0A364)),
+                  trailing: Icon(
+                    Icons.check_rounded,
+                    color: themeColors.primaryAccent,
+                  ),
                 ),
                 const SizedBox(height: 12.0),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF201510),
-                      foregroundColor: const Color(0xFFF4EDE6),
-                      side: const BorderSide(color: Color(0xFF3D271D)),
+                      backgroundColor: themeColors.primaryAccent,
+                      foregroundColor: themeColors.inverseText,
+                      elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.0),
                       ),
@@ -456,30 +469,31 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildRecentSearchesSection() {
+    final themeColors = AppThemeColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
+            Text(
               'RECENT SEARCHES',
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 1.1,
-                color: Color(0xFF9C897D),
+                color: themeColors.textSecondary,
               ),
             ),
             if (_recentSearches.isNotEmpty)
               GestureDetector(
                 onTap: _handleClearAllRecents,
-                child: const Text(
+                child: Text(
                   'Clear all',
                   style: TextStyle(
                     fontSize: 12.0,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF7D6B60),
+                    color: themeColors.primaryAccent,
                   ),
                 ),
               ),
@@ -491,9 +505,12 @@ class _SearchScreenState extends State<SearchScreen> {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 16.0),
             alignment: Alignment.center,
-            child: const Text(
+            child: Text(
               'No recent searches',
-              style: TextStyle(fontSize: 12.5, color: Color(0xFF7D6B60)),
+              style: TextStyle(
+                fontSize: 12.5,
+                color: themeColors.textSecondary,
+              ),
             ),
           )
         else
@@ -516,34 +533,34 @@ class _SearchScreenState extends State<SearchScreen> {
                         height: 32.0,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: const Color(0xFF201510),
+                          color: themeColors.surfaceInput,
                           border: Border.all(
-                            color: const Color(0x663D271D),
+                            color: themeColors.border,
                             width: 1.0,
                           ),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.access_time_rounded,
                           size: 16.0,
-                          color: Color(0xFF9C897D),
+                          color: themeColors.textSecondary,
                         ),
                       ),
                       const SizedBox(width: 12.0),
                       Expanded(
                         child: Text(
                           query,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14.0,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFFF4EDE6),
+                            color: themeColors.textPrimary,
                           ),
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.close_rounded,
                           size: 15.0,
-                          color: Color(0xFF7D6B60),
+                          color: themeColors.textSecondary,
                         ),
                         tooltip: 'Remove',
                         padding: EdgeInsets.zero,
@@ -561,19 +578,20 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildRecentConversationsSection() {
+    final themeColors = AppThemeColors.of(context);
     // 3 recent conversations matching Stitch reference
     final recentConvs = ChatSampleData.conversations.take(3).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'RECENT CONVERSATIONS',
           style: TextStyle(
             fontSize: 11.5,
             fontWeight: FontWeight.w600,
             letterSpacing: 1.1,
-            color: Color(0xFF9C897D),
+            color: themeColors.textSecondary,
           ),
         ),
         const SizedBox(height: 8.0),
@@ -587,9 +605,9 @@ class _SearchScreenState extends State<SearchScreen> {
                 horizontal: 8.0,
                 vertical: 10.0,
               ),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
-                  bottom: BorderSide(color: Color(0x333D271D), width: 1.0),
+                  bottom: BorderSide(color: themeColors.divider, width: 1.0),
                 ),
               ),
               child: Row(
@@ -615,19 +633,19 @@ class _SearchScreenState extends State<SearchScreen> {
                                 conv.name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14.0,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFFF4EDE6),
+                                  color: themeColors.textPrimary,
                                 ),
                               ),
                             ),
                             const SizedBox(width: 8.0),
                             Text(
                               conv.timestamp,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.0,
-                                color: Color(0xFF7D6B60),
+                                color: themeColors.textSecondary,
                               ),
                             ),
                           ],
@@ -636,10 +654,10 @@ class _SearchScreenState extends State<SearchScreen> {
                         Row(
                           children: [
                             if (conv.isOutgoing) ...[
-                              const Icon(
+                              Icon(
                                 Icons.done_all_rounded,
                                 size: 14.0,
-                                color: Color(0xFFE0A364),
+                                color: themeColors.textSecondary,
                               ),
                               const SizedBox(width: 4.0),
                             ],
@@ -648,9 +666,9 @@ class _SearchScreenState extends State<SearchScreen> {
                                 conv.isGroup && conv.senderPrefix != null
                                     ? '${conv.senderPrefix} ${conv.lastMessage}'
                                     : conv.lastMessage,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12.5,
-                                  color: Color(0xFFD6C7BC),
+                                  color: themeColors.textSecondary,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -661,17 +679,17 @@ class _SearchScreenState extends State<SearchScreen> {
                               Container(
                                 width: 18.0,
                                 height: 18.0,
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: Color(0xFFE0A364),
+                                  color: themeColors.primaryAccent,
                                 ),
                                 alignment: Alignment.center,
                                 child: Text(
                                   conv.unreadCount.toString(),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 10.0,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF130E0B),
+                                    color: themeColors.inverseText,
                                   ),
                                 ),
                               ),
@@ -711,6 +729,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final showGroups = showAll || _selectedFilterIndex == 3;
     final showMedia = showAll || _selectedFilterIndex == 4;
 
+    final themeColors = AppThemeColors.of(context);
     return ListView(
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
@@ -722,26 +741,26 @@ class _SearchScreenState extends State<SearchScreen> {
             Expanded(
               child: Text.rich(
                 TextSpan(
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.0,
-                    color: Color(0xFF9C897D),
+                    color: themeColors.textSecondary,
                   ),
                   children: [
                     const TextSpan(text: 'Found '),
                     TextSpan(
                       text:
                           '$totalResults ${totalResults == 1 ? 'result' : 'results'} ',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFFF4EDE6),
+                        color: themeColors.textPrimary,
                       ),
                     ),
                     const TextSpan(text: 'for '),
                     TextSpan(
                       text: '"$_searchQuery"',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFFE0A364),
+                        color: themeColors.primaryAccent,
                       ),
                     ),
                   ],
@@ -751,9 +770,12 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
             const SizedBox(width: 8.0),
-            const Text(
+            Text(
               'Sorted by relevance',
-              style: TextStyle(fontSize: 11.0, color: Color(0xFF7D6B60)),
+              style: TextStyle(
+                fontSize: 11.0,
+                color: themeColors.textSecondary,
+              ),
             ),
           ],
         ),
@@ -789,18 +811,19 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildMessagesResultsSection(List<SearchMessageResult> messages) {
+    final themeColors = AppThemeColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
-            const Text(
+            Text(
               'MESSAGES',
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 1.1,
-                color: Color(0xFF9C897D),
+                color: themeColors.textSecondary,
               ),
             ),
             const SizedBox(width: 6.0),
@@ -810,15 +833,15 @@ class _SearchScreenState extends State<SearchScreen> {
                 vertical: 1.0,
               ),
               decoration: BoxDecoration(
-                color: const Color(0xFF38241B),
+                color: themeColors.surfaceInput,
                 borderRadius: BorderRadius.circular(10.0),
               ),
               child: Text(
                 messages.length.toString(),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10.5,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFFE0A364),
+                  color: themeColors.textPrimary,
                 ),
               ),
             ),
@@ -835,9 +858,9 @@ class _SearchScreenState extends State<SearchScreen> {
               child: Container(
                 padding: const EdgeInsets.all(12.0),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF201510),
+                  color: themeColors.surfacePrimary,
                   borderRadius: BorderRadius.circular(16.0),
-                  border: Border.all(color: const Color(0xFF3D271D)),
+                  border: Border.all(color: themeColors.border),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -859,10 +882,10 @@ class _SearchScreenState extends State<SearchScreen> {
                                   msg.conversationTitle,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFFF4EDE6),
+                                    color: themeColors.textPrimary,
                                   ),
                                 ),
                               ),
@@ -872,9 +895,9 @@ class _SearchScreenState extends State<SearchScreen> {
                         const SizedBox(width: 8.0),
                         Text(
                           msg.timestamp,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.0,
-                            color: Color(0xFF7D6B60),
+                            color: themeColors.textSecondary,
                           ),
                         ),
                       ],
@@ -898,6 +921,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildMediaResultsSection(List<ChatMediaItem> media) {
+    final themeColors = AppThemeColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -906,13 +930,13 @@ class _SearchScreenState extends State<SearchScreen> {
           children: [
             Row(
               children: [
-                const Text(
+                Text(
                   'MEDIA',
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 1.1,
-                    color: Color(0xFF9C897D),
+                    color: themeColors.textSecondary,
                   ),
                 ),
                 const SizedBox(width: 6.0),
@@ -922,15 +946,15 @@ class _SearchScreenState extends State<SearchScreen> {
                     vertical: 1.0,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF38241B),
+                    color: themeColors.surfaceInput,
                     borderRadius: BorderRadius.circular(10.0),
                   ),
                   child: Text(
                     '${media.length} photos',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFFE0A364),
+                      color: themeColors.textPrimary,
                     ),
                   ),
                 ),
@@ -938,7 +962,10 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
             Text(
               media.first.conversationName,
-              style: const TextStyle(fontSize: 11.0, color: Color(0xFF7D6B60)),
+              style: TextStyle(
+                fontSize: 11.0,
+                color: themeColors.textSecondary,
+              ),
             ),
           ],
         ),
@@ -947,9 +974,9 @@ class _SearchScreenState extends State<SearchScreen> {
         Container(
           padding: const EdgeInsets.all(10.0),
           decoration: BoxDecoration(
-            color: const Color(0xFF201510),
+            color: themeColors.surfacePrimary,
             borderRadius: BorderRadius.circular(16.0),
-            border: Border.all(color: const Color(0xFF3D271D)),
+            border: Border.all(color: themeColors.border),
           ),
           child: Row(
             children: List.generate(media.length, (index) {
@@ -973,11 +1000,11 @@ class _SearchScreenState extends State<SearchScreen> {
                               item.imageUrl,
                               fit: BoxFit.cover,
                               errorBuilder: (_, _, _) => Container(
-                                color: const Color(0xFF291A13),
-                                child: const Center(
+                                color: themeColors.surfaceInput,
+                                child: Center(
                                   child: Icon(
                                     Icons.photo_rounded,
-                                    color: Color(0xFF9C897D),
+                                    color: themeColors.textSecondary,
                                     size: 24.0,
                                   ),
                                 ),
@@ -1008,7 +1035,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                     style: const TextStyle(
                                       fontSize: 9.0,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFFE0A364),
+                                      color: Colors.white,
                                     ),
                                   ),
                                 ),
@@ -1050,16 +1077,17 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildPeopleResultsSection(List<ChatContact> people) {
+    final themeColors = AppThemeColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'RELATED PEOPLE',
           style: TextStyle(
             fontSize: 11.5,
             fontWeight: FontWeight.w600,
             letterSpacing: 1.1,
-            color: Color(0xFF9C897D),
+            color: themeColors.textSecondary,
           ),
         ),
         const SizedBox(height: 10.0),
@@ -1081,9 +1109,9 @@ class _SearchScreenState extends State<SearchScreen> {
               child: Container(
                 padding: const EdgeInsets.all(12.0),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF201510),
+                  color: themeColors.surfacePrimary,
                   borderRadius: BorderRadius.circular(16.0),
-                  border: Border.all(color: const Color(0xFF3D271D)),
+                  border: Border.all(color: themeColors.border),
                 ),
                 child: Row(
                   children: [
@@ -1100,10 +1128,10 @@ class _SearchScreenState extends State<SearchScreen> {
                         children: [
                           Text(
                             contact.name,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14.0,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFFF4EDE6),
+                              color: themeColors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 2.0),
@@ -1113,9 +1141,8 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF291A13),
-                        foregroundColor: const Color(0xFFE0A364),
-                        side: const BorderSide(color: Color(0x4DE0A364)),
+                        backgroundColor: themeColors.primaryAccent,
+                        foregroundColor: themeColors.inverseText,
                         elevation: 0,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 14.0,
@@ -1147,16 +1174,17 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildGroupsResultsSection(List<ChatConversation> groups) {
+    final themeColors = AppThemeColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'GROUPS',
           style: TextStyle(
             fontSize: 11.5,
             fontWeight: FontWeight.w600,
             letterSpacing: 1.1,
-            color: Color(0xFF9C897D),
+            color: themeColors.textSecondary,
           ),
         ),
         const SizedBox(height: 10.0),
@@ -1170,9 +1198,9 @@ class _SearchScreenState extends State<SearchScreen> {
               child: Container(
                 padding: const EdgeInsets.all(12.0),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF201510),
+                  color: themeColors.surfacePrimary,
                   borderRadius: BorderRadius.circular(16.0),
-                  border: Border.all(color: const Color(0xFF3D271D)),
+                  border: Border.all(color: themeColors.border),
                 ),
                 child: Row(
                   children: [
@@ -1194,19 +1222,19 @@ class _SearchScreenState extends State<SearchScreen> {
                                   group.name,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14.0,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFFF4EDE6),
+                                    color: themeColors.textPrimary,
                                   ),
                                 ),
                               ),
                               const SizedBox(width: 8.0),
                               Text(
                                 group.timestamp,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11.0,
-                                  color: Color(0xFF7D6B60),
+                                  color: themeColors.textSecondary,
                                 ),
                               ),
                             ],
@@ -1214,9 +1242,9 @@ class _SearchScreenState extends State<SearchScreen> {
                           const SizedBox(height: 2.0),
                           Text(
                             group.members.join(', '),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12.0,
-                              color: Color(0xFF9C897D),
+                              color: themeColors.textSecondary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -1236,6 +1264,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   /// Empty search state rendered when query matches 0 results.
   Widget _buildEmptyResultsState() {
+    final themeColors = AppThemeColors.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 48.0, horizontal: 24.0),
       child: Center(
@@ -1246,38 +1275,41 @@ class _SearchScreenState extends State<SearchScreen> {
               height: 52.0,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFF201510),
-                border: Border.all(color: const Color(0x663D271D), width: 1.0),
+                color: themeColors.surfaceInput,
+                border: Border.all(color: themeColors.border, width: 1.0),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.search_off_rounded,
                 size: 24.0,
-                color: Color(0xFF9C897D),
+                color: themeColors.textSecondary,
               ),
             ),
             const SizedBox(height: 14.0),
             Text(
               'No results found for "$_searchQuery"',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14.5,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFFF4EDE6),
+                color: themeColors.textPrimary,
               ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 6.0),
-            const Text(
+            Text(
               'Try searching for a different keyword, person, or group',
-              style: TextStyle(fontSize: 12.5, color: Color(0xFF9C897D)),
+              style: TextStyle(
+                fontSize: 12.5,
+                color: themeColors.textSecondary,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 18.0),
             TextButton(
               onPressed: _handleClearSearch,
-              child: const Text(
+              child: Text(
                 'Clear search',
                 style: TextStyle(
-                  color: Color(0xFFE0A364),
+                  color: themeColors.primaryAccent,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -1288,14 +1320,15 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  /// Helper that highlights occurrences of query in target text with warm amber.
+  /// Helper that highlights occurrences of query in target text.
   Widget _buildHighlightedText(String text, String query) {
+    final themeColors = AppThemeColors.of(context);
     if (query.trim().isEmpty) {
       return Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12.5,
-          color: Color(0xFFD6C7BC),
+          color: themeColors.textSecondary,
           height: 1.3,
         ),
       );
@@ -1318,10 +1351,10 @@ class _SearchScreenState extends State<SearchScreen> {
       spans.add(
         TextSpan(
           text: text.substring(index, index + lowerQuery.length),
-          style: const TextStyle(
-            color: Color(0xFFE0A364),
-            fontWeight: FontWeight.w600,
-            backgroundColor: Color(0x33E0A364),
+          style: TextStyle(
+            color: themeColors.textPrimary,
+            fontWeight: FontWeight.w700,
+            backgroundColor: themeColors.surfaceSecondary,
           ),
         ),
       );
@@ -1330,9 +1363,9 @@ class _SearchScreenState extends State<SearchScreen> {
 
     return Text.rich(
       TextSpan(
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12.5,
-          color: Color(0xFFD6C7BC),
+          color: themeColors.textSecondary,
           height: 1.3,
         ),
         children: spans,
